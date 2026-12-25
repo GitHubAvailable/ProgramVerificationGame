@@ -1,11 +1,11 @@
 FROM mcr.microsoft.com/devcontainers/javascript-node:26-bookworm
 
-# The game server (leangame) in the version of the game, e.g. `v4.35.0` for
+# The game server (leangame, still hosted as `lean4game`) in the version of the game, e.g. `v4.35.0` for
 # `leanprover/lean4:v4.35.0`. It finds the game as a sibling folder in `/workspaces`, which only
 # root can write to. Docker caches this step: after a tag has moved, rebuild without cache.
 COPY lean-toolchain /tmp/lean-toolchain
 RUN version="$(sed -E 's/.*:(v[0-9.]+).*/\1/' /tmp/lean-toolchain)" \
-  && git clone --depth 1 --branch "$version" https://github.com/hhu-adam/leangame.git /workspaces/leangame \
+  && git clone --depth 1 --branch "$version" https://github.com/leanprover-community/lean4game.git /workspaces/leangame \
   && chown -R node:node /workspaces/leangame
 
 USER node
