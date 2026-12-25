@@ -67,6 +67,12 @@ require "leanprover-community" / mathlib @ git leanVersion
 ```
  -/
 
+/-
+CSlib supplies the computer-science abstractions this game teaches: deterministic automata,
+labelled transition systems with executions, simulation/bisimulation, and verified sorting.
+CSlib publishes a tag `v4.X.0` for each Lean release, so `leanVersion` pins it to the same
+release as the toolchain and the GameServer. CSlib pulls in Mathlib at the matching tag.
+-/
 require "leanprover" / cslib @ git leanVersion
 
 /-!

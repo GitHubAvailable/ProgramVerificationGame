@@ -3,3 +3,16 @@
 # Lean
 **/.lake
 **/.i18n/**/*.mo
+build/
+lake-packages/
+
+# Python
+__pycache__/
+
+# Durable-runner logs and notes from automated agents
+.argus_subagents/
+.autors
+.scratch
+
+# Output paths
+test/results
