@@ -12,7 +12,7 @@ The rule, from `GameServer/Runner.lean:findForbiddenTactics`:
   * an **atom** starting with a letter is a tactic name unless it is one of a short list of
     keywords, and must appear unlocked in the level's `tactics`;
   * an **identifier** is checked only when it resolves to a theorem, and must then appear
-    unlocked in the level's `lemmas`.
+    unlocked in the level's `theorems` or `definitions` (the server checks both lists).
 
 Identifier resolution is done by Lean itself (names can be ambiguous, and `open` matters),
 so this needs `lake env lean` and a built game.
@@ -140,7 +140,7 @@ def main():
             continue
         data = json.load(open(path, encoding='utf-8'))
         tactics = {t['name']: t for t in (data.get('tactics') or [])}
-        lemmas = {t['name']: t for t in (data.get('lemmas') or [])}
+        lemmas = {t['name']: t for t in (data.get('theorems') or []) + (data.get('definitions') or [])}
 
         def available(table, name):
             t = table.get(name)
