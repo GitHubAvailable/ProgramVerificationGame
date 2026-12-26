@@ -23,13 +23,18 @@ fingerprint() {
     | sort | xargs cat | sha256sum | cut -c1-16
 }
 
+dep() {
+  # The pinned revision of a dependency, or its folder when it is a local path (`-Kleangame.local`).
+  python3 -c "import json,sys;p=[p for p in json.load(open('lake-manifest.json'))['packages'] if p['name']==sys.argv[1]][0];print(p.get('rev') or p.get('dir'))" "$1"
+}
+
 header() {
   echo "# $1"
   echo "# run at        $(date -Is)"
   echo "# toolchain     $(cat lean-toolchain)"
-  echo "# cslib         $(python3 -c "import json;print([p['rev'] for p in json.load(open('lake-manifest.json'))['packages'] if p['name']=='cslib'][0])")"
-  echo "# GameServer    $(python3 -c "import json;print([p['rev'] for p in json.load(open('lake-manifest.json'))['packages'] if p['name']=='GameServer'][0])")"
-  echo "# mathlib       $(python3 -c "import json;print([p['rev'] for p in json.load(open('lake-manifest.json'))['packages'] if p['name']=='mathlib'][0])")"
+  echo "# cslib         $(dep cslib)"
+  echo "# GameServer    $(dep GameServer)"
+  echo "# mathlib       $(dep mathlib)"
   echo "# game sources  sha256:$(fingerprint)"
   echo
 }

@@ -36,16 +36,16 @@ the intended one.
 
 ## Dependencies
 
-Pinned to Lean **v4.35.0**, the newest release for which the Game Server, CSlib and Mathlib
-all publish a matching tag. Exact revisions are in [`lake-manifest.json`](lake-manifest.json);
+Pinned to Lean **v4.36.0**, a release for which the Game Server, CSlib and Mathlib all
+publish a matching tag. Exact revisions are in [`lake-manifest.json`](lake-manifest.json);
 `lake build` resolves from that manifest and never re-resolves, so builds are reproducible.
 
 | component | version |
 |---|---|
-| Lean toolchain | `leanprover/lean4:v4.35.0` |
-| GameServer (lean4game) | tag `v4.35.0` |
-| CSlib | tag `v4.35.0` |
-| Mathlib | tag `v4.35.0` (via CSlib) |
+| Lean toolchain | `leanprover/lean4:v4.36.0` |
+| GameServer ([hhu-adam/GameServer](https://github.com/hhu-adam/GameServer)) | tag `v4.36.0` |
+| CSlib | tag `v4.36.0` |
+| Mathlib | tag `v4.36.0` (via CSlib) |
 
 CSlib has no build cache, but only the modules this game imports are built. Mathlib comes from
 the public cache.
@@ -73,17 +73,23 @@ Do **not** run `lake update` unless you intend to move the pins: it re-resolves 
 
 ## Play locally
 
-The Game Server client is a separate repository that must sit **next to** this one:
+The Game Server is a separate repository that must sit **next to** this one, in a folder
+named `leangame` (the project's new name; it is still hosted as `lean4game`):
 
 ```bash
 cd ..
-git clone --branch v4.35.0 https://github.com/leanprover-community/lean4game.git
-cd lean4game
+git clone --branch v4.36.0 https://github.com/leanprover-community/lean4game.git leangame
+cd leangame
 npm install
 npm start
 ```
 
-Then open <http://localhost:3000/#/g/local/ProgramVerificationGame>.
+Then open <http://localhost:3000/g/local/programverificationgame>.
+
+To build the game against that checkout's Lean library instead of the tagged GameServer, for
+example while changing the server, run `lake update -R -Kleangame.local --keep-toolchain` and
+`lake build`. Run `lake update -R --keep-toolchain` before committing, so that
+`lake-manifest.json` points at the tagged GameServer again.
 
 After editing any Lean file, run `lake build` in this repository and reload the browser.
 
@@ -107,11 +113,15 @@ bash test/run_checks.sh
 
 # In-game test: plays every level in Chromium against a locally running server
 pip install playwright && playwright install chromium
-python3 test/play_levels.py          # requires `npm start` from ../lean4game
+python3 test/play_levels.py          # requires `npm start` from ../leangame
 
 # Inventory documentation as the player sees it, in each language
 python3 test/check_inventory_docs.py
 ```
+
+The two browser tests were written for the Game Server client before v4.36.0, whose URLs
+started with `/#/g/` and whose page layout has since changed; they have not been run against
+the new client yet.
 
 The individual checks can also be run on their own: `python3 test/check_axioms.py`,
 `python3 test/check_game.py`, `python3 test/check_names.py`, `lake env lean test/Shortcuts.lean`,
@@ -138,7 +148,7 @@ artifact whatever its name, so the built game must stay the only artifact.
 ## Translation
 
 The pipeline follows the Game Server's
-[guide for maintainers](https://github.com/leanprover-community/lean4game/blob/main/doc/translation-guide-for-game-maintainers.md):
+[guide for maintainers](https://github.com/leanprover-community/lean4game/blob/main/doc/game/translation-guide-for-game-maintainers.md):
 
 1. `lake build` regenerates `.i18n/en/Game.pot`.
 2. Translators work on `.i18n/<lang>/Game.po`, with `.i18n/en/glossary.csv` as the term list
@@ -194,17 +204,14 @@ licence.
 
 ## Publishing
 
-Play online at <https://adam.math.hhu.de/#/g/GitHubAvailable/ProgramVerificationGame>.
+Play online at <https://adam.math.hhu.de/g/githubavailable/programverificationgame>.
 
 To publish a new version, follow the Game Server's
-[publishing guide](https://github.com/leanprover-community/lean4game/blob/main/doc/publish_game.md):
+[publishing guide](https://github.com/leanprover-community/lean4game/blob/main/doc/game/publish_game.md):
 push to this public GitHub repository, let `.github/workflows/build.yml` build the game
-artifact (it also runs `test/run_checks.sh`), then open
-`https://adam.math.hhu.de/import/trigger/GitHubAvailable/ProgramVerificationGame` in a browser
-to import it. Nothing in this repository performs the import by itself.
-
-The import URL is written as code rather than a link on purpose: opening it starts an import,
-and a clickable link invites crawlers and link previews to do that.
+artifact (it also runs `test/run_checks.sh`), then open <https://adam.math.hhu.de/import>,
+enter `GitHubAvailable` and `ProgramVerificationGame`, and start the import. Nothing in this
+repository performs the import by itself.
 
 ## Troubleshooting
 

@@ -123,14 +123,14 @@ def check_levels(game, levels):
 
 def check_inventory(game, levels, inv):
     edges = [tuple(e) for e in game['worlds']['edges']]
-    documented = {k: set() for k in ('lemmas', 'definitions', 'tactics')}
+    documented = {k: set() for k in ('theorems', 'definitions', 'tactics')}
     for cat in documented:
         for item in inv.get(cat) or []:
             documented[cat].add(item['name'])
     for (world, idx), d in sorted(levels.items()):
         where = f'{world}/{idx}'
         reachable = ancestors(edges, world) | {world}
-        for cat in ('lemmas', 'definitions', 'tactics'):
+        for cat in ('theorems', 'definitions', 'tactics'):
             for item in d.get(cat) or []:
                 if item.get('locked') or item.get('disabled'):
                     continue
@@ -141,7 +141,7 @@ def check_inventory(game, levels, inv):
                 if item['name'] not in documented[cat]:
                     fail(f'{where}: {cat[:-1]} "{item["name"]}" has no inventory documentation')
     tabs = defaultdict(list)
-    for l in inv.get('lemmas') or []:
+    for l in inv.get('theorems') or []:
         tabs[l.get('category') or '(no tab)'].append(l['name'])
     print('  theorem tabs:')
     for t, v in sorted(tabs.items()):
