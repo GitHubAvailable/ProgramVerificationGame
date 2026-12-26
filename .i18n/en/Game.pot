@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.36.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21\n"
+"POT-Creation-Date: 2026-12-26\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -336,22 +336,29 @@ msgid "§0 runs the automaton §1 from state §2 over the whole word §3, return
 "continues."
 msgstr ""
 
-#. §0: `true`
+#. §0: `Bool`
 #. §1: `true`
-#. §2: `b`
-#. §3: `s`
-#. §4: `xor s b`
-#. §5: `false`
+#. §2: `1`
+#. §3: `false`
+#. §4: `0`
+#. §5: `true`
+#. §6: `1`
+#. §7: `false`
+#. §8: `b`
+#. §9: `s`
+#. §10: `xor s b`
+#. §11: `false`
 #: Game/Doc/Definitions.lean:35
-msgid "The parity automaton of World 1: its state is §0 exactly when it has read an odd number of\n"
-"§1 symbols. Reading §2 from state §3 moves it to §4, and it starts in §5."
+msgid "The parity automaton of World 1. It reads bits as §0s, §1 for §2 and §3 for\n"
+"§4. Its state is §5 exactly when it has read an odd number of §6s, so §7 means even.\n"
+"Reading §8 from state §9 moves it to §10, and it starts in §11."
 msgstr ""
 
 #. §0: `oddOnes xs`
 #. §1: `true`
 #. §2: `xs`
 #. §3: `true`
-#: Game/Doc/Definitions.lean:41
+#: Game/Doc/Definitions.lean:42
 msgid "§0 is an ordinary recursive Lean function returning §1 exactly when the word\n"
 "§2 contains an odd number of §3s. It is the *specification* against which the parity\n"
 "automaton is checked."
@@ -360,7 +367,7 @@ msgstr ""
 #. §0: `Cslib.Automata.DA.FinAcc State Symbol`
 #. §1: `DA`
 #. §2: `accept`
-#: Game/Doc/Definitions.lean:48
+#: Game/Doc/Definitions.lean:49
 msgid "§0 is a §1 together with a set §2 of accepting\n"
 "states — the textbook deterministic finite automaton. It turns a machine that *computes* a\n"
 "final state into one that *recognises* a set of words."
@@ -369,7 +376,7 @@ msgstr ""
 #. §0: `Cslib.Automata.Acceptor.Accepts a xs`
 #. §1: `DA.FinAcc`
 #. §2: `a.mtr a.start xs ∈ a.accept`
-#: Game/Doc/Definitions.lean:55
+#: Game/Doc/Definitions.lean:56
 msgid "§0 is the recognition condition. For a §1 it\n"
 "unfolds to §2: run the machine over the word and ask whether it\n"
 "finished in an accepting state. The set of accepted words is the machine's *language*."
@@ -378,7 +385,7 @@ msgstr ""
 #. §0: `parityDA`
 #. §1: `accept = {true}`
 #. §2: `true`
-#: Game/Doc/Definitions.lean:62
+#: Game/Doc/Definitions.lean:63
 msgid "The parity automaton read as an acceptor: §0 with §1. The words it\n"
 "accepts are exactly those containing an odd number of §2s."
 msgstr ""
@@ -387,7 +394,7 @@ msgstr ""
 #. §1: `yellow`
 #. §2: `red`
 #. §3: `broken`
-#: Game/Doc/Definitions.lean:68
+#: Game/Doc/Definitions.lean:69
 msgid "The four states of World 1's traffic-light controller: §0, §1, §2, and the\n"
 "failure state §3."
 msgstr ""
@@ -395,7 +402,7 @@ msgstr ""
 #. §0: `green → yellow → red → green`
 #. §1: `broken`
 #. §2: `green`
-#: Game/Doc/Definitions.lean:74
+#: Game/Doc/Definitions.lean:75
 msgid "The traffic-light controller. Each tick advances §0, and nothing\n"
 "leads into §1 — which is why, started in §2, it never gets there."
 msgstr ""
@@ -403,7 +410,7 @@ msgstr ""
 #. §0: `countOnes xs`
 #. §1: `true`
 #. §2: `xs`
-#: Game/Doc/Definitions.lean:80
+#: Game/Doc/Definitions.lean:81
 msgid "§0 counts the §1s in §2, the way an ordinary program with a counter\n"
 "variable would. The parity automaton is an *abstraction* of it: it keeps only the parity of\n"
 "this count, which is all the answer depends on."
@@ -415,7 +422,7 @@ msgstr ""
 #. §3: `b`
 #. §4: `a`
 #. §5: `b`
-#: Game/Doc/Definitions.lean:87
+#: Game/Doc/Definitions.lean:88
 msgid "§0 says that §1 is at least §2 and at least §3, for all §4 and §5. It\n"
 "is a *proposed* specification of a maximum function — and one of World 2's lessons is that it\n"
 "is too weak to pin one down."
@@ -423,7 +430,7 @@ msgstr ""
 
 #. §0: `Cslib.LTS State Label`
 #. §1: `Tr : State → Label → State → Prop`
-#: Game/Doc/Definitions.lean:94
+#: Game/Doc/Definitions.lean:95
 msgid "§0 is a labelled transition system: a relation\n"
 "§1. Unlike an automaton it may offer several transitions for\n"
 "the same label, or none, which is what makes it the right model for a program whose steps can\n"
@@ -434,7 +441,7 @@ msgstr ""
 #. §1: `s₁`
 #. §2: `s₂`
 #. §3: `μs`
-#: Game/Doc/Definitions.lean:102
+#: Game/Doc/Definitions.lean:103
 msgid "§0 says there is a finite execution from §1 to §2 performing exactly the\n"
 "sequence of labels §3. It is built from two rules: an empty execution stays put, and one\n"
 "transition followed by an execution is an execution."
@@ -443,7 +450,7 @@ msgstr ""
 #. §0: `lts.TrInv p`
 #. §1: `p`
 #. §2: `p`
-#: Game/Doc/Definitions.lean:109
+#: Game/Doc/Definitions.lean:110
 msgid "§0 says §1 is preserved by *one* transition: whenever §2 holds before a step, it\n"
 "holds after it. This is the only thing you ever have to check by hand."
 msgstr ""
@@ -452,7 +459,7 @@ msgstr ""
 #. §1: `p`
 #. §2: `TrInv`
 #. §3: `Cslib.LTS.mtrInv_of_trInv`
-#: Game/Doc/Definitions.lean:115
+#: Game/Doc/Definitions.lean:116
 msgid "§0 says §1 is preserved by *entire executions* of any length. §2 implies it,\n"
 "which is the point of §3."
 msgstr ""
@@ -461,7 +468,7 @@ msgstr ""
 #. §1: `Op.deposit n`
 #. §2: `Op.withdraw n`
 #. §3: `n`
-#: Game/Doc/Definitions.lean:121
+#: Game/Doc/Definitions.lean:122
 msgid "The bank-account transition system of World 3. States are balances (§0), labels are\n"
 "operations: §1 always steps, §2 steps only when the balance covers\n"
 "§3."
@@ -469,14 +476,14 @@ msgstr ""
 
 #. §0: `Op.deposit n`
 #. §1: `Op.withdraw n`
-#: Game/Doc/Definitions.lean:128
+#: Game/Doc/Definitions.lean:129
 msgid "The operations a bank account accepts: §0 and §1."
 msgstr ""
 
 #. §0: `Cslib.Algorithms.Lean.TimeM T α`
 #. §1: `ret : α`
 #. §2: `time : T`
-#: Game/Doc/Definitions.lean:133
+#: Game/Doc/Definitions.lean:134
 msgid "§0 is the cost-tracking monad: a value §1 paired with an\n"
 "accumulated cost §2. Binding two computations adds their costs.\n"
 "\n"
@@ -488,7 +495,7 @@ msgstr ""
 #. §2: `Id`
 #. §3: `List.insertionSort`
 #. §4: `TimeM ℕ`
-#: Game/Doc/Definitions.lean:141
+#: Game/Doc/Definitions.lean:142
 msgid "§0 is CSlib's insertion sort over an arbitrary monad, with §1 the\n"
 "(monadic) comparison. Instantiating it at §2 recovers Mathlib's §3;\n"
 "instantiating it at §4 gives a version that counts comparisons."
@@ -499,7 +506,7 @@ msgstr ""
 #. §2: `a`
 #. §3: `r`
 #. §4: `a`
-#: Game/Doc/Definitions.lean:148
+#: Game/Doc/Definitions.lean:149
 msgid "§0 is the step insertion sort repeats: walk along §1 from the front,\n"
 "comparing §2 with each element using the monadic comparison §3, and put §4 in front of the\n"
 "first element it does not exceed. It stops comparing as soon as it has found the place."
@@ -507,7 +514,7 @@ msgstr ""
 
 #. §0: `cmpCost a b`
 #. §1: `1`
-#: Game/Doc/Definitions.lean:155
+#: Game/Doc/Definitions.lean:156
 msgid "§0 compares two numbers and charges one tick. It fixes World 4's cost model: a\n"
 "comparison costs §1, everything else is free."
 msgstr ""
@@ -516,7 +523,7 @@ msgstr ""
 #. §1: `List.insertionSortM cmpCost xs`
 #. §2: `(timedSort xs).ret`
 #. §3: `(timedSort xs).time`
-#: Game/Doc/Definitions.lean:161
+#: Game/Doc/Definitions.lean:162
 msgid "§0 is §1: insertion sort instrumented with the cost\n"
 "model. §2 is the sorted list, §3 the comparison count."
 msgstr ""
@@ -528,7 +535,7 @@ msgstr ""
 #. §4: `xs`
 #. §5: `r = (· ≤ ·)`
 #. §6: `xs`
-#: Game/Doc/Definitions.lean:167
+#: Game/Doc/Definitions.lean:168
 msgid "§0 says §1 holds for every pair of elements with §2 occurring before\n"
 "§3 in §4. With §5 it is exactly \"§6 is sorted\"."
 msgstr ""
@@ -537,7 +544,7 @@ msgstr ""
 #. §1: `xs`
 #. §2: `ys`
 #. §3: `[]`
-#: Game/Doc/Definitions.lean:173
+#: Game/Doc/Definitions.lean:174
 msgid "§0 says §1 is a permutation of §2: same elements, same multiplicities, possibly\n"
 "different order. A sorting function must return a permutation of its input — otherwise\n"
 "returning §3 would be \"sorted\"."
@@ -545,7 +552,7 @@ msgstr ""
 
 #. §0: `StackOp.push`
 #. §1: `StackOp.pop`
-#: Game/Doc/Definitions.lean:180
+#: Game/Doc/Definitions.lean:181
 msgid "The operations observable at the interface of a stack: §0 and §1."
 msgstr ""
 
@@ -555,7 +562,7 @@ msgstr ""
 #. §3: `pop`
 #. §4: `n - 1`
 #. §5: `n`
-#: Game/Doc/Definitions.lean:185
+#: Game/Doc/Definitions.lean:186
 msgid "The *specification* of World 5: an abstract counter. From §0 it can always §1 to §2,\n"
 "and it can §3 to §4 exactly when §5 is positive."
 msgstr ""
@@ -564,14 +571,14 @@ msgstr ""
 #. §1: `push`
 #. §2: `pop`
 #. §3: `l`
-#: Game/Doc/Definitions.lean:191
+#: Game/Doc/Definitions.lean:192
 msgid "The *implementation* of World 5: a stack held as a list. From §0 it can always §1, and it\n"
 "can §2 exactly when §3 is non-empty. Note its state type differs from the specification's."
 msgstr ""
 
 #. §0: `Cslib.LTS.traces s`
 #. §1: `s`
-#: Game/Doc/Definitions.lean:197
+#: Game/Doc/Definitions.lean:198
 msgid "§0 is the set of label sequences the system can actually perform starting\n"
 "from §1. It is the *observation model*: two states with the same traces are\n"
 "indistinguishable to someone who only watches the labels."
@@ -579,14 +586,14 @@ msgstr ""
 
 #. §0: `implTraces l`
 #. §1: `l`
-#: Game/Doc/Definitions.lean:204
+#: Game/Doc/Definitions.lean:205
 msgid "§0 is the set of operation sequences the stack implementation can perform from\n"
 "stack §1."
 msgstr ""
 
 #. §0: `specTraces n`
 #. §1: `n`
-#: Game/Doc/Definitions.lean:210
+#: Game/Doc/Definitions.lean:211
 msgid "§0 is the set of operation sequences the counter specification permits from\n"
 "count §1."
 msgstr ""
@@ -601,7 +608,7 @@ msgstr ""
 #. §7: `μ`
 #. §8: `s₂'`
 #. §9: `r s₁' s₂'`
-#: Game/Doc/Definitions.lean:216
+#: Game/Doc/Definitions.lean:217
 msgid "§0 says §1 is a simulation: whenever §2 and §3\n"
 "takes a §4-step to §5, the state §6 can answer with a §7-step to some §8 with\n"
 "§9 again.\n"
@@ -613,7 +620,7 @@ msgstr ""
 #. §0: `Int`
 #. §1: `ℤ`
 #. §2: `ℕ`
-#: Game/Doc/Definitions.lean:226
+#: Game/Doc/Definitions.lean:227
 msgid "§0 (also written §1) is the type of integers: whole numbers, positive, negative or zero.\n"
 "Unlike §2, subtraction never truncates, which is why World 2's balances and bounds live here."
 msgstr ""
@@ -621,7 +628,7 @@ msgstr ""
 #. §0: `max a b`
 #. §1: `a`
 #. §2: `b`
-#: Game/Doc/Definitions.lean:232
+#: Game/Doc/Definitions.lean:233
 msgid "§0 is the larger of §1 and §2. World 2 asks what it takes to characterise it: being\n"
 "an upper bound of both is necessary, but — as you will show — not sufficient."
 msgstr ""
@@ -634,7 +641,7 @@ msgstr ""
 #. §5: `hi`
 #. §6: `x`
 #. §7: `lo ≤ hi`
-#: Game/Doc/Definitions.lean:240
+#: Game/Doc/Definitions.lean:241
 msgid "§0 forces §1 into the range §2: it returns §3 if §4 is below the\n"
 "range, §5 if above, and §6 otherwise. Its contract only makes sense when §7."
 msgstr ""
@@ -645,7 +652,7 @@ msgstr ""
 #. §3: `b`
 #. §4: `IsUpperBound`
 #. §5: `max`
-#: Game/Doc/Definitions.lean:246
+#: Game/Doc/Definitions.lean:247
 msgid "§0 says that §1 is one of §2 and §3, **and** is at least as large as both.\n"
 "Unlike §4 it pins its implementation down completely: every function satisfying\n"
 "it is §5."
@@ -653,7 +660,7 @@ msgstr ""
 
 #. §0: `divmod a b`
 #. §1: `(a / b, a % b)`
-#: Game/Doc/Definitions.lean:253
+#: Game/Doc/Definitions.lean:254
 msgid "§0 is the pair §1. It exists so that one contract can talk about the\n"
 "quotient and the remainder together, which is the only way either of them is characterised."
 msgstr ""
@@ -662,19 +669,19 @@ msgstr ""
 #. §1: `xs`
 #. §2: `List.filter`
 #. §3: `List.map`
-#: Game/Doc/Definitions.lean:259
+#: Game/Doc/Definitions.lean:260
 msgid "§0 keeps the non-negative entries of §1 and doubles them. Its contract has to\n"
 "be assembled from the contracts of §2 and §3, which is the point of it."
 msgstr ""
 
 #. §0: `total xs`
-#: Game/Doc/Definitions.lean:267
+#: Game/Doc/Definitions.lean:268
 msgid "§0 is the sum of a list of natural numbers, defined by recursion from the front."
 msgstr ""
 
 #. §0: `totalTR xs acc`
 #. §1: `total`
-#: Game/Doc/Definitions.lean:272
+#: Game/Doc/Definitions.lean:273
 msgid "§0 is the same sum computed the way a loop computes it: carry a running\n"
 "accumulator and return it at the end. Proving it agrees with §1 is World 3's exercise in\n"
 "generalising an induction hypothesis."
@@ -683,14 +690,14 @@ msgstr ""
 #. §0: `enter`
 #. §1: `leave`
 #. §2: `Gate`
-#: Game/Doc/Definitions.lean:279
+#: Game/Doc/Definitions.lean:280
 msgid "The two operations of World 3's room: §0 and §1. A §2 label records which\n"
 "happened."
 msgstr ""
 
 #. §0: `room`
 #. §1: `LTS.mtrInv_of_trInv`
-#: Game/Doc/Definitions.lean:285
+#: Game/Doc/Definitions.lean:286
 msgid "§0 is a transition system over a room's occupancy, with a capacity of ten. It exists to\n"
 "show that §1 applies unchanged to a system it was not written for."
 msgstr ""
@@ -698,12 +705,12 @@ msgstr ""
 #. §0: `Move`
 #. §1: `toA`
 #. §2: `toB`
-#: Game/Doc/Definitions.lean:291
+#: Game/Doc/Definitions.lean:292
 msgid "A §0 takes one token from one bucket and puts it in the other: §1 or §2."
 msgstr ""
 
 #. §0: `tokens`
-#: Game/Doc/Definitions.lean:296
+#: Game/Doc/Definitions.lean:297
 msgid "§0 is a transition system over a pair of bucket contents. Nothing in its transition\n"
 "relation mentions the total, so conservation of the total is something to be proved — and it\n"
 "is the strengthening that makes the bound on one bucket inductive."
@@ -713,13 +720,13 @@ msgstr ""
 #. §1: `a`
 #. §2: `xs`
 #. §3: `xs`
-#: Game/Doc/Definitions.lean:303
+#: Game/Doc/Definitions.lean:304
 msgid "§0 inserts §1 into §2 in front of the first element it does not exceed. If §3 is\n"
 "sorted then so is the result, which is the data-structure invariant of World 3."
 msgstr ""
 
 #. §0: `isort`
-#: Game/Doc/Definitions.lean:309
+#: Game/Doc/Definitions.lean:310
 msgid "§0 is insertion sort written directly: sort the tail, then insert the head into the\n"
 "result."
 msgstr ""
@@ -728,7 +735,7 @@ msgstr ""
 #. §1: `i`
 #. §2: `xs`
 #. §3: `0`
-#: Game/Doc/Definitions.lean:317
+#: Game/Doc/Definitions.lean:318
 msgid "§0 reads the §1-th element of §2, returning §3 when the index is out of\n"
 "range — the behaviour of a language without bounds checks, modelled as a total Lean function\n"
 "with a documented default."
@@ -738,7 +745,7 @@ msgstr ""
 #. §1: `i`
 #. §2: `xs`
 #. §3: `none`
-#: Game/Doc/Definitions.lean:324
+#: Game/Doc/Definitions.lean:325
 msgid "§0 reads the §1-th element of §2 and returns §3 when the index is out\n"
 "of range, so that a caller cannot mistake a failure for data."
 msgstr ""
@@ -746,7 +753,7 @@ msgstr ""
 #. §0: `a`
 #. §1: `b`
 #. §2: `c`
-#: Game/Doc/Definitions.lean:330
+#: Game/Doc/Definitions.lean:331
 msgid "The observable actions of World 5's choice systems: §0, then one of §1 and §2."
 msgstr ""
 
@@ -754,7 +761,7 @@ msgstr ""
 #. §1: `l1`
 #. §2: `b`
 #. §3: `c`
-#: Game/Doc/Definitions.lean:335
+#: Game/Doc/Definitions.lean:336
 msgid "States of the system that chooses *after* its §0-step: from §1 both §2 and §3 are still\n"
 "available."
 msgstr ""
@@ -764,21 +771,21 @@ msgstr ""
 #. §2: `e0`
 #. §3: `b`
 #. §4: `c`
-#: Game/Doc/Definitions.lean:341
+#: Game/Doc/Definitions.lean:342
 msgid "States of the system that chooses *during* its §0-step: two different §1-transitions leave\n"
 "§2, one already committed to §3 and one to §4."
 msgstr ""
 
 #. §0: `chooseLate`
 #. §1: `a`
-#: Game/Doc/Definitions.lean:347
+#: Game/Doc/Definitions.lean:348
 msgid "§0 keeps both continuations open until after the §1."
 msgstr ""
 
 #. §0: `chooseEarly`
 #. §1: `a`
 #. §2: `chooseLate`
-#: Game/Doc/Definitions.lean:352
+#: Game/Doc/Definitions.lean:353
 msgid "§0 commits to a continuation as part of the §1. It offers an observer the same\n"
 "words as §2 and is nevertheless not interchangeable with it."
 msgstr ""
@@ -786,14 +793,14 @@ msgstr ""
 #. §0: `matchEL`
 #. §1: `chooseEarly`
 #. §2: `chooseLate`
-#: Game/Doc/Definitions.lean:358
+#: Game/Doc/Definitions.lean:359
 msgid "§0 relates each state of §1 to the state of §2 with the same\n"
 "remaining behavior. It is a simulation in that direction, and no relation is one in the other."
 msgstr ""
 
 #. §0: `Cslib.HasTau Label`
 #. §1: `τ`
-#: Game/Doc/Definitions.lean:364
+#: Game/Doc/Definitions.lean:365
 msgid "§0 marks one label §1 as internal — a step the system really takes that an\n"
 "observer cannot detect. Weak bisimilarity is bisimilarity that ignores such steps."
 msgstr ""
@@ -801,27 +808,27 @@ msgstr ""
 #. §0: `tau`
 #. §1: `τ`
 #. §2: `out`
-#: Game/Doc/Definitions.lean:370
+#: Game/Doc/Definitions.lean:371
 msgid "Labels with an internal action: §0, which is §1, and the observable §2."
 msgstr ""
 
-#: Game/Doc/Definitions.lean:375
+#: Game/Doc/Definitions.lean:376
 msgid "States of the implementation that does one invisible step before producing its output."
 msgstr ""
 
-#: Game/Doc/Definitions.lean:380
+#: Game/Doc/Definitions.lean:381
 msgid "States of the specification, which produces its output immediately."
 msgstr ""
 
 #. §0: `delayed`
 #. §1: `d0 -τ→ d1 -out→ d2`
-#: Game/Doc/Definitions.lean:385
+#: Game/Doc/Definitions.lean:386
 msgid "§0 performs §1: internal preparation, then the visible output."
 msgstr ""
 
 #. §0: `direct`
 #. §1: `n0 -out→ n1`
-#: Game/Doc/Definitions.lean:390
+#: Game/Doc/Definitions.lean:391
 msgid "§0 performs §1: the output, with no preparation."
 msgstr ""
 
@@ -829,13 +836,13 @@ msgstr ""
 #. §1: `d0`
 #. §2: `d1`
 #. §3: `n0`
-#: Game/Doc/Definitions.lean:395
+#: Game/Doc/Definitions.lean:396
 msgid "§0 relates both §1 and §2 to §3, because the step between them is invisible. It\n"
 "is a weak bisimulation, not a bisimulation."
 msgstr ""
 
 #. §0: `Cslib.LTS.IsBisimulation lts₁ lts₂ r`
-#: Game/Doc/Definitions.lean:401
+#: Game/Doc/Definitions.lean:402
 msgid "§0 requires one relation to answer challenges from **both**\n"
 "systems: every step of either side is matched by a step of the other on the same label,\n"
 "landing in related states. It is strictly stronger than a simulation each way by two unrelated\n"
@@ -845,13 +852,13 @@ msgstr ""
 #. §0: `Cslib.LTS.Bisimilarity lts₁ lts₂ s₁ s₂`
 #. §1: `s₁`
 #. §2: `s₂`
-#: Game/Doc/Definitions.lean:409
+#: Game/Doc/Definitions.lean:410
 msgid "§0 says *some* bisimulation relates §1 and §2. It is\n"
 "the largest bisimulation, so exhibiting any one of them establishes it."
 msgstr ""
 
 #. §0: `Cslib.LTS.TraceEq lts₁ lts₂ s₁ s₂`
-#: Game/Doc/Definitions.lean:415
+#: Game/Doc/Definitions.lean:416
 msgid "§0 says the two states offer an observer exactly the same\n"
 "words. Bisimilarity implies it; it does not imply bisimilarity, because a trace set forgets\n"
 "*when* a choice was made."
@@ -860,7 +867,7 @@ msgstr ""
 #. §0: `Cslib.LTS.STr lts s μ s'`
 #. §1: `μ`
 #. §2: `τ`
-#: Game/Doc/Definitions.lean:422
+#: Game/Doc/Definitions.lean:423
 msgid "§0 is the *saturated* transition relation: a §1-step with any amount\n"
 "of internal work allowed before and after, and §2 itself answerable by standing still."
 msgstr ""
@@ -868,7 +875,7 @@ msgstr ""
 #. §0: `Cslib.LTS.IsSWBisimulation`
 #. §1: `IsSWBisimulation.isWeakBisimulation`
 #. §2: `WeakBisimilarity`
-#: Game/Doc/Definitions.lean:428
+#: Game/Doc/Definitions.lean:429
 msgid "§0 is CSlib's convenient form of weak bisimulation: the challenge is\n"
 "a single transition and the answer is a saturated one. §1\n"
 "turns it into §2."
@@ -1252,64 +1259,89 @@ msgstr ""
 #. §5: `0`
 #. §6: `1`
 #. §7: `even`
-#. §8: `false`
-#. §9: `Cslib.FLTS.mtr`
-#. §10: `parityDA.mtr s xs`
-#. §11: `s`
-#. §12: `xs`
-#. §13: `[true, false, true]`
-#. §14: `1`
-#. §15: `false`
-#. §16: `decide`
+#. §8: `Bool`
+#. §9: `true`
+#. §10: `false`
+#. §11: `true`
+#. §12: `1`
+#. §13: `false`
+#. §14: `0`
+#. §15: `101`
+#. §16: `[true, false, true]`
+#. §17: `false`
+#. §18: `even`
+#. §19: `true`
+#. §20: `odd`
+#. §21: `false`
+#. §22: `Cslib.FLTS.mtr`
+#. §23: `parityDA.mtr s xs`
+#. §24: `s`
+#. §25: `xs`
+#. §26: `101`
+#. §27: `[true, false, true]`
+#. §28: `1`
+#. §29: `even`
+#. §30: `false`
+#. §31: `decide`
 #: Game/Levels/Behavior/L01_ReadingAWord.lean:10
 msgid "A **state machine** is the simplest honest picture of a running program: a set of states, and\n"
 "a rule saying which state you move to when the next input arrives.\n"
 "\n"
-"CSlib packages exactly that as §0 — a transition function §1 and a §2\n"
-"state. Our machine is §3. It reads a word of bits and keeps one bit of state: whether\n"
-"it has seen an odd number of §4s so far.\n"
+"CSlib packages exactly that as §0: a transition function §1 and a §2\n"
+"state. Our machine is §3. Its input is a **word**, a finite sequence of symbols that\n"
+"the machine reads one at a time; here the symbols are bits. Its state is a single bit too:\n"
+"whether it has seen an odd number of §4s so far.\n"
 "\n"
 "![The parity automaton](images/en/parity-automaton.svg)\n"
 "\n"
-"Reading §5 leaves the state alone; reading §6 flips it. The machine starts in §7, which\n"
-"in Lean is written §8.\n"
+"Reading §5 leaves the state alone; reading §6 flips it. The machine starts in §7.\n"
 "\n"
-"To *run* the machine over a whole word, CSlib gives you §9:\n"
-"§10 is the state you reach by starting in §11 and reading every symbol of\n"
-"§12 in turn.\n"
+"In Lean, both the input bits and the state are §8s, so §9 and §10 play two roles:\n"
 "\n"
-"Before proving anything about every word, run the machine on one. The word\n"
-"§13 has two §14s in it, so the machine should finish in §15.\n"
+"* as an input symbol, §11 is the bit §12 and §13 is the bit §14, so the word §15 is\n"
+"  the list §16;\n"
+"* as a state, §17 means §18 and §19 means §20, so the machine starts in §21.\n"
 "\n"
-"This is a goal Lean can settle by *computing*: both sides are concrete values, and §16\n"
+"To *run* the machine over a whole word, CSlib gives you §22:\n"
+"§23 is the state you reach by starting in §24 and reading every symbol of\n"
+"§25 in turn.\n"
+"\n"
+"Before proving anything about every word, run the machine on one. The word §26, written\n"
+"§27, has two §28s in it, so the machine should finish in §29, which is\n"
+"§30.\n"
+"\n"
+"This is a goal Lean can settle by *computing*: both sides are concrete values, and §31\n"
 "evaluates them and compares."
 msgstr ""
 
 #. §0: `parity_run : parityDA.mtr parityDA.start [true, false, true] = false`
 #. §1: `101`
-#. §2: `even`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:35
+#. §2: `[true, false, true]`
+#. §3: `even`
+#. §4: `false`
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:42
 msgid "§0\n"
 "\n"
-"Reading the word §1 leaves the parity automaton in its §2 state."
+"Reading the word §1, written §2, leaves the parity automaton in its\n"
+"§3 state, §4."
 msgstr ""
 
 #. §0: `[true, false, true]`
 #. §1: `false`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:42
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:50
 msgid "Run the parity automaton from its start state over the word §0 and\n"
 "confirm it finishes in §1."
 msgstr ""
 
 #. §0: `decide`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:45
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:53
 msgid "Everything here is a concrete value, so there is nothing to reason about — only\n"
 "something to compute. §0 evaluates both sides and checks they agree."
 msgstr ""
 
 #. §0: `1`
 #. §1: `false`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:49
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:57
 msgid "Two §0s, so the parity is even, so the machine ends in §1. The automaton agrees.\n"
 "\n"
 "That is testing, and it is worth doing: it is how you find out that you wrote down the machine\n"
@@ -1894,43 +1926,66 @@ msgstr ""
 
 #. §0: `«{xs}»`
 #. §1: `generalizing`
+#. §2: `induction «{xs}» with`
+#. §3: `| nil => …`
+#. §4: `| cons b bs ih => …`
+#. §5: `induction «{xs}»`
+#. §6: `head`
+#. §7: `tail`
+#. §8: `tail_ih`
 #: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:57
 msgid "Now induct on §0. No §1 is needed this time: neither function carries\n"
-"a state across the recursion."
+"a state across the recursion.\n"
+"\n"
+"You choose the names in the second case by writing the cases out:\n"
+"§2, then §3 and §4 on the lines below. Plain\n"
+"§5 works too, and calls them §6, §7 and §8 instead."
 msgstr ""
 
 #. §0: `simp [oddOnes, countOnes]`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:61
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:65
 msgid "Both functions on the empty word are immediate: §0."
 msgstr ""
 
-#. §0: `cases b`
+#. §0: `cases «{b}»`
 #. §1: `false`
 #. §2: `true`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:64
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:68
 msgid "Split on the first bit: §0. A §1 contributes nothing to either side; a\n"
 "§2 flips the parity on one side and adds one to the count on the other."
 msgstr ""
 
-#. §0: `simpa [oddOnes, countOnes] using ih`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:67
+#. §0: `simpa [oddOnes, countOnes] using «{ih}»`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:71
 msgid "§0 rewrites both sides and lands on the\n"
 "induction hypothesis."
 msgstr ""
 
-#. §0: `oddOnes bs`
-#. §1: `true`
-#. §2: `false`
-#. §3: `«{ih}»`
-#. §4: `countOnes bs % 2`
-#. §5: `omega`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:70
-msgid "Unfold both definitions, then split on what §0 is. Once that is a\n"
-"concrete §1 or §2, §3 pins down §4 and §5 finishes the\n"
-"arithmetic."
+#. §0: `simp only [oddOnes, countOnes]`
+#. §1: `oddOnes «{bs}»`
+#. §2: `cases h : oddOnes «{bs}»`
+#. §3: `h :`
+#. §4: `h : oddOnes «{bs}» = false`
+#. §5: `= true`
+#. §6: `«{ih}»`
+#. §7: `countOnes «{bs}» % 2`
+#. §8: `cases oddOnes «{bs}»`
+#. §9: `simp_all`
+#. §10: `omega`
+#. §11: `cases h : oddOnes «{bs}» <;> simp_all <;> omega`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:74
+msgid "Unfold both definitions with §0. The goal now depends\n"
+"on the value of §1, so split on it with §2.\n"
+"\n"
+"The §3 matters. It keeps the equation §4 (or §5) in each\n"
+"case, and with it the induction hypothesis §6 tells you §7. Plain\n"
+"§8 would forget which value you are in.\n"
+"\n"
+"Then §9 and §10 finish each case:\n"
+"§11."
 msgstr ""
 
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:76
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:86
 msgid "The machine and the program agree — and they agree even though their states are not the same\n"
 "kind of thing.\n"
 "\n"
@@ -1952,16 +2007,16 @@ msgstr ""
 msgid "Before you can say what a program *should* do, you need a way to say what it *does*.\n"
 "\n"
 "This world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**\n"
-"and **invariants**. We work with a deterministic automaton from CSlib, small enough to hold in\n"
-"your head, and build up from running it on one word to proving properties that hold for every\n"
-"possible input — and for a second machine, properties that hold for every possible run.\n"
+"and **invariants**. We start with a deterministic automaton from CSlib, small enough to hold in\n"
+"your head. First you run it on a single input, then you prove properties that hold for every\n"
+"possible input. A second machine then brings properties that hold for every possible run.\n"
 "\n"
-"The machine here reads bits and tracks parity. It is a toy, but the move you make in this\n"
-"world is the one you will make for the rest of the game: replace *I ran it and it looked\n"
-"right* with *here is an argument covering all runs*.\n"
+"The first machine reads bits and tracks parity. It is a toy, but the move you make in this\n"
+"world is the one you will make for the rest of the game: replace “I ran it and it looked\n"
+"right” with “here is an argument that covers every run”.\n"
 "\n"
-"The last level is the bridge. A state machine is a model of a program, not a replacement for\n"
-"one, and World 2 onwards proves things about ordinary Lean functions."
+"The last level connects machines to programs. A state machine is a model of a program, not a\n"
+"replacement for one, and from World 2 onwards you prove things about ordinary Lean functions."
 msgstr ""
 
 #: Game/Levels/Specification/L01_AContractForAFunction.lean:8
@@ -5724,10 +5779,12 @@ msgid "Most programmers test. This game is about the other thing you can do: **p
 "transition systems in World 3, and asks when one implementation may replace another.\n"
 "\n"
 "No prior formal-methods, automata or CSlib knowledge is assumed. Some basic Lean tactic\n"
-"experience will help: §0, §1, §2, §3, and elementary induction."
+"experience will help: §0, §1, §2, §3, and elementary induction. If these are\n"
+"new to you, play the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)\n"
+"first."
 msgstr ""
 
-#: Game.lean:33
+#: Game.lean:35
 msgid "**Introduction to Program Verification**\n"
 "\n"
 "An introduction to program verification in Lean 4, built on\n"
@@ -5739,11 +5796,15 @@ msgid "**Introduction to Program Verification**\n"
 "Diagrams are original and shipped with the game."
 msgstr ""
 
-#: Game.lean:53
+#: Game.lean:55
+msgid "NNG"
+msgstr ""
+
+#: Game.lean:56
 msgid "Specify, reason about, and verify programs in Lean 4."
 msgstr ""
 
-#: Game.lean:54
+#: Game.lean:57
 msgid "Learn program verification with CSlib abstractions: explore state-based models,\n"
 "write specifications that describe intended behavior, prove invariants that hold across executions,\n"
 "and verify a complete sorting implementation. An optional branch covers refinement, simulation and\n"

@@ -12,21 +12,28 @@ Introduction
 A **state machine** is the simplest honest picture of a running program: a set of states, and
 a rule saying which state you move to when the next input arrives.
 
-CSlib packages exactly that as `Cslib.Automata.DA` — a transition function `tr` and a `start`
-state. Our machine is `parityDA`. It reads a word of bits and keeps one bit of state: whether
-it has seen an odd number of `1`s so far.
+CSlib packages exactly that as `Cslib.Automata.DA`: a transition function `tr` and a `start`
+state. Our machine is `parityDA`. Its input is a **word**, a finite sequence of symbols that
+the machine reads one at a time; here the symbols are bits. Its state is a single bit too:
+whether it has seen an odd number of `1`s so far.
 
 ![The parity automaton](images/en/parity-automaton.svg)
 
-Reading `0` leaves the state alone; reading `1` flips it. The machine starts in `even`, which
-in Lean is written `false`.
+Reading `0` leaves the state alone; reading `1` flips it. The machine starts in `even`.
+
+In Lean, both the input bits and the state are `Bool`s, so `true` and `false` play two roles:
+
+* as an input symbol, `true` is the bit `1` and `false` is the bit `0`, so the word `101` is
+  the list `[true, false, true]`;
+* as a state, `false` means `even` and `true` means `odd`, so the machine starts in `false`.
 
 To *run* the machine over a whole word, CSlib gives you `Cslib.FLTS.mtr`:
 `parityDA.mtr s xs` is the state you reach by starting in `s` and reading every symbol of
 `xs` in turn.
 
-Before proving anything about every word, run the machine on one. The word
-`[true, false, true]` has two `1`s in it, so the machine should finish in `false`.
+Before proving anything about every word, run the machine on one. The word `101`, written
+`[true, false, true]`, has two `1`s in it, so the machine should finish in `even`, which is
+`false`.
 
 This is a goal Lean can settle by *computing*: both sides are concrete values, and `decide`
 evaluates them and compares.
@@ -35,7 +42,8 @@ evaluates them and compares.
 /--
 `parity_run : parityDA.mtr parityDA.start [true, false, true] = false`
 
-Reading the word `101` leaves the parity automaton in its `even` state.
+Reading the word `101`, written `[true, false, true]`, leaves the parity automaton in its
+`even` state, `false`.
 -/
 TheoremDoc parity_run as "parity_run" in "States & Transitions"
 

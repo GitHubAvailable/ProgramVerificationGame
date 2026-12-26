@@ -27,7 +27,9 @@ path you will get a theorem for nothing that would otherwise have cost you an in
 transition systems in World 3, and asks when one implementation may replace another.
 
 No prior formal-methods, automata or CSlib knowledge is assumed. Some basic Lean tactic
-experience will help: `intro`, `exact`, `rw`, `simp`, and elementary induction.
+experience will help: `intro`, `exact`, `rw`, `simp`, and elementary induction. If these are
+new to you, play the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)
+first.
 "
 
 Info "
@@ -50,6 +52,7 @@ Dependency Properties → Refinement
 
 /-! Information to be displayed on the server's landing page. -/
 Languages "en" "zh"
+Prerequisites "NNG"
 CaptionShort "Specify, reason about, and verify programs in Lean 4."
 CaptionLong "Learn program verification with CSlib abstractions: explore state-based models,
 write specifications that describe intended behavior, prove invariants that hold across executions,
