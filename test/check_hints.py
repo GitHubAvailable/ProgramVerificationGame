@@ -25,45 +25,16 @@ Exceptions are listed in ALLOWED below, each with its reason.
 
 Usage: python3 test/check_hints.py [-v]   (-v also lists every unreachable hint)
 """
-import glob, os, re, sys
+import os, re, sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import levels
 
 # (level file stem, name or kind) pairs that are deliberate, with the reason.
 ALLOWED = {
 }
 
-HINT_RE = re.compile(r'Hint\s*(\((?P<opts>[^)]*)\))?\s*"(?P<text>(?:[^"\\]|\\.)*)"', re.S)
 IDENT = r"[^\W\d][\w'₀-₉!?]*"
 KEYWORDS = {'with', 'at', 'rfl', '_', 'using', 'only', 'by', 'fun', 'generalizing'}
-
-
-def proof_of(src):
-    m = re.search(r'^Statement\b(?P<head>.*?):=\s*by\s*\n(?P<proof>.*?)(?=^\S|\Z)', src, re.S | re.M)
-    return m.group('head'), m.group('proof'), src.count('\n', 0, m.start('proof'))
-
-
-def items_of(proof):
-    """Split a proof into ('hint', col, line, hidden, text) and ('tac', col, line, text)."""
-    items, pos = [], 0
-    line_of = lambda i: proof.count('\n', 0, i) + 1
-    def add_tactics(chunk, start):
-        offset = start
-        for raw in chunk.split('\n'):
-            if raw.strip() and raw.strip() != '·':
-                col = len(raw) - len(raw.lstrip())
-                items.append(('tac', col, line_of(offset), raw.strip()))
-            offset += len(raw) + 1
-    for h in HINT_RE.finditer(proof):
-        add_tactics(proof[pos:h.start()], pos)
-        line_start = proof.rfind('\n', 0, h.start()) + 1
-        prefix = proof[line_start:h.start()]
-        col = len(prefix) - len(prefix.lstrip())  # the column of the `·`, if there is one
-        hidden = bool(h.group('opts') and re.search(r'hidden\s*:=\s*true', h.group('opts')))
-        items.append(('hint', col, line_of(h.start()), hidden, h.group('text'), prefix.strip() == '·'))
-        pos = h.end()
-    add_tactics(proof[pos:], pos)
-    return items
 
 
 def bindings(text):
@@ -91,11 +62,9 @@ def bindings(text):
 
 
 def check(path):
-    src = open(path, encoding='utf-8').read()
     stem = os.path.splitext(os.path.basename(path))[0]
-    head, proof, offset = proof_of(src)
-    items = [it[:2] + (it[2] + offset,) + it[3:] for it in items_of(proof)]
-    base = min(it[1] for it in items)
+    items = levels.level_items(path)
+    reach, starts = levels.walk(items)
     problems, unreachable = [], []
 
     # Scopes: (names, start index, column, is_alternative)
@@ -123,52 +92,24 @@ def check(path):
                 out.update(names)
         return out
 
-    # The start of each top-level step: the step's head line at the base column.
-    # A hint at the base column, outside any step, sits at the start of the step after it.
-    step_head = None
-    seen_tactic_in_step = False
-    starts = {}  # head index -> list of hidden hint indices at the step start
-    pending = []  # hidden hints at the base column, waiting for the step they start
     for i, it in enumerate(items):
-        kind, col = it[0], it[1]
-        if kind == 'tac' and col == base:
-            step_head = i
-            t = it[3]
-            opens_block = t.startswith('·') and t.strip() == '·' or re.match(r'(\||case\b|next\b).*=>\s*$', t)
-            seen_tactic_in_step = not opens_block
-            starts.setdefault(i, []).extend(pending)
-            pending = []
+        if it[0] != 'hint':
             continue
-        if kind == 'hint':
-            hidden, text, on_bullet = it[3], it[4], it[5]
-            if col == base and not on_bullet:
-                reachable = True
-                if hidden:
-                    pending.append(i)
-            elif col == base and on_bullet:
-                # `· Hint "…"` at the base column opens a new top-level step.
-                step_head, seen_tactic_in_step = i, False
-                starts.setdefault(i, [])
-                reachable = True
-            else:
-                reachable = not seen_tactic_in_step
-            if reachable and hidden and step_head is not None and not (col == base and not on_bullet):
-                starts.setdefault(step_head, []).append(i)
-            if not reachable and not hidden:
-                unreachable.append((i, step_head, it[2], text))
+        hidden, text = it[3], it[4]
+        reachable, step_head = reach[i]
+        if not reachable and not hidden:
+            unreachable.append((i, step_head, it[2], text))
 
-            plain = re.sub(r'\{[^}]*\}', '', text)
-            spans = re.findall(r'`([^`]*)`', plain)
-            literal = sorted({tok for s in spans for tok in re.findall(IDENT, s)} & in_scope(i))
-            for name in literal:
-                if (stem, name) not in ALLOWED:
-                    problems.append(f'line {it[2]}: literal name `{name}` (write `{{{name}}}`)')
-            for s in spans:
-                if re.search(r'\b(induction|cases)\b[^`]*\bwith\s*$', s.strip()) or re.match(r'\|\s*\w+.*=>', s.strip()):
-                    if (stem, 'with') not in ALLOWED:
-                        problems.append(f'line {it[2]}: recommends `with` cases: `{s.strip()}`')
-        elif kind == 'tac':
-            seen_tactic_in_step = True
+        plain = re.sub(r'\{[^}]*\}', '', text)
+        spans = re.findall(r'`([^`]*)`', plain)
+        literal = sorted({tok for s in spans for tok in re.findall(IDENT, s)} & in_scope(i))
+        for name in literal:
+            if (stem, name) not in ALLOWED:
+                problems.append(f'line {it[2]}: literal name `{name}` (write `{{{name}}}`)')
+        for s in spans:
+            if re.search(r'\b(induction|cases)\b[^`]*\bwith\s*$', s.strip()) or re.match(r'\|\s*\w+.*=>', s.strip()):
+                if (stem, 'with') not in ALLOWED:
+                    problems.append(f'line {it[2]}: recommends `with` cases: `{s.strip()}`')
 
     missing = {}
     for i, head_i, line, text in unreachable:
@@ -184,7 +125,7 @@ def check(path):
 
 def main():
     verbose = '-v' in sys.argv
-    files = sorted(glob.glob(os.path.join(REPO, 'Game', 'Levels', '*', 'L*.lean')))
+    files = levels.level_files()
     failed = 0
     total_unreachable = 0
     for path in files:

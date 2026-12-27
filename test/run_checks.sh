@@ -3,12 +3,12 @@
 #
 # Each log opens with the toolchain, the resolved dependency revisions and a fingerprint of
 # the game sources, so a log can be matched to the tree it describes instead of being taken
-# on trust. The browser tests live in test/play_levels.py and test/check_inventory_docs.py;
-# they need a running server and are not run from here.
+# on trust. test/play_levels_api.py plays every level on a running Game Server, so it is not
+# run from here.
 #
-# check_names.py is the cheap stand-in for the part of the browser test that catches an
-# unlocked name: that failure shows up in the browser as a level which simply never completes,
-# while the proof itself elaborates and the info view reads "No goals".
+# check_names.py is the offline stand-in for the part of that test which catches an unlocked
+# name: that failure shows up in the game as a level which simply never completes, while the
+# proof itself elaborates and the info view reads "No goals".
 #
 # Usage: bash test/run_checks.sh
 set -u

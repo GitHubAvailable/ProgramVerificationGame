@@ -5,7 +5,7 @@ The Game Server rejects a proof that mentions a name the level has not unlocked,
 rejection is easy to miss: the proof still elaborates, the info view reads *No goals*, and
 the only sign is that the level never registers as completed. This reproduces the server's
 rule offline, against the generated game data, so the whole game can be audited in seconds
-instead of a browser run per level.
+instead of a server run per level.
 
 The rule, from `GameServer/Runner.lean:findForbiddenTactics`:
 
