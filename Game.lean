@@ -42,6 +42,14 @@ Available in English and Simplified Chinese — switch under *Menu → Preferenc
 
 Built with the [Lean 4 Game Server](https://github.com/leanprover-community/lean4game).
 Diagrams are original and shipped with the game.
+
+**About hints.** Hints follow your proof one step at a time. A step is a line together with the
+lines indented below it, so while you work inside an indented block (for example a case after
+`·`) the hints pause. If you get stuck there, use **Next hint** at the start of that case, or
+write the case's tactics as unindented lines.
+
+This is a limitation of the current Game Server, not part of the game's design. The game will
+make full use of hints inside nested proofs once the server supports it.
 "
 
 /-! The world tree. The core path runs Behavior → Specification → Properties → Verification.

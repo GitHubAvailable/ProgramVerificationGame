@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.36.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26\n"
+"POT-Creation-Date: 2026-12-27\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -1378,19 +1378,24 @@ msgid "Here is a claim that is not about one run but about *all* of them: **read
 "\n"
 "You could write the two cases out with focus dots §8. It is shorter to write\n"
 "§9, which means *split into cases, then run §10 on every goal the split\n"
-"produced*."
+"produced*.\n"
+"\n"
+"A note on hints: they follow your proof one step at a time, and a step is a line together with\n"
+"the lines indented below it. So while you work inside a case that spans several indented lines,\n"
+"the hints pause. If you get stuck there, use **Next hint** at the start of that case, or write\n"
+"the case's tactics as unindented lines."
 msgstr ""
 
 #. §0: `parity_two_ones : parityDA.mtr s [true, true] = s`
 #. §1: `1`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:28
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:33
 msgid "§0\n"
 "\n"
 "Reading two §1s returns the parity automaton to whichever state it started in."
 msgstr ""
 
 #. §0: `[true, true]`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:35
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:40
 msgid "Show that reading the word §0 leaves the parity automaton in the state it\n"
 "started in — whichever state that was."
 msgstr ""
@@ -1400,7 +1405,7 @@ msgstr ""
 #. §2: `cases s`
 #. §3: `rfl`
 #. §4: `cases s <;> rfl`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:38
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:43
 msgid "§0 is a §1, so there are only two possibilities. Split them with §2,\n"
 "and each goal becomes a concrete computation that §3 closes.\n"
 "\n"
@@ -1408,7 +1413,7 @@ msgid "§0 is a §1, so there are only two possibilities. Split them with §2,\n
 msgstr ""
 
 #. §0: `Bool`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:44
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:49
 msgid "A statement about every starting state, proved by exhausting the starting states.\n"
 "\n"
 "That worked because §0 has two inhabitants. The *words* the machine reads are a different\n"
@@ -1926,37 +1931,57 @@ msgstr ""
 
 #. §0: `«{xs}»`
 #. §1: `generalizing`
-#. §2: `induction «{xs}» with`
-#. §3: `| nil => …`
-#. §4: `| cons b bs ih => …`
-#. §5: `induction «{xs}»`
-#. §6: `head`
-#. §7: `tail`
-#. §8: `tail_ih`
+#. §2: `induction «{xs}»`
+#. §3: `head :: tail`
+#. §4: `tail_ih`
+#. §5: `·`
 #: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:57
 msgid "Now induct on §0. No §1 is needed this time: neither function carries\n"
 "a state across the recursion.\n"
 "\n"
-"You choose the names in the second case by writing the cases out:\n"
-"§2, then §3 and §4 on the lines below. Plain\n"
-"§5 works too, and calls them §6, §7 and §8 instead."
+"§2 leaves two goals: the empty word, and a word §3 with the\n"
+"induction hypothesis §4. Take them in turn, each after a focus dot §5."
 msgstr ""
 
 #. §0: `simp [oddOnes, countOnes]`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:65
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:64
 msgid "Both functions on the empty word are immediate: §0."
 msgstr ""
 
 #. §0: `cases «{b}»`
 #. §1: `false`
 #. §2: `true`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:68
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:67
 msgid "Split on the first bit: §0. A §1 contributes nothing to either side; a\n"
 "§2 flips the parity on one side and adds one to the count on the other."
 msgstr ""
 
-#. §0: `simpa [oddOnes, countOnes] using «{ih}»`
+#. §0: `false`
+#. §1: `simpa [oddOnes, countOnes] using «{ih}»`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:69
+msgid "In the §0 case, §1 rewrites\n"
+"both sides and lands on the induction hypothesis."
+msgstr ""
+
+#. §0: `true`
+#. §1: `simp only [oddOnes, countOnes]`
+#. §2: `oddOnes «{bs}»`
+#. §3: `cases h : oddOnes «{bs}»`
+#. §4: `h :`
+#. §5: `oddOnes «{bs}» = false`
+#. §6: `= true`
+#. §7: `«{ih}»`
+#. §8: `simp_all`
+#. §9: `omega`
 #: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:71
+msgid "In the §0 case, unfold both definitions with\n"
+"§1, then split on the value of §2 with\n"
+"§3. The §4 keeps the equation §5 (or §6),\n"
+"which the induction hypothesis §7 needs. Finish each case with §8 and §9."
+msgstr ""
+
+#. §0: `simpa [oddOnes, countOnes] using «{ih}»`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:76
 msgid "§0 rewrites both sides and lands on the\n"
 "induction hypothesis."
 msgstr ""
@@ -1973,7 +1998,7 @@ msgstr ""
 #. §9: `simp_all`
 #. §10: `omega`
 #. §11: `cases h : oddOnes «{bs}» <;> simp_all <;> omega`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:74
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:79
 msgid "Unfold both definitions with §0. The goal now depends\n"
 "on the value of §1, so split on it with §2.\n"
 "\n"
@@ -1985,7 +2010,7 @@ msgid "Unfold both definitions with §0. The goal now depends\n"
 "§11."
 msgstr ""
 
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:86
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:91
 msgid "The machine and the program agree — and they agree even though their states are not the same\n"
 "kind of thing.\n"
 "\n"
@@ -5784,6 +5809,7 @@ msgid "Most programmers test. This game is about the other thing you can do: **p
 "first."
 msgstr ""
 
+#. §0: `·`
 #: Game.lean:35
 msgid "**Introduction to Program Verification**\n"
 "\n"
@@ -5793,18 +5819,26 @@ msgid "**Introduction to Program Verification**\n"
 "Available in English and Simplified Chinese — switch under *Menu → Preferences*.\n"
 "\n"
 "Built with the [Lean 4 Game Server](https://github.com/leanprover-community/lean4game).\n"
-"Diagrams are original and shipped with the game."
+"Diagrams are original and shipped with the game.\n"
+"\n"
+"**About hints.** Hints follow your proof one step at a time. A step is a line together with the\n"
+"lines indented below it, so while you work inside an indented block (for example a case after\n"
+"§0) the hints pause. If you get stuck there, use **Next hint** at the start of that case, or\n"
+"write the case's tactics as unindented lines.\n"
+"\n"
+"This is a limitation of the current Game Server, not part of the game's design. The game will\n"
+"make full use of hints inside nested proofs once the server supports it."
 msgstr ""
 
-#: Game.lean:55
+#: Game.lean:63
 msgid "NNG"
 msgstr ""
 
-#: Game.lean:56
+#: Game.lean:64
 msgid "Specify, reason about, and verify programs in Lean 4."
 msgstr ""
 
-#: Game.lean:57
+#: Game.lean:65
 msgid "Learn program verification with CSlib abstractions: explore state-based models,\n"
 "write specifications that describe intended behavior, prove invariants that hold across executions,\n"
 "and verify a complete sorting implementation. An optional branch covers refinement, simulation and\n"

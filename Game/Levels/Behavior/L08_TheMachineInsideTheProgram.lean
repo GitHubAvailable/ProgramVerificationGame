@@ -57,9 +57,8 @@ Statement parity_abstracts_count (xs : List Bool) :
   Hint "Now induct on `{xs}`. No `generalizing` is needed this time: neither function carries
   a state across the recursion.
 
-  You choose the names in the second case by writing the cases out:
-  `induction {xs} with`, then `| nil => …` and `| cons b bs ih => …` on the lines below. Plain
-  `induction {xs}` works too, and calls them `head`, `tail` and `tail_ih` instead."
+  `induction {xs}` leaves two goals: the empty word, and a word `head :: tail` with the
+  induction hypothesis `tail_ih`. Take them in turn, each after a focus dot `·`."
   induction xs with
   | nil =>
     Hint "Both functions on the empty word are immediate: `simp [oddOnes, countOnes]`."
@@ -67,6 +66,12 @@ Statement parity_abstracts_count (xs : List Bool) :
   | cons b bs ih =>
     Hint "Split on the first bit: `cases {b}`. A `false` contributes nothing to either side; a
     `true` flips the parity on one side and adds one to the count on the other."
+    Hint (hidden := true) "In the `false` case, `simpa [oddOnes, countOnes] using {ih}` rewrites
+    both sides and lands on the induction hypothesis."
+    Hint (hidden := true) "In the `true` case, unfold both definitions with
+    `simp only [oddOnes, countOnes]`, then split on the value of `oddOnes {bs}` with
+    `cases h : oddOnes {bs}`. The `h :` keeps the equation `oddOnes {bs} = false` (or `= true`),
+    which the induction hypothesis `{ih}` needs. Finish each case with `simp_all` and `omega`."
     cases b
     · Hint "`simpa [oddOnes, countOnes] using {ih}` rewrites both sides and lands on the
       induction hypothesis."

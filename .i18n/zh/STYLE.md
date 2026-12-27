@@ -17,7 +17,8 @@ sentences freely.
 
 ## Emphasis
 
-- Bold only where a term is defined, e.g. **状态**.
+- Bold only where a term is defined, e.g. **状态**, or where the English bolds a heading or
+  a label, e.g. **关于提示。**
 - No italics. Chinese fonts have none and browsers slant the glyphs instead. Put quoted words
   in “ ”, and otherwise let the wording carry the contrast instead of marking it.
 

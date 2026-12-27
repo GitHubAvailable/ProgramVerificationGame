@@ -1642,24 +1642,25 @@ msgid "Here is a claim that is not about one run but about *all* of them: **read
 "\n"
 "You could write the two cases out with focus dots §8. It is shorter to write\n"
 "§9, which means *split into cases, then run §10 on every goal the split\n"
-"produced*."
-msgstr "下面这个论断不是关于某一次运行，而是关于*所有*运行的：**读 §0 总是\n"
-"把机器带回它出发的地方。**\n"
+"produced*.\n"
 "\n"
-"翻转两次互相抵消。这从图上看是显然的，而且若你一个一个检查那两个状态，\n"
-"对每一个也是显然的。本关的要点在于，*一个一个检查它们就是一个证明*——\n"
-"只要它们只有有限多个，而且你一个也没漏。\n"
+"A note on hints: they follow your proof one step at a time, and a step is a line together with\n"
+"the lines indented below it. So while you work inside a case that spans several indented lines,\n"
+"the hints pause. If you get stuck there, use **Next hint** at the start of that case, or write\n"
+"the case's tactics as unindented lines."
+msgstr "下面这个论断说的不是某一次运行，而是所有运行：**读入 §0 之后，机器总会回到出发时的状态。**\n"
 "\n"
-"§1 做的正是这件事：它把证明按 §2 的构造子拆成每个一个目标。既然\n"
-"§3，你会得到两个目标，一个把 §4 换成 §5，另一个把 §6 换成\n"
-"§7。在每个目标里，一切又都是具体的了。\n"
+"翻转两次会互相抵消。从图上一眼就能看出来；把两个状态逐个检查，每一个也都显然成立。本关的要点在于：逐个检查本身就是一个证明，前提是情形只有有限多个，而且一个都没有漏掉。\n"
 "\n"
-"你可以用聚焦点 §8 把两种情形分别写出来。更短的写法是\n"
-"§9，意思是*拆成各种情形，然后对拆出来的每个目标都跑一遍 §10*。"
+"§1 做的正是这件事：它按 §2 的构造子把证明拆成若干个目标，每个构造子一个。因为 §3，你会得到两个目标：一个把 §4 换成 §5，另一个把 §6 换成 §7。在每个目标里，一切又都是具体的值了。\n"
+"\n"
+"你可以用聚焦符号 §8 把两种情形分别写出来。更简短的写法是 §9，意思是“先拆分情形，再对拆出的每个目标运行 §10”。\n"
+"\n"
+"关于提示：提示会跟着你的证明一步一步给出，而一步是指一行，连同它下面缩进的各行。所以当你在一个占据多行缩进的情形里写证明时，提示会暂停。如果在那里卡住了，可以在这个情形开始处点击“下一条提示”，或者把这个情形的策略写成不缩进的单独几行。"
 
 #. §0: `parity_two_ones : parityDA.mtr s [true, true] = s`
 #. §1: `1`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:28
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:33
 msgid "§0\n"
 "\n"
 "Reading two §1s returns the parity automaton to whichever state it started in."
@@ -1668,7 +1669,7 @@ msgstr "§0\n"
 "读两个 §1 会把奇偶自动机带回它出发时所在的那个状态。"
 
 #. §0: `[true, true]`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:35
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:40
 msgid "Show that reading the word §0 leaves the parity automaton in the state it\n"
 "started in — whichever state that was."
 msgstr "证明读完字符串 §0 后，奇偶自动机仍停在它出发时所在的状态——\n"
@@ -1679,7 +1680,7 @@ msgstr "证明读完字符串 §0 后，奇偶自动机仍停在它出发时所�
 #. §2: `cases s`
 #. §3: `rfl`
 #. §4: `cases s <;> rfl`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:38
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:43
 msgid "§0 is a §1, so there are only two possibilities. Split them with §2,\n"
 "and each goal becomes a concrete computation that §3 closes.\n"
 "\n"
@@ -1690,7 +1691,7 @@ msgstr "§0 是一个 §1，所以只有两种可能。用 §2 把它们拆开�
 "写 §4 可以一次做完两件事。"
 
 #. §0: `Bool`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:44
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:49
 msgid "A statement about every starting state, proved by exhausting the starting states.\n"
 "\n"
 "That worked because §0 has two inhabitants. The *words* the machine reads are a different\n"
@@ -2365,40 +2366,60 @@ msgstr "先用 §0 把机器替换成它算出的东西。剩下的是一个\n"
 
 #. §0: `«{xs}»`
 #. §1: `generalizing`
-#. §2: `induction «{xs}» with`
-#. §3: `| nil => …`
-#. §4: `| cons b bs ih => …`
-#. §5: `induction «{xs}»`
-#. §6: `head`
-#. §7: `tail`
-#. §8: `tail_ih`
+#. §2: `induction «{xs}»`
+#. §3: `head :: tail`
+#. §4: `tail_ih`
+#. §5: `·`
 #: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:57
 msgid "Now induct on §0. No §1 is needed this time: neither function carries\n"
 "a state across the recursion.\n"
 "\n"
-"You choose the names in the second case by writing the cases out:\n"
-"§2, then §3 and §4 on the lines below. Plain\n"
-"§5 works too, and calls them §6, §7 and §8 instead."
+"§2 leaves two goals: the empty word, and a word §3 with the\n"
+"induction hypothesis §4. Take them in turn, each after a focus dot §5."
 msgstr "现在对 §0 做归纳。这次不需要 §1：两个函数在递归时都不携带状态。\n"
 "\n"
-"如果想自己给第二种情形中的变量命名，可以把各个情形写出来：先写 §2，再在下面几行分别写 §3 和 §4。直接写 §5 也可以，这时变量会被命名为 §6、§7 和 §8。"
+"§2 会留下两个目标：一个是空串，另一个是形如 §3 的字符串，并带有归纳假设 §4。依次处理它们，每个目标写在一个聚焦符号 §5 之后。"
 
 #. §0: `simp [oddOnes, countOnes]`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:65
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:64
 msgid "Both functions on the empty word are immediate: §0."
 msgstr "两个函数在空串上的值都是立刻可得的：§0。"
 
 #. §0: `cases «{b}»`
 #. §1: `false`
 #. §2: `true`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:68
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:67
 msgid "Split on the first bit: §0. A §1 contributes nothing to either side; a\n"
 "§2 flips the parity on one side and adds one to the count on the other."
 msgstr "对第一个比特做分情形：§0。一个 §1 对两边都没有贡献；一个\n"
 "§2 则在一边翻转奇偶性，在另一边把计数加一。"
 
-#. §0: `simpa [oddOnes, countOnes] using «{ih}»`
+#. §0: `false`
+#. §1: `simpa [oddOnes, countOnes] using «{ih}»`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:69
+msgid "In the §0 case, §1 rewrites\n"
+"both sides and lands on the induction hypothesis."
+msgstr "在 §0 的情形中，§1 会改写等式两边，得到的正是归纳假设。"
+
+#. §0: `true`
+#. §1: `simp only [oddOnes, countOnes]`
+#. §2: `oddOnes «{bs}»`
+#. §3: `cases h : oddOnes «{bs}»`
+#. §4: `h :`
+#. §5: `oddOnes «{bs}» = false`
+#. §6: `= true`
+#. §7: `«{ih}»`
+#. §8: `simp_all`
+#. §9: `omega`
 #: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:71
+msgid "In the §0 case, unfold both definitions with\n"
+"§1, then split on the value of §2 with\n"
+"§3. The §4 keeps the equation §5 (or §6),\n"
+"which the induction hypothesis §7 needs. Finish each case with §8 and §9."
+msgstr "在 §0 的情形中，先用 §1 展开两个定义，再用 §3 按 §2 的取值分情形讨论。这里的 §4 会保留等式 §5（或 §6），归纳假设 §7 需要用到它。每种情形最后用 §8 和 §9 完成。"
+
+#. §0: `simpa [oddOnes, countOnes] using «{ih}»`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:76
 msgid "§0 rewrites both sides and lands on the\n"
 "induction hypothesis."
 msgstr "§0 把两边都改写，落到归纳假设上。"
@@ -2415,7 +2436,7 @@ msgstr "§0 把两边都改写，落到归纳假设上。"
 #. §9: `simp_all`
 #. §10: `omega`
 #. §11: `cases h : oddOnes «{bs}» <;> simp_all <;> omega`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:74
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:79
 msgid "Unfold both definitions with §0. The goal now depends\n"
 "on the value of §1, so split on it with §2.\n"
 "\n"
@@ -2431,7 +2452,7 @@ msgstr "先用 §0 展开两个定义。现在目标取决于 §1 的值，所�
 "\n"
 "之后用 §9 和 §10 完成每种情形：§11。"
 
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:86
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:91
 msgid "The machine and the program agree — and they agree even though their states are not the same\n"
 "kind of thing.\n"
 "\n"
@@ -7221,6 +7242,7 @@ msgstr "大多数程序员靠测试来检查程序。这个游戏讲的是另一
 "\n"
 "本游戏不要求你事先了解形式化方法、自动机或 CSlib。有一些 Lean 策略的基础会有帮助：§0、§1、§2、§3，以及基本的归纳法。如果你还不熟悉这些，可以先玩[自然数游戏](https://adam.math.hhu.de/g/leanprover-community/nng4)。"
 
+#. §0: `·`
 #: Game.lean:35
 msgid "**Introduction to Program Verification**\n"
 "\n"
@@ -7230,25 +7252,36 @@ msgid "**Introduction to Program Verification**\n"
 "Available in English and Simplified Chinese — switch under *Menu → Preferences*.\n"
 "\n"
 "Built with the [Lean 4 Game Server](https://github.com/leanprover-community/lean4game).\n"
-"Diagrams are original and shipped with the game."
+"Diagrams are original and shipped with the game.\n"
+"\n"
+"**About hints.** Hints follow your proof one step at a time. A step is a line together with the\n"
+"lines indented below it, so while you work inside an indented block (for example a case after\n"
+"§0) the hints pause. If you get stuck there, use **Next hint** at the start of that case, or\n"
+"write the case's tactics as unindented lines.\n"
+"\n"
+"This is a limitation of the current Game Server, not part of the game's design. The game will\n"
+"make full use of hints inside nested proofs once the server supports it."
 msgstr "**程序验证入门**\n"
 "\n"
 "一份基于 [CSlib](https://github.com/leanprover/cslib) 抽象的 Lean 4 程序验证入门。\n"
 "\n"
-"提供英文与简体中文——在*菜单 → 偏好设置*中切换。\n"
+"提供英文和简体中文两种语言，可在“菜单 → 偏好设置”中切换。\n"
 "\n"
-"使用 [Lean 4 Game Server](https://github.com/leanprover-community/lean4game) 构建。\n"
-"图示均为原创，随游戏一同发布。"
+"使用 [Lean 4 Game Server](https://github.com/leanprover-community/lean4game) 构建。图示均为原创，随游戏一同发布。\n"
+"\n"
+"**关于提示。** 提示会跟着你的证明一步一步给出，而一步是指一行，连同它下面缩进的各行。因此，当你在一个缩进的代码块里写证明时（例如 §0 之后的一个情形），提示会暂停。如果在那里卡住了，可以在这个情形开始处点击“下一条提示”，或者把这个情形的策略写成不缩进的单独几行。\n"
+"\n"
+"这是当前 Game Server 的限制，而不是本游戏的设计。等服务器支持之后，本游戏会在嵌套的证明中充分使用提示。"
 
-#: Game.lean:55
+#: Game.lean:63
 msgid "NNG"
 msgstr "NNG"
 
-#: Game.lean:56
+#: Game.lean:64
 msgid "Specify, reason about, and verify programs in Lean 4."
 msgstr "在 Lean 4 中对程序进行规约、推理与验证。"
 
-#: Game.lean:57
+#: Game.lean:65
 msgid "Learn program verification with CSlib abstractions: explore state-based models,\n"
 "write specifications that describe intended behavior, prove invariants that hold across executions,\n"
 "and verify a complete sorting implementation. An optional branch covers refinement, simulation and\n"
