@@ -72,5 +72,5 @@ once, and combining them, is how the whole of World 4 is going to be organised.
 "
 
 NewDefinition ins
-NewTactic by_cases tauto
+NewTactic by_cases
 TheoremTab "Algorithms & Data"
