@@ -333,3 +333,23 @@ calc a = b := by rw [h]
 Each `_` stands for the right-hand side of the step before, and the chain proves `a ≤ c`.
 -/
 TacticDoc «calc»
+
+/--
+`linarith` proves a goal that follows linearly from the hypotheses: by adding them up,
+multiplied by constants. On `ℕ` and `ℤ`, `omega` does the same and also understands
+subtraction on `ℕ`, which stops at `0`. See `nlinarith` for goals with products.
+-/
+TacticDoc linarith
+
+/--
+`nlinarith` is `linarith` that also multiplies hypotheses together, so it can prove some goals
+with products, such as `0 ≤ a * b` from `0 ≤ a` and `0 ≤ b`.
+-/
+TacticDoc nlinarith
+
+/--
+`grind` closes a goal by combining case splits, reasoning with equations and arithmetic.
+`grind [f]` also lets it unfold `f` or use the theorem `f`. It either closes the goal or fails,
+and never leaves a changed goal behind.
+-/
+TacticDoc grind

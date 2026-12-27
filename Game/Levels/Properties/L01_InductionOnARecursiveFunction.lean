@@ -65,5 +65,5 @@ world.
 "
 
 NewDefinition total
-NewTactic «calc»
+NewTactic «calc» grind
 TheoremTab "Algorithms & Data"

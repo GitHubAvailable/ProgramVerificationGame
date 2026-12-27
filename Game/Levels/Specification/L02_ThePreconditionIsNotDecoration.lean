@@ -55,5 +55,5 @@ The next three levels ask the mirror question — not *is this assumption needed
 conclusion enough*.
 "
 
-NewTactic norm_num push
+NewTactic norm_num push linarith nlinarith
 TheoremTab "Specifications"

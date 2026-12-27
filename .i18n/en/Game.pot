@@ -483,6 +483,39 @@ msgid "§0 proves an equation or an inequality as a chain of steps, each with it
 "Each §2 stands for the right-hand side of the step before, and the chain proves §3."
 msgstr ""
 
+#. §0: `linarith`
+#. §1: `ℕ`
+#. §2: `ℤ`
+#. §3: `omega`
+#. §4: `ℕ`
+#. §5: `0`
+#. §6: `nlinarith`
+#: Game/Doc/Tactics.lean:337
+msgid "§0 proves a goal that follows linearly from the hypotheses: by adding them up,\n"
+"multiplied by constants. On §1 and §2, §3 does the same and also understands\n"
+"subtraction on §4, which stops at §5. See §6 for goals with products."
+msgstr ""
+
+#. §0: `nlinarith`
+#. §1: `linarith`
+#. §2: `0 ≤ a * b`
+#. §3: `0 ≤ a`
+#. §4: `0 ≤ b`
+#: Game/Doc/Tactics.lean:344
+msgid "§0 is §1 that also multiplies hypotheses together, so it can prove some goals\n"
+"with products, such as §2 from §3 and §4."
+msgstr ""
+
+#. §0: `grind`
+#. §1: `grind [f]`
+#. §2: `f`
+#. §3: `f`
+#: Game/Doc/Tactics.lean:350
+msgid "§0 closes a goal by combining case splits, reasoning with equations and arithmetic.\n"
+"§1 also lets it unfold §2 or use the theorem §3. It either closes the goal or fails,\n"
+"and never leaves a changed goal behind."
+msgstr ""
+
 #. §0: `Cslib.Automata.DA State Symbol`
 #. §1: `tr : State → Symbol → State`
 #. §2: `start : State`

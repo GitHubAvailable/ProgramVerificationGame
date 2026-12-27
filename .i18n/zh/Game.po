@@ -536,6 +536,39 @@ msgstr "§0 把一个等式或不等式写成一串步骤来证明，每一步�
 "\n"
 "每个 §2 代表上一步的右边，整条链证明的是 §3。"
 
+#. §0: `linarith`
+#. §1: `ℕ`
+#. §2: `ℤ`
+#. §3: `omega`
+#. §4: `ℕ`
+#. §5: `0`
+#. §6: `nlinarith`
+#: Game/Doc/Tactics.lean:337
+msgid "§0 proves a goal that follows linearly from the hypotheses: by adding them up,\n"
+"multiplied by constants. On §1 and §2, §3 does the same and also understands\n"
+"subtraction on §4, which stops at §5. See §6 for goals with products."
+msgstr "§0 证明可以由假设线性推出的目标，也就是把假设乘以常数后相加得到的目标。在 §1 和 §2 上，§3 能做同样的事，而且还理解 §4 上的减法：它减到 §5 就不再往下减。含乘积的目标见 §6。"
+
+#. §0: `nlinarith`
+#. §1: `linarith`
+#. §2: `0 ≤ a * b`
+#. §3: `0 ≤ a`
+#. §4: `0 ≤ b`
+#: Game/Doc/Tactics.lean:344
+msgid "§0 is §1 that also multiplies hypotheses together, so it can prove some goals\n"
+"with products, such as §2 from §3 and §4."
+msgstr "§0 就是会把假设两两相乘的 §1，因此能证明一些含乘积的目标，例如由 §3 和 §4 推出 §2。"
+
+#. §0: `grind`
+#. §1: `grind [f]`
+#. §2: `f`
+#. §3: `f`
+#: Game/Doc/Tactics.lean:350
+msgid "§0 closes a goal by combining case splits, reasoning with equations and arithmetic.\n"
+"§1 also lets it unfold §2 or use the theorem §3. It either closes the goal or fails,\n"
+"and never leaves a changed goal behind."
+msgstr "§0 综合运用分情形讨论、等式推理和算术来关闭目标。§1 还允许它展开 §2 或使用定理 §3。它要么关闭目标，要么失败，不会留下一个改变过的目标。"
+
 #. §0: `Cslib.Automata.DA State Symbol`
 #. §1: `tr : State → Symbol → State`
 #. §2: `start : State`
