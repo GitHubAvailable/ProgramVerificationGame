@@ -33,8 +33,9 @@ continues.
 DefinitionDoc Cslib.FLTS.mtr as "mtr" in "States & Transitions"
 
 /--
-The parity automaton of World 1: its state is `true` exactly when it has read an odd number of
-`true` symbols. Reading `b` from state `s` moves it to `xor s b`, and it starts in `false`.
+The parity automaton of World 1. It reads bits as `Bool`s, `true` for `1` and `false` for
+`0`. Its state is `true` exactly when it has read an odd number of `1`s, so `false` means even.
+Reading `b` from state `s` moves it to `xor s b`, and it starts in `false`.
 -/
 DefinitionDoc parityDA as "parityDA" in "States & Transitions"
 

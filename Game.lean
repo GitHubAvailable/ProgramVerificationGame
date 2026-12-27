@@ -27,7 +27,9 @@ path you will get a theorem for nothing that would otherwise have cost you an in
 transition systems in World 3, and asks when one implementation may replace another.
 
 No prior formal-methods, automata or CSlib knowledge is assumed. Some basic Lean tactic
-experience will help: `intro`, `exact`, `rw`, `simp`, and elementary induction.
+experience will help: `intro`, `exact`, `rw`, `simp`, and elementary induction. If these are
+new to you, play the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)
+first.
 "
 
 Info "
@@ -40,6 +42,14 @@ Available in English and Simplified Chinese — switch under *Menu → Preferenc
 
 Built with the [Lean 4 Game Server](https://github.com/leanprover-community/lean4game).
 Diagrams are original and shipped with the game.
+
+**About hints.** Hints follow your proof one step at a time. A step is a line together with the
+lines indented below it, so while you work inside an indented block (for example a case after
+`·`) the hints pause. If you get stuck there, use **Next hint** at the start of that case, or
+write the case's tactics as unindented lines.
+
+This is a limitation of the current Game Server, not part of the game's design. The game will
+make full use of hints inside nested proofs once the server supports it.
 "
 
 /-! The world tree. The core path runs Behavior → Specification → Properties → Verification.
@@ -50,6 +60,7 @@ Dependency Properties → Refinement
 
 /-! Information to be displayed on the server's landing page. -/
 Languages "en" "zh"
+Prerequisites "NNG"
 CaptionShort "Specify, reason about, and verify programs in Lean 4."
 CaptionLong "Learn program verification with CSlib abstractions: explore state-based models,
 write specifications that describe intended behavior, prove invariants that hold across executions,

@@ -7,18 +7,6 @@ msgstr "Project-Id-Version: Game v4.35.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit"
 
-#: GameServer/RpcHandlers.lean:169
-msgid "level completed! 🎉"
-msgstr "关卡完成！🎉"
-
-#: GameServer/RpcHandlers.lean:177
-msgid "level completed with warnings… 🎭"
-msgstr "关卡完成，但有警告…… 🎭"
-
-#: GameServer/RpcHandlers.lean:190
-msgid "intermediate goal solved! 🎉"
-msgstr "中间目标已解决！🎉"
-
 #. §0: `intro h`
 #. §1: `∀`
 #. §2: `h`
@@ -398,69 +386,75 @@ msgid "§0 runs the automaton §1 from state §2 over the whole word §3, return
 "state it ends in. It is CSlib's *extended* transition function, defined as\n"
 "§4, so §5 and reading §6 takes one transition and\n"
 "continues."
-msgstr "§0 让自动机 §1 从状态 §2 出发读完整个词 §3，返回它停在的状态。\n"
+msgstr "§0 让自动机 §1 从状态 §2 出发读完整个字符串 §3，返回它停在的状态。\n"
 "这是 CSlib 的*扩展*转移函数，定义为 §4，因此 §5，\n"
 "而读入 §6 则是先走一步转移再继续。"
 
-#. §0: `true`
+#. §0: `Bool`
 #. §1: `true`
-#. §2: `b`
-#. §3: `s`
-#. §4: `xor s b`
-#. §5: `false`
+#. §2: `1`
+#. §3: `false`
+#. §4: `0`
+#. §5: `true`
+#. §6: `1`
+#. §7: `false`
+#. §8: `b`
+#. §9: `s`
+#. §10: `xor s b`
+#. §11: `false`
 #: Game/Doc/Definitions.lean:35
-msgid "The parity automaton of World 1: its state is §0 exactly when it has read an odd number of\n"
-"§1 symbols. Reading §2 from state §3 moves it to §4, and it starts in §5."
-msgstr "第 1 世界的奇偶自动机：当它读入的 §1 符号个数为奇数时，状态恰为 §0。\n"
-"从状态 §3 读入 §2 会移动到 §4，而它从 §5 出发。"
+msgid "The parity automaton of World 1. It reads bits as §0s, §1 for §2 and §3 for\n"
+"§4. Its state is §5 exactly when it has read an odd number of §6s, so §7 means even.\n"
+"Reading §8 from state §9 moves it to §10, and it starts in §11."
+msgstr "第 1 世界的奇偶自动机。它把比特读作 §0：§1 表示 §2，§3 表示 §4。恰好在读到奇数个 §6 时，它的状态是 §5，所以 §7 表示偶数。在状态 §9 读入 §8 会转移到 §10，初始状态是 §11。"
 
 #. §0: `oddOnes xs`
 #. §1: `true`
 #. §2: `xs`
 #. §3: `true`
-#: Game/Doc/Definitions.lean:41
+#: Game/Doc/Definitions.lean:42
 msgid "§0 is an ordinary recursive Lean function returning §1 exactly when the word\n"
 "§2 contains an odd number of §3s. It is the *specification* against which the parity\n"
 "automaton is checked."
-msgstr "§0 是一个普通的递归 Lean 函数：当词 §2 中 §3 的个数为奇数时返回 §1。\n"
+msgstr "§0 是一个普通的递归 Lean 函数：当字符串 §2 中 §3 的个数为奇数时返回 §1。\n"
 "它就是用来检验奇偶自动机的*规约*。"
 
 #. §0: `Cslib.Automata.DA.FinAcc State Symbol`
 #. §1: `DA`
 #. §2: `accept`
-#: Game/Doc/Definitions.lean:48
+#: Game/Doc/Definitions.lean:49
 msgid "§0 is a §1 together with a set §2 of accepting\n"
 "states — the textbook deterministic finite automaton. It turns a machine that *computes* a\n"
 "final state into one that *recognises* a set of words."
 msgstr "§0 是 §1 加上一个接受状态集 §2——\n"
 "也就是教科书里的确定性有限自动机。它把一台*计算*终止状态的机器，\n"
-"变成一台*识别*一组词的机器。"
+"变成一台*识别*一组字符串的机器。"
 
 #. §0: `Cslib.Automata.Acceptor.Accepts a xs`
 #. §1: `DA.FinAcc`
 #. §2: `a.mtr a.start xs ∈ a.accept`
-#: Game/Doc/Definitions.lean:55
+#: Game/Doc/Definitions.lean:56
 msgid "§0 is the recognition condition. For a §1 it\n"
 "unfolds to §2: run the machine over the word and ask whether it\n"
 "finished in an accepting state. The set of accepted words is the machine's *language*."
 msgstr "§0 是识别条件。对 §1 而言它\n"
-"展开为 §2：让机器读完这个词，再问它是否\n"
-"停在接受状态。被接受的词的集合就是这台机器的*语言*。"
+"展开为 §2：让机器读完这个字符串，再问它是否\n"
+"停在接受状态。被接受的字符串的集合就是这台机器的*语言*。"
 
 #. §0: `parityDA`
 #. §1: `accept = {true}`
 #. §2: `true`
-#: Game/Doc/Definitions.lean:62
+#: Game/Doc/Definitions.lean:63
 msgid "The parity automaton read as an acceptor: §0 with §1. The words it\n"
 "accepts are exactly those containing an odd number of §2s."
-msgstr "把奇偶自动机当作接受器来看：§0 配上 §1。它接受的词\n"
-"恰好是含有奇数个 §2 的那些词。"
+msgstr "把奇偶自动机当作接受器来看：§0 配上 §1。它接受的字符串\n"
+"恰好是含有奇数个 §2 的那些字符串。"
 
 #. §0: `green`
 #. §1: `yellow`
 #. §2: `red`
 #. §3: `broken`
-#: Game/Doc/Definitions.lean:68
+#: Game/Doc/Definitions.lean:69
 msgid "The four states of World 1's traffic-light controller: §0, §1, §2, and the\n"
 "failure state §3."
 msgstr "第一世界交通灯控制器的四个状态：§0、§1、§2，以及\n"
@@ -469,7 +463,7 @@ msgstr "第一世界交通灯控制器的四个状态：§0、§1、§2，以及
 #. §0: `green → yellow → red → green`
 #. §1: `broken`
 #. §2: `green`
-#: Game/Doc/Definitions.lean:74
+#: Game/Doc/Definitions.lean:75
 msgid "The traffic-light controller. Each tick advances §0, and nothing\n"
 "leads into §1 — which is why, started in §2, it never gets there."
 msgstr "交通灯控制器。每一拍推进 §0，而且没有任何转移\n"
@@ -478,7 +472,7 @@ msgstr "交通灯控制器。每一拍推进 §0，而且没有任何转移\n"
 #. §0: `countOnes xs`
 #. §1: `true`
 #. §2: `xs`
-#: Game/Doc/Definitions.lean:80
+#: Game/Doc/Definitions.lean:81
 msgid "§0 counts the §1s in §2, the way an ordinary program with a counter\n"
 "variable would. The parity automaton is an *abstraction* of it: it keeps only the parity of\n"
 "this count, which is all the answer depends on."
@@ -492,7 +486,7 @@ msgstr "§0 数出 §2 中 §1 的个数，就像一个带计数器变量的\n"
 #. §3: `b`
 #. §4: `a`
 #. §5: `b`
-#: Game/Doc/Definitions.lean:87
+#: Game/Doc/Definitions.lean:88
 msgid "§0 says that §1 is at least §2 and at least §3, for all §4 and §5. It\n"
 "is a *proposed* specification of a maximum function — and one of World 2's lessons is that it\n"
 "is too weak to pin one down."
@@ -502,7 +496,7 @@ msgstr "§0 表示对所有 §4 和 §5，§1 既不小于 §2 也不小于 §3�
 
 #. §0: `Cslib.LTS State Label`
 #. §1: `Tr : State → Label → State → Prop`
-#: Game/Doc/Definitions.lean:94
+#: Game/Doc/Definitions.lean:95
 msgid "§0 is a labelled transition system: a relation\n"
 "§1. Unlike an automaton it may offer several transitions for\n"
 "the same label, or none, which is what makes it the right model for a program whose steps can\n"
@@ -515,7 +509,7 @@ msgstr "§0 是带标号转移系统：一个关系 §1。\n"
 #. §1: `s₁`
 #. §2: `s₂`
 #. §3: `μs`
-#: Game/Doc/Definitions.lean:102
+#: Game/Doc/Definitions.lean:103
 msgid "§0 says there is a finite execution from §1 to §2 performing exactly the\n"
 "sequence of labels §3. It is built from two rules: an empty execution stays put, and one\n"
 "transition followed by an execution is an execution."
@@ -525,7 +519,7 @@ msgstr "§0 表示存在一条从 §1 到 §2 的有限执行，所走的标号�
 #. §0: `lts.TrInv p`
 #. §1: `p`
 #. §2: `p`
-#: Game/Doc/Definitions.lean:109
+#: Game/Doc/Definitions.lean:110
 msgid "§0 says §1 is preserved by *one* transition: whenever §2 holds before a step, it\n"
 "holds after it. This is the only thing you ever have to check by hand."
 msgstr "§0 表示 §1 在*一次*转移下得以保持：只要 §2 在某一步之前成立，\n"
@@ -535,7 +529,7 @@ msgstr "§0 表示 §1 在*一次*转移下得以保持：只要 §2 在某一�
 #. §1: `p`
 #. §2: `TrInv`
 #. §3: `Cslib.LTS.mtrInv_of_trInv`
-#: Game/Doc/Definitions.lean:115
+#: Game/Doc/Definitions.lean:116
 msgid "§0 says §1 is preserved by *entire executions* of any length. §2 implies it,\n"
 "which is the point of §3."
 msgstr "§0 表示 §1 在*任意长度的整条执行*下得以保持。§2 蕴涵它，\n"
@@ -545,7 +539,7 @@ msgstr "§0 表示 §1 在*任意长度的整条执行*下得以保持。§2 蕴
 #. §1: `Op.deposit n`
 #. §2: `Op.withdraw n`
 #. §3: `n`
-#: Game/Doc/Definitions.lean:121
+#: Game/Doc/Definitions.lean:122
 msgid "The bank-account transition system of World 3. States are balances (§0), labels are\n"
 "operations: §1 always steps, §2 steps only when the balance covers\n"
 "§3."
@@ -554,14 +548,14 @@ msgstr "第 3 世界的银行账户转移系统。状态是余额（§0），标
 
 #. §0: `Op.deposit n`
 #. §1: `Op.withdraw n`
-#: Game/Doc/Definitions.lean:128
+#: Game/Doc/Definitions.lean:129
 msgid "The operations a bank account accepts: §0 and §1."
 msgstr "银行账户接受的操作：§0 与 §1。"
 
 #. §0: `Cslib.Algorithms.Lean.TimeM T α`
 #. §1: `ret : α`
 #. §2: `time : T`
-#: Game/Doc/Definitions.lean:133
+#: Game/Doc/Definitions.lean:134
 msgid "§0 is the cost-tracking monad: a value §1 paired with an\n"
 "accumulated cost §2. Binding two computations adds their costs.\n"
 "\n"
@@ -576,7 +570,7 @@ msgstr "§0 是记录开销的 monad：一个值 §1 配上累计开销 §2。\n
 #. §2: `Id`
 #. §3: `List.insertionSort`
 #. §4: `TimeM ℕ`
-#: Game/Doc/Definitions.lean:141
+#: Game/Doc/Definitions.lean:142
 msgid "§0 is CSlib's insertion sort over an arbitrary monad, with §1 the\n"
 "(monadic) comparison. Instantiating it at §2 recovers Mathlib's §3;\n"
 "instantiating it at §4 gives a version that counts comparisons."
@@ -589,7 +583,7 @@ msgstr "§0 是 CSlib 在任意 monad 上写出的插入排序，其中 §1 是�
 #. §2: `a`
 #. §3: `r`
 #. §4: `a`
-#: Game/Doc/Definitions.lean:148
+#: Game/Doc/Definitions.lean:149
 msgid "§0 is the step insertion sort repeats: walk along §1 from the front,\n"
 "comparing §2 with each element using the monadic comparison §3, and put §4 in front of the\n"
 "first element it does not exceed. It stops comparing as soon as it has found the place."
@@ -599,7 +593,7 @@ msgstr "§0 是插入排序反复执行的那一步：沿着 §1 从前往后走
 
 #. §0: `cmpCost a b`
 #. §1: `1`
-#: Game/Doc/Definitions.lean:155
+#: Game/Doc/Definitions.lean:156
 msgid "§0 compares two numbers and charges one tick. It fixes World 4's cost model: a\n"
 "comparison costs §1, everything else is free."
 msgstr "§0 比较两个数并计一次时钟。它确定了第 4 世界的开销模型：\n"
@@ -609,7 +603,7 @@ msgstr "§0 比较两个数并计一次时钟。它确定了第 4 世界的开�
 #. §1: `List.insertionSortM cmpCost xs`
 #. §2: `(timedSort xs).ret`
 #. §3: `(timedSort xs).time`
-#: Game/Doc/Definitions.lean:161
+#: Game/Doc/Definitions.lean:162
 msgid "§0 is §1: insertion sort instrumented with the cost\n"
 "model. §2 is the sorted list, §3 the comparison count."
 msgstr "§0 即 §1：带开销模型插桩的插入排序。\n"
@@ -622,7 +616,7 @@ msgstr "§0 即 §1：带开销模型插桩的插入排序。\n"
 #. §4: `xs`
 #. §5: `r = (· ≤ ·)`
 #. §6: `xs`
-#: Game/Doc/Definitions.lean:167
+#: Game/Doc/Definitions.lean:168
 msgid "§0 says §1 holds for every pair of elements with §2 occurring before\n"
 "§3 in §4. With §5 it is exactly \"§6 is sorted\"."
 msgstr "§0 表示对 §4 中每一对元素，只要 §2 排在 §3 之前，§1 就成立。\n"
@@ -632,7 +626,7 @@ msgstr "§0 表示对 §4 中每一对元素，只要 §2 排在 §3 之前，§
 #. §1: `xs`
 #. §2: `ys`
 #. §3: `[]`
-#: Game/Doc/Definitions.lean:173
+#: Game/Doc/Definitions.lean:174
 msgid "§0 says §1 is a permutation of §2: same elements, same multiplicities, possibly\n"
 "different order. A sorting function must return a permutation of its input — otherwise\n"
 "returning §3 would be \"sorted\"."
@@ -641,7 +635,7 @@ msgstr "§0 表示 §1 是 §2 的一个排列：元素相同、重数相同，�
 
 #. §0: `StackOp.push`
 #. §1: `StackOp.pop`
-#: Game/Doc/Definitions.lean:180
+#: Game/Doc/Definitions.lean:181
 msgid "The operations observable at the interface of a stack: §0 and §1."
 msgstr "在栈的接口上可观察到的操作：§0 与 §1。"
 
@@ -651,7 +645,7 @@ msgstr "在栈的接口上可观察到的操作：§0 与 §1。"
 #. §3: `pop`
 #. §4: `n - 1`
 #. §5: `n`
-#: Game/Doc/Definitions.lean:185
+#: Game/Doc/Definitions.lean:186
 msgid "The *specification* of World 5: an abstract counter. From §0 it can always §1 to §2,\n"
 "and it can §3 to §4 exactly when §5 is positive."
 msgstr "第 5 世界的*规约*：一个抽象计数器。从 §0 出发它总能 §1 到 §2，\n"
@@ -661,7 +655,7 @@ msgstr "第 5 世界的*规约*：一个抽象计数器。从 §0 出发它总�
 #. §1: `push`
 #. §2: `pop`
 #. §3: `l`
-#: Game/Doc/Definitions.lean:191
+#: Game/Doc/Definitions.lean:192
 msgid "The *implementation* of World 5: a stack held as a list. From §0 it can always §1, and it\n"
 "can §2 exactly when §3 is non-empty. Note its state type differs from the specification's."
 msgstr "第 5 世界的*实现*：以列表保存的栈。从 §0 出发它总能 §1，\n"
@@ -669,7 +663,7 @@ msgstr "第 5 世界的*实现*：以列表保存的栈。从 §0 出发它总�
 
 #. §0: `Cslib.LTS.traces s`
 #. §1: `s`
-#: Game/Doc/Definitions.lean:197
+#: Game/Doc/Definitions.lean:198
 msgid "§0 is the set of label sequences the system can actually perform starting\n"
 "from §1. It is the *observation model*: two states with the same traces are\n"
 "indistinguishable to someone who only watches the labels."
@@ -678,14 +672,14 @@ msgstr "§0 是系统从 §1 出发实际能走出的标号序列之集合。\n"
 
 #. §0: `implTraces l`
 #. §1: `l`
-#: Game/Doc/Definitions.lean:204
+#: Game/Doc/Definitions.lean:205
 msgid "§0 is the set of operation sequences the stack implementation can perform from\n"
 "stack §1."
 msgstr "§0 是栈的实现从栈 §1 出发能执行的操作序列之集合。"
 
 #. §0: `specTraces n`
 #. §1: `n`
-#: Game/Doc/Definitions.lean:210
+#: Game/Doc/Definitions.lean:211
 msgid "§0 is the set of operation sequences the counter specification permits from\n"
 "count §1."
 msgstr "§0 是计数器规约从计数 §1 出发所允许的操作序列之集合。"
@@ -700,7 +694,7 @@ msgstr "§0 是计数器规约从计数 §1 出发所允许的操作序列之集
 #. §7: `μ`
 #. §8: `s₂'`
 #. §9: `r s₁' s₂'`
-#: Game/Doc/Definitions.lean:216
+#: Game/Doc/Definitions.lean:217
 msgid "§0 says §1 is a simulation: whenever §2 and §3\n"
 "takes a §4-step to §5, the state §6 can answer with a §7-step to some §8 with\n"
 "§9 again.\n"
@@ -716,7 +710,7 @@ msgstr "§0 表示 §1 是一个模拟关系：只要 §2 且 §3\n"
 #. §0: `Int`
 #. §1: `ℤ`
 #. §2: `ℕ`
-#: Game/Doc/Definitions.lean:226
+#: Game/Doc/Definitions.lean:227
 msgid "§0 (also written §1) is the type of integers: whole numbers, positive, negative or zero.\n"
 "Unlike §2, subtraction never truncates, which is why World 2's balances and bounds live here."
 msgstr "§0（也写作 §1）是整数类型：正的、负的或零的整数。\n"
@@ -725,7 +719,7 @@ msgstr "§0（也写作 §1）是整数类型：正的、负的或零的整数�
 #. §0: `max a b`
 #. §1: `a`
 #. §2: `b`
-#: Game/Doc/Definitions.lean:232
+#: Game/Doc/Definitions.lean:233
 msgid "§0 is the larger of §1 and §2. World 2 asks what it takes to characterise it: being\n"
 "an upper bound of both is necessary, but — as you will show — not sufficient."
 msgstr "§0 是 §1 与 §2 中较大的那个。第 2 世界要问的是：刻画它需要什么？\n"
@@ -739,7 +733,7 @@ msgstr "§0 是 §1 与 §2 中较大的那个。第 2 世界要问的是：刻�
 #. §5: `hi`
 #. §6: `x`
 #. §7: `lo ≤ hi`
-#: Game/Doc/Definitions.lean:240
+#: Game/Doc/Definitions.lean:241
 msgid "§0 forces §1 into the range §2: it returns §3 if §4 is below the\n"
 "range, §5 if above, and §6 otherwise. Its contract only makes sense when §7."
 msgstr "§0 把 §1 压进区间 §2：若 §4 低于区间则返回 §3，\n"
@@ -751,7 +745,7 @@ msgstr "§0 把 §1 压进区间 §2：若 §4 低于区间则返回 §3，\n"
 #. §3: `b`
 #. §4: `IsUpperBound`
 #. §5: `max`
-#: Game/Doc/Definitions.lean:246
+#: Game/Doc/Definitions.lean:247
 msgid "§0 says that §1 is one of §2 and §3, **and** is at least as large as both.\n"
 "Unlike §4 it pins its implementation down completely: every function satisfying\n"
 "it is §5."
@@ -761,7 +755,7 @@ msgstr "§0 说 §1 是 §2 与 §3 之一，**并且**不小于两者。\n"
 
 #. §0: `divmod a b`
 #. §1: `(a / b, a % b)`
-#: Game/Doc/Definitions.lean:253
+#: Game/Doc/Definitions.lean:254
 msgid "§0 is the pair §1. It exists so that one contract can talk about the\n"
 "quotient and the remainder together, which is the only way either of them is characterised."
 msgstr "§0 是序对 §1。它存在的理由是让一个契约能同时谈论商和余数，\n"
@@ -771,20 +765,20 @@ msgstr "§0 是序对 §1。它存在的理由是让一个契约能同时谈论�
 #. §1: `xs`
 #. §2: `List.filter`
 #. §3: `List.map`
-#: Game/Doc/Definitions.lean:259
+#: Game/Doc/Definitions.lean:260
 msgid "§0 keeps the non-negative entries of §1 and doubles them. Its contract has to\n"
 "be assembled from the contracts of §2 and §3, which is the point of it."
 msgstr "§0 保留 §1 中非负的元素并把它们加倍。它的契约必须\n"
 "由 §2 和 §3 各自的契约拼装出来，这正是它的用处。"
 
 #. §0: `total xs`
-#: Game/Doc/Definitions.lean:267
+#: Game/Doc/Definitions.lean:268
 msgid "§0 is the sum of a list of natural numbers, defined by recursion from the front."
 msgstr "§0 是一个自然数列表的和，从表头开始递归定义。"
 
 #. §0: `totalTR xs acc`
 #. §1: `total`
-#: Game/Doc/Definitions.lean:272
+#: Game/Doc/Definitions.lean:273
 msgid "§0 is the same sum computed the way a loop computes it: carry a running\n"
 "accumulator and return it at the end. Proving it agrees with §1 is World 3's exercise in\n"
 "generalising an induction hypothesis."
@@ -795,7 +789,7 @@ msgstr "§0 用循环的算法算同一个和：带着一个累加器往前走�
 #. §0: `enter`
 #. §1: `leave`
 #. §2: `Gate`
-#: Game/Doc/Definitions.lean:279
+#: Game/Doc/Definitions.lean:280
 msgid "The two operations of World 3's room: §0 and §1. A §2 label records which\n"
 "happened."
 msgstr "第三世界那个房间的两种操作：§0 与 §1。一个 §2 标号记录\n"
@@ -803,7 +797,7 @@ msgstr "第三世界那个房间的两种操作：§0 与 §1。一个 §2 标�
 
 #. §0: `room`
 #. §1: `LTS.mtrInv_of_trInv`
-#: Game/Doc/Definitions.lean:285
+#: Game/Doc/Definitions.lean:286
 msgid "§0 is a transition system over a room's occupancy, with a capacity of ten. It exists to\n"
 "show that §1 applies unchanged to a system it was not written for."
 msgstr "§0 是一个以房间人数为状态的转移系统，容量为十。它的作用是\n"
@@ -812,12 +806,12 @@ msgstr "§0 是一个以房间人数为状态的转移系统，容量为十。�
 #. §0: `Move`
 #. §1: `toA`
 #. §2: `toB`
-#: Game/Doc/Definitions.lean:291
+#: Game/Doc/Definitions.lean:292
 msgid "A §0 takes one token from one bucket and puts it in the other: §1 or §2."
 msgstr "一次 §0 把一枚令牌从一个桶取出放进另一个桶：§1 或 §2。"
 
 #. §0: `tokens`
-#: Game/Doc/Definitions.lean:296
+#: Game/Doc/Definitions.lean:297
 msgid "§0 is a transition system over a pair of bucket contents. Nothing in its transition\n"
 "relation mentions the total, so conservation of the total is something to be proved — and it\n"
 "is the strengthening that makes the bound on one bucket inductive."
@@ -829,14 +823,14 @@ msgstr "§0 是一个以两个桶的存量构成的序对为状态的转移系�
 #. §1: `a`
 #. §2: `xs`
 #. §3: `xs`
-#: Game/Doc/Definitions.lean:303
+#: Game/Doc/Definitions.lean:304
 msgid "§0 inserts §1 into §2 in front of the first element it does not exceed. If §3 is\n"
 "sorted then so is the result, which is the data-structure invariant of World 3."
 msgstr "§0 把 §1 插入 §2 中第一个不小于它的元素之前。若 §3 已\n"
 "排好序，结果也排好序，这就是第三世界的数据结构不变式。"
 
 #. §0: `isort`
-#: Game/Doc/Definitions.lean:309
+#: Game/Doc/Definitions.lean:310
 msgid "§0 is insertion sort written directly: sort the tail, then insert the head into the\n"
 "result."
 msgstr "§0 是直接写出的插入排序：先排好尾部，再把表头插进\n"
@@ -846,7 +840,7 @@ msgstr "§0 是直接写出的插入排序：先排好尾部，再把表头插�
 #. §1: `i`
 #. §2: `xs`
 #. §3: `0`
-#: Game/Doc/Definitions.lean:317
+#: Game/Doc/Definitions.lean:318
 msgid "§0 reads the §1-th element of §2, returning §3 when the index is out of\n"
 "range — the behaviour of a language without bounds checks, modelled as a total Lean function\n"
 "with a documented default."
@@ -858,7 +852,7 @@ msgstr "§0 读出 §2 的第 §1 个元素，下标越界时返回 §3——\n"
 #. §1: `i`
 #. §2: `xs`
 #. §3: `none`
-#: Game/Doc/Definitions.lean:324
+#: Game/Doc/Definitions.lean:325
 msgid "§0 reads the §1-th element of §2 and returns §3 when the index is out\n"
 "of range, so that a caller cannot mistake a failure for data."
 msgstr "§0 读出 §2 的第 §1 个元素，下标越界时返回 §3，\n"
@@ -867,7 +861,7 @@ msgstr "§0 读出 §2 的第 §1 个元素，下标越界时返回 §3，\n"
 #. §0: `a`
 #. §1: `b`
 #. §2: `c`
-#: Game/Doc/Definitions.lean:330
+#: Game/Doc/Definitions.lean:331
 msgid "The observable actions of World 5's choice systems: §0, then one of §1 and §2."
 msgstr "第五世界两个选择系统的可观察动作：§0，然后是 §1 与 §2 之一。"
 
@@ -875,7 +869,7 @@ msgstr "第五世界两个选择系统的可观察动作：§0，然后是 §1 �
 #. §1: `l1`
 #. §2: `b`
 #. §3: `c`
-#: Game/Doc/Definitions.lean:335
+#: Game/Doc/Definitions.lean:336
 msgid "States of the system that chooses *after* its §0-step: from §1 both §2 and §3 are still\n"
 "available."
 msgstr "在 §0 步*之后*才做选择的那个系统的状态：从 §1 出发 §2 与 §3 都仍然\n"
@@ -886,7 +880,7 @@ msgstr "在 §0 步*之后*才做选择的那个系统的状态：从 §1 出发
 #. §2: `e0`
 #. §3: `b`
 #. §4: `c`
-#: Game/Doc/Definitions.lean:341
+#: Game/Doc/Definitions.lean:342
 msgid "States of the system that chooses *during* its §0-step: two different §1-transitions leave\n"
 "§2, one already committed to §3 and one to §4."
 msgstr "在 §0 步*之中*就做选择的那个系统的状态：有两条不同的 §1 转移离开\n"
@@ -894,23 +888,23 @@ msgstr "在 §0 步*之中*就做选择的那个系统的状态：有两条不�
 
 #. §0: `chooseLate`
 #. §1: `a`
-#: Game/Doc/Definitions.lean:347
+#: Game/Doc/Definitions.lean:348
 msgid "§0 keeps both continuations open until after the §1."
 msgstr "§0 把两条后续都保留到 §1 之后。"
 
 #. §0: `chooseEarly`
 #. §1: `a`
 #. §2: `chooseLate`
-#: Game/Doc/Definitions.lean:352
+#: Game/Doc/Definitions.lean:353
 msgid "§0 commits to a continuation as part of the §1. It offers an observer the same\n"
 "words as §2 and is nevertheless not interchangeable with it."
-msgstr "§0 在 §1 的同时就承诺了一条后续。它提供给观察者的词\n"
+msgstr "§0 在 §1 的同时就承诺了一条后续。它提供给观察者的字符串\n"
 "与 §2 完全相同，却仍然不能与它互换。"
 
 #. §0: `matchEL`
 #. §1: `chooseEarly`
 #. §2: `chooseLate`
-#: Game/Doc/Definitions.lean:358
+#: Game/Doc/Definitions.lean:359
 msgid "§0 relates each state of §1 to the state of §2 with the same\n"
 "remaining behavior. It is a simulation in that direction, and no relation is one in the other."
 msgstr "§0 把 §1 的每个状态与 §2 中剩余行为相同的状态关联起来。\n"
@@ -918,7 +912,7 @@ msgstr "§0 把 §1 的每个状态与 §2 中剩余行为相同的状态关联�
 
 #. §0: `Cslib.HasTau Label`
 #. §1: `τ`
-#: Game/Doc/Definitions.lean:364
+#: Game/Doc/Definitions.lean:365
 msgid "§0 marks one label §1 as internal — a step the system really takes that an\n"
 "observer cannot detect. Weak bisimilarity is bisimilarity that ignores such steps."
 msgstr "§0 把一个标号 §1 标记为内部的——系统确实迈出、但观察者\n"
@@ -927,27 +921,27 @@ msgstr "§0 把一个标号 §1 标记为内部的——系统确实迈出、但
 #. §0: `tau`
 #. §1: `τ`
 #. §2: `out`
-#: Game/Doc/Definitions.lean:370
+#: Game/Doc/Definitions.lean:371
 msgid "Labels with an internal action: §0, which is §1, and the observable §2."
 msgstr "带有内部动作的标号：§0，也就是 §1，以及可观察的 §2。"
 
-#: Game/Doc/Definitions.lean:375
+#: Game/Doc/Definitions.lean:376
 msgid "States of the implementation that does one invisible step before producing its output."
 msgstr "那个在产出输出之前先做一步不可见工作的实现的状态。"
 
-#: Game/Doc/Definitions.lean:380
+#: Game/Doc/Definitions.lean:381
 msgid "States of the specification, which produces its output immediately."
 msgstr "那个立刻产出输出的规约的状态。"
 
 #. §0: `delayed`
 #. §1: `d0 -τ→ d1 -out→ d2`
-#: Game/Doc/Definitions.lean:385
+#: Game/Doc/Definitions.lean:386
 msgid "§0 performs §1: internal preparation, then the visible output."
 msgstr "§0 执行 §1：先做内部准备，再给出可见的输出。"
 
 #. §0: `direct`
 #. §1: `n0 -out→ n1`
-#: Game/Doc/Definitions.lean:390
+#: Game/Doc/Definitions.lean:391
 msgid "§0 performs §1: the output, with no preparation."
 msgstr "§0 执行 §1：直接输出，没有任何准备。"
 
@@ -955,14 +949,14 @@ msgstr "§0 执行 §1：直接输出，没有任何准备。"
 #. §1: `d0`
 #. §2: `d1`
 #. §3: `n0`
-#: Game/Doc/Definitions.lean:395
+#: Game/Doc/Definitions.lean:396
 msgid "§0 relates both §1 and §2 to §3, because the step between them is invisible. It\n"
 "is a weak bisimulation, not a bisimulation."
 msgstr "§0 把 §1 和 §2 都与 §3 关联，因为它们之间的那一步不可见。\n"
 "它是一个弱双模拟，而不是双模拟。"
 
 #. §0: `Cslib.LTS.IsBisimulation lts₁ lts₂ r`
-#: Game/Doc/Definitions.lean:401
+#: Game/Doc/Definitions.lean:402
 msgid "§0 requires one relation to answer challenges from **both**\n"
 "systems: every step of either side is matched by a step of the other on the same label,\n"
 "landing in related states. It is strictly stronger than a simulation each way by two unrelated\n"
@@ -975,25 +969,25 @@ msgstr "§0 要求同一个关系应对**两边**系统的挑战：\n"
 #. §0: `Cslib.LTS.Bisimilarity lts₁ lts₂ s₁ s₂`
 #. §1: `s₁`
 #. §2: `s₂`
-#: Game/Doc/Definitions.lean:409
+#: Game/Doc/Definitions.lean:410
 msgid "§0 says *some* bisimulation relates §1 and §2. It is\n"
 "the largest bisimulation, so exhibiting any one of them establishes it."
 msgstr "§0 说*存在某个*双模拟关联 §1 与 §2。它是\n"
 "最大的双模拟，所以给出其中任何一个就足以确立它。"
 
 #. §0: `Cslib.LTS.TraceEq lts₁ lts₂ s₁ s₂`
-#: Game/Doc/Definitions.lean:415
+#: Game/Doc/Definitions.lean:416
 msgid "§0 says the two states offer an observer exactly the same\n"
 "words. Bisimilarity implies it; it does not imply bisimilarity, because a trace set forgets\n"
 "*when* a choice was made."
-msgstr "§0 说这两个状态提供给观察者的词完全相同。\n"
+msgstr "§0 说这两个状态提供给观察者的字符串完全相同。\n"
 "双模拟蕴涵它；它不蕴涵双模拟，因为迹集合会忘掉\n"
 "选择是*何时*做出的。"
 
 #. §0: `Cslib.LTS.STr lts s μ s'`
 #. §1: `μ`
 #. §2: `τ`
-#: Game/Doc/Definitions.lean:422
+#: Game/Doc/Definitions.lean:423
 msgid "§0 is the *saturated* transition relation: a §1-step with any amount\n"
 "of internal work allowed before and after, and §2 itself answerable by standing still."
 msgstr "§0 是*饱和*转移关系：一步 §1，前后允许夹杂任意多的\n"
@@ -1002,7 +996,7 @@ msgstr "§0 是*饱和*转移关系：一步 §1，前后允许夹杂任意多�
 #. §0: `Cslib.LTS.IsSWBisimulation`
 #. §1: `IsSWBisimulation.isWeakBisimulation`
 #. §2: `WeakBisimilarity`
-#: Game/Doc/Definitions.lean:428
+#: Game/Doc/Definitions.lean:429
 msgid "§0 is CSlib's convenient form of weak bisimulation: the challenge is\n"
 "a single transition and the answer is a saturated one. §1\n"
 "turns it into §2."
@@ -1017,7 +1011,7 @@ msgid "§0\n"
 "Running a machine over the empty word leaves it where it was."
 msgstr "§0\n"
 "\n"
-"让机器读完空词，它还停在原地。"
+"让机器读完空串，它还停在原地。"
 
 #. §0: `parityDA_mtr_cons : parityDA.mtr s (b :: xs) = parityDA.mtr (xor s b) xs`
 #: Game/Doc/Theorems.lean:28
@@ -1028,7 +1022,7 @@ msgid "§0\n"
 "you can do induction on."
 msgstr "§0\n"
 "\n"
-"读入一个词的首个符号就走一步转移，余下的部分再从新状态读起。\n"
+"读入一个字符串的首个符号就走一步转移，余下的部分再从新状态读起。\n"
 "正是这条等式把“运行一台机器”变成了一个你可以对之做归纳的递归。"
 
 #. §0: `Bool.xor_assoc : xor (xor a b) c = xor a (xor b c)`
@@ -1329,7 +1323,7 @@ msgid "§0\n"
 "producing the execution."
 msgstr "§0\n"
 "\n"
-"一个词是迹，当且仅当某段执行把它走完。因此证明它属于迹集合，就意味着\n"
+"一个字符串是迹，当且仅当某段执行把它走完。因此证明它属于迹集合，就意味着\n"
 "把那段执行拿出来。"
 
 #. §0: `List.pairwise_cons : (x :: xs).Pairwise r ↔ (∀ y ∈ xs, r x y) ∧ xs.Pairwise r`
@@ -1490,11 +1484,11 @@ msgid "§0\n"
 "weak one free."
 msgstr "§0\n"
 "\n"
-"双模拟的状态提供给观察者的词相同。先证明那个强关系，弱的那个就白得了。"
+"双模拟的状态提供给观察者的字符串相同。先证明那个强关系，弱的那个就白得了。"
 
 #: Game/Levels/Behavior/L01_ReadingAWord.lean:8
 msgid "Reading a Word"
-msgstr "读一个词"
+msgstr "读一个字符串"
 
 #. §0: `Cslib.Automata.DA`
 #. §1: `tr`
@@ -1504,80 +1498,102 @@ msgstr "读一个词"
 #. §5: `0`
 #. §6: `1`
 #. §7: `even`
-#. §8: `false`
-#. §9: `Cslib.FLTS.mtr`
-#. §10: `parityDA.mtr s xs`
-#. §11: `s`
-#. §12: `xs`
-#. §13: `[true, false, true]`
-#. §14: `1`
-#. §15: `false`
-#. §16: `decide`
+#. §8: `Bool`
+#. §9: `true`
+#. §10: `false`
+#. §11: `true`
+#. §12: `1`
+#. §13: `false`
+#. §14: `0`
+#. §15: `101`
+#. §16: `[true, false, true]`
+#. §17: `false`
+#. §18: `even`
+#. §19: `true`
+#. §20: `odd`
+#. §21: `false`
+#. §22: `Cslib.FLTS.mtr`
+#. §23: `parityDA.mtr s xs`
+#. §24: `s`
+#. §25: `xs`
+#. §26: `101`
+#. §27: `[true, false, true]`
+#. §28: `1`
+#. §29: `even`
+#. §30: `false`
+#. §31: `decide`
 #: Game/Levels/Behavior/L01_ReadingAWord.lean:10
 msgid "A **state machine** is the simplest honest picture of a running program: a set of states, and\n"
 "a rule saying which state you move to when the next input arrives.\n"
 "\n"
-"CSlib packages exactly that as §0 — a transition function §1 and a §2\n"
-"state. Our machine is §3. It reads a word of bits and keeps one bit of state: whether\n"
-"it has seen an odd number of §4s so far.\n"
+"CSlib packages exactly that as §0: a transition function §1 and a §2\n"
+"state. Our machine is §3. Its input is a **word**, a finite sequence of symbols that\n"
+"the machine reads one at a time; here the symbols are bits. Its state is a single bit too:\n"
+"whether it has seen an odd number of §4s so far.\n"
 "\n"
 "![The parity automaton](images/en/parity-automaton.svg)\n"
 "\n"
-"Reading §5 leaves the state alone; reading §6 flips it. The machine starts in §7, which\n"
-"in Lean is written §8.\n"
+"Reading §5 leaves the state alone; reading §6 flips it. The machine starts in §7.\n"
 "\n"
-"To *run* the machine over a whole word, CSlib gives you §9:\n"
-"§10 is the state you reach by starting in §11 and reading every symbol of\n"
-"§12 in turn.\n"
+"In Lean, both the input bits and the state are §8s, so §9 and §10 play two roles:\n"
 "\n"
-"Before proving anything about every word, run the machine on one. The word\n"
-"§13 has two §14s in it, so the machine should finish in §15.\n"
+"* as an input symbol, §11 is the bit §12 and §13 is the bit §14, so the word §15 is\n"
+"  the list §16;\n"
+"* as a state, §17 means §18 and §19 means §20, so the machine starts in §21.\n"
 "\n"
-"This is a goal Lean can settle by *computing*: both sides are concrete values, and §16\n"
+"To *run* the machine over a whole word, CSlib gives you §22:\n"
+"§23 is the state you reach by starting in §24 and reading every symbol of\n"
+"§25 in turn.\n"
+"\n"
+"Before proving anything about every word, run the machine on one. The word §26, written\n"
+"§27, has two §28s in it, so the machine should finish in §29, which is\n"
+"§30.\n"
+"\n"
+"This is a goal Lean can settle by *computing*: both sides are concrete values, and §31\n"
 "evaluates them and compares."
-msgstr "**状态机**是对运行中的程序最朴素而诚实的刻画：一组状态，加上一条\n"
-"规则，说明下一个输入到来时你会转移到哪个状态。\n"
+msgstr "**状态机**是描述运行中程序最简单、也最贴切的方式：一组状态，加上一条规则，规定下一个输入到来时转移到哪个状态。\n"
 "\n"
-"CSlib 把这件事恰好封装成 §0——一个转移函数 §1 和一个 §2\n"
-"状态。我们的机器是 §3。它读一个比特构成的词，并保留一个比特的状态：\n"
-"到目前为止它是否读到过奇数个 §4。\n"
+"CSlib 用 §0 表示这样的机器：一个转移函数 §1 和一个初始状态 §2。我们的机器叫 §3。它的输入是一个**字符串**（word），即由符号组成的有限序列，机器逐个读入其中的符号；这里的符号都是比特。它的状态也只有一个比特：到目前为止读到的 §4 是奇数个还是偶数个。\n"
 "\n"
 "![奇偶自动机](images/zh/parity-automaton.svg)\n"
 "\n"
-"读到 §5 状态不变；读到 §6 则翻转。机器从 §7 出发，在 Lean 里\n"
-"写作 §8。\n"
+"读到 §5 时状态不变，读到 §6 时状态翻转。机器从图中的“偶”状态出发，在下文中记作 §7。\n"
 "\n"
-"要让机器*运行*完整个词，CSlib 给了你 §9：\n"
-"§10 就是从 §11 出发、依次读完\n"
-"§12 的每个符号后所到达的状态。\n"
+"在 Lean 中，输入的比特和状态都是 §8，所以 §9 和 §10 各有两种含义：\n"
 "\n"
-"在证明任何关于所有词的事情之前，先让机器跑一个词。词\n"
-"§13 里有两个 §14，所以机器应当停在 §15。\n"
+"* 作为输入符号，§11 是比特 §12，§13 是比特 §14，所以字符串 §15 就是列表 §16；\n"
+"* 作为状态，§17 表示 §18（偶），§19 表示 §20（奇），所以机器从 §21 出发。\n"
 "\n"
-"这个目标 Lean 可以靠*计算*解决：两边都是具体的值，而 §16\n"
-"把它们求值出来再作比较。"
+"让机器依次读完整个字符串，就是**运行**它。CSlib 为此提供了 §22：§23 是从状态 §24 出发、依次读入 §25 的每个符号之后到达的状态。\n"
+"\n"
+"在证明关于所有字符串的性质之前，先让机器在一个字符串上运行。字符串 §26 写作 §27，其中有两个 §28，所以机器最后应当处于 §29 状态，也就是 §30。\n"
+"\n"
+"这个目标 Lean 可以直接算出来：等式两边都是具体的值，§31 会把它们求值并加以比较。"
 
 #. §0: `parity_run : parityDA.mtr parityDA.start [true, false, true] = false`
 #. §1: `101`
-#. §2: `even`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:35
+#. §2: `[true, false, true]`
+#. §3: `even`
+#. §4: `false`
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:42
 msgid "§0\n"
 "\n"
-"Reading the word §1 leaves the parity automaton in its §2 state."
+"Reading the word §1, written §2, leaves the parity automaton in its\n"
+"§3 state, §4."
 msgstr "§0\n"
 "\n"
-"读完词 §1 后，奇偶自动机停在它的 §2 状态。"
+"读入字符串 §1（写作 §2）之后，奇偶自动机处于 §3 状态，即 §4。"
 
 #. §0: `[true, false, true]`
 #. §1: `false`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:42
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:50
 msgid "Run the parity automaton from its start state over the word §0 and\n"
 "confirm it finishes in §1."
-msgstr "让奇偶自动机从起始状态出发读完词 §0，\n"
+msgstr "让奇偶自动机从起始状态出发读完字符串 §0，\n"
 "确认它停在 §1。"
 
 #. §0: `decide`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:45
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:53
 msgid "Everything here is a concrete value, so there is nothing to reason about — only\n"
 "something to compute. §0 evaluates both sides and checks they agree."
 msgstr "这里的一切都是具体的值，所以没有什么要推理的——只有要计算的。\n"
@@ -1585,7 +1601,7 @@ msgstr "这里的一切都是具体的值，所以没有什么要推理的——
 
 #. §0: `1`
 #. §1: `false`
-#: Game/Levels/Behavior/L01_ReadingAWord.lean:49
+#: Game/Levels/Behavior/L01_ReadingAWord.lean:57
 msgid "Two §0s, so the parity is even, so the machine ends in §1. The automaton agrees.\n"
 "\n"
 "That is testing, and it is worth doing: it is how you find out that you wrote down the machine\n"
@@ -1594,7 +1610,7 @@ msgid "Two §0s, so the parity is even, so the machine ends in §1. The automato
 msgstr "两个 §0，所以奇偶性是偶，所以机器停在 §1。自动机与此一致。\n"
 "\n"
 "这就是测试，而且值得做：你正是这样才发现自己写下的机器确实是心里想的\n"
-"那台。但请注意它没有告诉你什么。词有无穷多个，而你检验了一个。\n"
+"那台。但请注意它没有告诉你什么。字符串有无穷多个，而你检验了一个。\n"
 "本世界余下的部分，讲的是你还能做的另一件事。"
 
 #: Game/Levels/Behavior/L02_EveryStartingState.lean:8
@@ -1626,24 +1642,25 @@ msgid "Here is a claim that is not about one run but about *all* of them: **read
 "\n"
 "You could write the two cases out with focus dots §8. It is shorter to write\n"
 "§9, which means *split into cases, then run §10 on every goal the split\n"
-"produced*."
-msgstr "下面这个论断不是关于某一次运行，而是关于*所有*运行的：**读 §0 总是\n"
-"把机器带回它出发的地方。**\n"
+"produced*.\n"
 "\n"
-"翻转两次互相抵消。这从图上看是显然的，而且若你一个一个检查那两个状态，\n"
-"对每一个也是显然的。本关的要点在于，*一个一个检查它们就是一个证明*——\n"
-"只要它们只有有限多个，而且你一个也没漏。\n"
+"A note on hints: they follow your proof one step at a time, and a step is a line together with\n"
+"the lines indented below it. So while you work inside a case that spans several indented lines,\n"
+"the hints pause. If you get stuck there, use **Next hint** at the start of that case, or write\n"
+"the case's tactics as unindented lines."
+msgstr "下面这个论断说的不是某一次运行，而是所有运行：**读入 §0 之后，机器总会回到出发时的状态。**\n"
 "\n"
-"§1 做的正是这件事：它把证明按 §2 的构造子拆成每个一个目标。既然\n"
-"§3，你会得到两个目标，一个把 §4 换成 §5，另一个把 §6 换成\n"
-"§7。在每个目标里，一切又都是具体的了。\n"
+"翻转两次会互相抵消。从图上一眼就能看出来；把两个状态逐个检查，每一个也都显然成立。本关的要点在于：逐个检查本身就是一个证明，前提是情形只有有限多个，而且一个都没有漏掉。\n"
 "\n"
-"你可以用聚焦点 §8 把两种情形分别写出来。更短的写法是\n"
-"§9，意思是*拆成各种情形，然后对拆出来的每个目标都跑一遍 §10*。"
+"§1 做的正是这件事：它按 §2 的构造子把证明拆成若干个目标，每个构造子一个。因为 §3，你会得到两个目标：一个把 §4 换成 §5，另一个把 §6 换成 §7。在每个目标里，一切又都是具体的值了。\n"
+"\n"
+"你可以用聚焦符号 §8 把两种情形分别写出来。更简短的写法是 §9，意思是“先拆分情形，再对拆出的每个目标运行 §10”。\n"
+"\n"
+"关于提示：提示会跟着你的证明一步一步给出，而一步是指一行，连同它下面缩进的各行。所以当你在一个占据多行缩进的情形里写证明时，提示会暂停。如果在那里卡住了，可以在这个情形开始处点击“下一条提示”，或者把这个情形的策略写成不缩进的单独几行。"
 
 #. §0: `parity_two_ones : parityDA.mtr s [true, true] = s`
 #. §1: `1`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:28
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:33
 msgid "§0\n"
 "\n"
 "Reading two §1s returns the parity automaton to whichever state it started in."
@@ -1652,10 +1669,10 @@ msgstr "§0\n"
 "读两个 §1 会把奇偶自动机带回它出发时所在的那个状态。"
 
 #. §0: `[true, true]`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:35
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:40
 msgid "Show that reading the word §0 leaves the parity automaton in the state it\n"
 "started in — whichever state that was."
-msgstr "证明读完词 §0 后，奇偶自动机仍停在它出发时所在的状态——\n"
+msgstr "证明读完字符串 §0 后，奇偶自动机仍停在它出发时所在的状态——\n"
 "不论那是哪个状态。"
 
 #. §0: `«{s}»`
@@ -1663,7 +1680,7 @@ msgstr "证明读完词 §0 后，奇偶自动机仍停在它出发时所在的�
 #. §2: `cases s`
 #. §3: `rfl`
 #. §4: `cases s <;> rfl`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:38
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:43
 msgid "§0 is a §1, so there are only two possibilities. Split them with §2,\n"
 "and each goal becomes a concrete computation that §3 closes.\n"
 "\n"
@@ -1674,7 +1691,7 @@ msgstr "§0 是一个 §1，所以只有两种可能。用 §2 把它们拆开�
 "写 §4 可以一次做完两件事。"
 
 #. §0: `Bool`
-#: Game/Levels/Behavior/L02_EveryStartingState.lean:44
+#: Game/Levels/Behavior/L02_EveryStartingState.lean:49
 msgid "A statement about every starting state, proved by exhausting the starting states.\n"
 "\n"
 "That worked because §0 has two inhabitants. The *words* the machine reads are a different\n"
@@ -1685,7 +1702,7 @@ msgid "A statement about every starting state, proved by exhausting the starting
 "but built up step by step? Induct."
 msgstr "一个关于每个起始状态的陈述，靠穷尽起始状态证明出来。\n"
 "\n"
-"这之所以行得通，是因为 §0 只有两个元素。机器读的那些*词*则是另一回事：\n"
+"这之所以行得通，是因为 §0 只有两个元素。机器读的那些*字符串*则是另一回事：\n"
 "它们有无穷多个，再多的分情形也枚举不完。对付那些要用归纳，也就是下一关。\n"
 "\n"
 "知道自己处在两种处境中的哪一种，是这门手艺的大半。有限？就拆。无穷\n"
@@ -1738,15 +1755,15 @@ msgstr "现在轮到无穷的情形了。\n"
 "\n"
 "§0\n"
 "\n"
-"这是两个非常不同的东西。一个带着状态一步步走完这个词；另一个\n"
-"沿着词的结构递归。一个是程序如何运行，另一个是程序意味着什么。你的任务是\n"
-"证明它们一致——对每个词，而不是对你在第一关里试过的那几个例子。\n"
+"这是两个非常不同的东西。一个带着状态一步步走完这个字符串；另一个\n"
+"沿着字符串的结构递归。一个是程序如何运行，另一个是程序意味着什么。你的任务是\n"
+"证明它们一致——对每个字符串，而不是对你在第一关里试过的那几个例子。\n"
 "\n"
 "有两个事实描述了机器如何运行，而你需要的只有它们：\n"
 "\n"
 "§1\n"
 "\n"
-"空词什么也读不到；读 §2 会走一个转移然后继续。\n"
+"空串什么也读不到；读 §2 会走一个转移然后继续。\n"
 "这个形状——一个基础情形加一个步骤——正是 §3 要消化的东西。\n"
 "\n"
 "这里有个坑，而它正是本关真正的教益。你没法只针对起始状态证明这个陈述：\n"
@@ -1762,8 +1779,8 @@ msgid "§0\n"
 "combining the parity it already had with the parity of the word it read."
 msgstr "§0\n"
 "\n"
-"奇偶自动机从任意状态出发读完任意词后，所停的状态，就是把它原有的奇偶性\n"
-"与所读之词的奇偶性合并而得的那一个。"
+"奇偶自动机从任意状态出发读完任意字符串后，所停的状态，就是把它原有的奇偶性\n"
+"与所读的字符串的奇偶性合并而得的那一个。"
 
 #. §0: `parityDA`
 #. §1: `s`
@@ -1772,7 +1789,7 @@ msgstr "§0\n"
 #: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:52
 msgid "Running §0 from any state §1 over any word §2 lands in the state\n"
 "§3: the parity you had, combined with the parity of what you read."
-msgstr "让 §0 从任意状态 §1 出发读完任意词 §2，它会停在状态 §3：\n"
+msgstr "让 §0 从任意状态 §1 出发读完任意字符串 §2，它会停在状态 §3：\n"
 "你原有的奇偶性，与你所读内容的奇偶性合并起来。"
 
 #. §0: `«{xs}»`
@@ -1781,7 +1798,7 @@ msgstr "让 §0 从任意状态 §1 出发读完任意词 §2，它会停在状�
 #: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:56
 msgid "Induct on the word §0. Remember to write §1, so that the\n"
 "induction hypothesis holds for *every* state, not just §2."
-msgstr "对词 §0 作归纳。记得写成 §1，好让归纳假设对*每一个*状态都成立，\n"
+msgstr "对字符串 §0 作归纳。记得写成 §1，好让归纳假设对*每一个*状态都成立，\n"
 "而不只是对 §2 成立。"
 
 #. §0: `Cslib.FLTS.mtr_nil_eq`
@@ -1805,7 +1822,7 @@ msgstr "现在只剩计算：§0 就是 §1，而 §2 就是 §3。"
 msgid "§0 takes one transition on §1 and leaves you running the rest of\n"
 "the word from the new state — which is exactly where the induction hypothesis §2\n"
 "applies."
-msgstr "§0 在 §1 上走一步转移，余下的词则留给你从新状态读起——\n"
+msgstr "§0 在 §1 上走一步转移，余下的字符串则留给你从新状态读起——\n"
 "而这恰好正是归纳假设 §2 用得上的地方。"
 
 #. §0: `oddOnes`
@@ -1831,12 +1848,12 @@ msgid "You proved an **operational** description (step through the word, carryin
 "cons — and the rest was algebra. That is what makes this argument reusable.\n"
 "\n"
 "Specialising §2 to §3 now gives the correctness of the machine itself."
-msgstr "你证明了一种**操作式**描述（带着状态逐符号走过这个词）与一种**指称式**描述\n"
-"（沿词的结构做递归）刻画的是同一个函数——对每一个输入都成立，\n"
+msgstr "你证明了一种**操作式**描述（带着状态逐符号走过这个字符串）与一种**指称式**描述\n"
+"（沿字符串的结构做递归）刻画的是同一个函数——对每一个输入都成立，\n"
 "而不只是对你碰巧试过的那几个例子。\n"
 "\n"
 "留意是什么撑起了这个证明：你从未把 §0 展开成 §1。你用的是描述机器如何运行的\n"
-"那两条等式——空词上什么也不做，cons 上走一步转移——余下的全是代数。\n"
+"那两条等式——空串上什么也不做，cons 上走一步转移——余下的全是代数。\n"
 "正因如此，这套论证才可复用。\n"
 "\n"
 "现在把 §2 特化到 §3，就得到了机器本身的正确性。"
@@ -1934,7 +1951,7 @@ msgstr "机器是对的：对每个输入，它停在的状态就是它所读内
 
 #: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:9
 msgid "The Words It Accepts"
-msgstr "它接受的词"
+msgstr "它接受的字符串"
 
 #. §0: `Cslib.Automata.DA.FinAcc`
 #. §1: `DA`
@@ -1962,16 +1979,16 @@ msgid "So far the machine computes a value. Classically, machines are used to *r
 "This is the first statement in the game about an *infinite set* — the language — rather than\n"
 "about a single run. The proof, though, is short, because you already did the work: unfolding\n"
 "the acceptance condition turns the goal into §8."
-msgstr "到目前为止机器算出一个值。按经典的用法，机器是用来*识别*词的：你把\n"
-"一些状态标记为接受状态，机器停在其中之一时就接受这个词。\n"
+msgstr "到目前为止机器算出一个值。按经典的用法，机器是用来*识别*字符串的：你把\n"
+"一些状态标记为接受状态，机器停在其中之一时就接受这个字符串。\n"
 "\n"
 "CSlib 的 §0 就是这个——一个 §1 加上一个接受状态集 §2——\n"
 "而 §3 是识别条件：\n"
 "\n"
 "§4\n"
 "\n"
-"§5 就是我们这台机器配上 §6，所以它接受的词应当恰好是\n"
-"含有奇数个 §7 的那些词。来证明它。\n"
+"§5 就是我们这台机器配上 §6，所以它接受的字符串应当恰好是\n"
+"含有奇数个 §7 的那些字符串。来证明它。\n"
 "\n"
 "这是游戏里第一个关于*无穷集合*——语言——而不是关于单次运行的陈述。\n"
 "不过证明很短，因为该做的你已经做过了：把接受条件展开，目标就变成了 §8。"
@@ -1985,13 +2002,13 @@ msgid "§0\n"
 "number of §1s."
 msgstr "§0\n"
 "\n"
-"奇偶自动机识别的语言，恰好是含有奇数个 §1 的词所构成的集合。"
+"奇偶自动机识别的语言，恰好是含有奇数个 §1 的字符串所构成的集合。"
 
 #. §0: `parityAcc`
 #. §1: `true`
 #: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:39
 msgid "Show that §0 accepts exactly the words with an odd number of §1s."
-msgstr "证明 §0 恰好接受含有奇数个 §1 的那些词。"
+msgstr "证明 §0 恰好接受含有奇数个 §1 的那些字符串。"
 
 #. §0: `simp [Cslib.Automata.Acceptor.Accepts, parityAcc]`
 #. §1: `true`
@@ -2021,11 +2038,11 @@ msgid "You have characterised the machine's language: not *these words are accep
 "theorem met, and the result was a statement about an infinite set of words.\n"
 "\n"
 "That division is what a library is for, and it is the shape of everything that follows."
-msgstr "你刻画了这台机器的语言：不是*这些词被接受*，而是*这些、且仅有这些*。\n"
+msgstr "你刻画了这台机器的语言：不是*这些字符串被接受*，而是*这些、且仅有这些*。\n"
 "\n"
 "请注意分工。§0 提供了接受的定义，而这个定义对任何人将来会写的\n"
 "任何确定性自动机都是同一个。§1 提供了这台机器特有的那一个事实。\n"
-"一般的定义和具体的定理相遇，结果是一个关于无穷多个词的陈述。\n"
+"一般的定义和具体的定理相遇，结果是一个关于无穷多个字符串的陈述。\n"
 "\n"
 "这种分工正是库存在的理由，也是后面一切的形状。"
 
@@ -2048,14 +2065,14 @@ msgid "A state is **reachable** when some input word drives the machine into it 
 "Both states of §1 are reachable. The empty word leaves the machine in §2; the\n"
 "one-letter word §3 flips it to §4. Prove that every state is reachable by handling\n"
 "the two states separately."
-msgstr "一个状态是**可达**的，当某个输入词能把机器从起点驱动到它那里。\n"
+msgstr "一个状态是**可达**的，当某个输入字符串能把机器从起点驱动到它那里。\n"
 "\n"
 "这是一个存在性论断，而 Lean 里证明存在性论断的办法，和你在纸上会用的\n"
-"一样：把那个东西拿出来。§0 提供这个词，然后 Lean 让你\n"
-"检查它确实管用——对具体的词而言，这是一次计算。\n"
+"一样：把那个东西拿出来。§0 提供这个字符串，然后 Lean 让你\n"
+"检查它确实管用——对具体的字符串而言，这是一次计算。\n"
 "\n"
-"§1 的两个状态都可达。空词让机器留在 §2；\n"
-"单字母的词 §3 把它翻转成 §4。分别处理这两个状态，\n"
+"§1 的两个状态都可达。空串让机器留在 §2；\n"
+"只含一个符号的字符串 §3 把它翻转成 §4。分别处理这两个状态，\n"
 "来证明每个状态都可达。"
 
 #. §0: `parity_reachable : ∀ s, ∃ xs, parityDA.mtr parityDA.start xs = s`
@@ -2065,28 +2082,28 @@ msgid "§0\n"
 "Every state of the parity automaton is reached by some input word."
 msgstr "§0\n"
 "\n"
-"奇偶自动机的每个状态都被某个输入词抵达。"
+"奇偶自动机的每个状态都被某个输入字符串抵达。"
 
 #. §0: `s`
 #. §1: `s`
 #: Game/Levels/Behavior/L06_WhichStatesCanYouReach.lean:30
 msgid "Show that every state of the parity automaton is reachable: for each §0, exhibit a word\n"
 "that drives the machine from its start state into §1."
-msgstr "证明奇偶自动机的每个状态都可达：对每个 §0，给出一个词，\n"
+msgstr "证明奇偶自动机的每个状态都可达：对每个 §0，给出一个字符串，\n"
 "把机器从起始状态驱动到 §1。"
 
 #. §0: `«{s}»`
 #. §1: `cases s`
 #: Game/Levels/Behavior/L06_WhichStatesCanYouReach.lean:33
 msgid "Which word you need depends on which state §0 is, so split first: §1."
-msgstr "你需要哪个词取决于 §0 是哪个状态，所以先拆开：§1。"
+msgstr "你需要哪个字符串取决于 §0 是哪个状态，所以先拆开：§1。"
 
 #. §0: `false`
 #. §1: `use []`
 #: Game/Levels/Behavior/L06_WhichStatesCanYouReach.lean:35
 msgid "The machine starts in §0, so it is already there. The empty word will do:\n"
 "§1, and the remaining goal computes."
-msgstr "机器从 §0 出发，所以它本来就在那里。空词就够了：\n"
+msgstr "机器从 §0 出发，所以它本来就在那里。空串就够了：\n"
 "§1，剩下的目标自己算得出来。"
 
 #. §0: `true`
@@ -2102,11 +2119,11 @@ msgid "Both states reachable, and the proof is the two words that reach them.\n"
 "witness settles it — no induction, no generality. The interesting direction is the other one:\n"
 "showing a state is **un**reachable means ruling out every word, and no finite list of examples\n"
 "can do that. That is the next level."
-msgstr "两个状态都可达，而证明就是抵达它们的那两个词。\n"
+msgstr "两个状态都可达，而证明就是抵达它们的那两个字符串。\n"
 "\n"
 "值得注意的是这说得有多少。*可达*是存在性论断，所以单个见证就能了结它——\n"
 "不用归纳，也不用一般性。有意思的是反方向：要表明一个状态**不**可达，\n"
-"就得排除每一个词，而任何有限的例子清单都做不到这件事。那就是下一关。"
+"就得排除每一个字符串，而任何有限的例子清单都做不到这件事。那就是下一关。"
 
 #: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:8
 msgid "A State You Never Reach"
@@ -2164,7 +2181,7 @@ msgstr "这是一个交通灯控制器。它按 §0 循环，每一拍走一步�
 "没有任何转移*通向* §3。所以这个控制器从 §4 出发后永远不会出故障——\n"
 "不论它运行多久。\n"
 "\n"
-"要证明这件事，你给不出见证，也试不完所有的词。你需要游戏里第一个\n"
+"要证明这件事，你给不出见证，也试不完所有的字符串。你需要游戏里第一个\n"
 "真正的**安全性论证**，而它的形状你这辈子都会用到：\n"
 "\n"
 "> 找一个在起点成立、而且一个转移破坏不了的性质。那么无论多少个转移\n"
@@ -2205,7 +2222,7 @@ msgstr "关于起始状态的陈述不够强，没法对它做归纳。先把加
 #: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:61
 msgid "Introduce the state and the word, then induct on the word — §0, so the\n"
 "hypothesis covers every state."
-msgstr "引入状态和词，然后对词做归纳——§0，这样\n"
+msgstr "引入状态和字符串，然后对字符串做归纳——§0，这样\n"
 "假设才覆盖每个状态。"
 
 #. §0: `«{s}»`
@@ -2222,7 +2239,7 @@ msgid "One tick, then the rest. §0\n"
 "makes that visible, because running a word from the front is a transition followed by\n"
 "the remaining run."
 msgstr "一拍，然后是其余的。§0\n"
-"把这一点显式化，因为从词的前端开始运行就是一个转移接上剩下的运行。"
+"把这一点显式化，因为从字符串的前端开始运行就是一个转移接上剩下的运行。"
 
 #. §0: `broken`
 #. §1: `apply ih`
@@ -2349,47 +2366,93 @@ msgstr "先用 §0 把机器替换成它算出的东西。剩下的是一个\n"
 
 #. §0: `«{xs}»`
 #. §1: `generalizing`
+#. §2: `induction «{xs}»`
+#. §3: `head :: tail`
+#. §4: `tail_ih`
+#. §5: `·`
 #: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:57
 msgid "Now induct on §0. No §1 is needed this time: neither function carries\n"
-"a state across the recursion."
-msgstr "现在对 §0 做归纳。这一次不需要 §1：两个函数都没有\n"
-"把状态带过递归。"
+"a state across the recursion.\n"
+"\n"
+"§2 leaves two goals: the empty word, and a word §3 with the\n"
+"induction hypothesis §4. Take them in turn, each after a focus dot §5."
+msgstr "现在对 §0 做归纳。这次不需要 §1：两个函数在递归时都不携带状态。\n"
+"\n"
+"§2 会留下两个目标：一个是空串，另一个是形如 §3 的字符串，并带有归纳假设 §4。依次处理它们，每个目标写在一个聚焦符号 §5 之后。"
 
 #. §0: `simp [oddOnes, countOnes]`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:61
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:64
 msgid "Both functions on the empty word are immediate: §0."
-msgstr "两个函数在空词上的值都是立刻可得的：§0。"
+msgstr "两个函数在空串上的值都是立刻可得的：§0。"
 
-#. §0: `cases b`
+#. §0: `cases «{b}»`
 #. §1: `false`
 #. §2: `true`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:64
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:67
 msgid "Split on the first bit: §0. A §1 contributes nothing to either side; a\n"
 "§2 flips the parity on one side and adds one to the count on the other."
 msgstr "对第一个比特做分情形：§0。一个 §1 对两边都没有贡献；一个\n"
 "§2 则在一边翻转奇偶性，在另一边把计数加一。"
 
-#. §0: `simpa [oddOnes, countOnes] using ih`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:67
+#. §0: `false`
+#. §1: `simpa [oddOnes, countOnes] using «{ih}»`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:69
+msgid "In the §0 case, §1 rewrites\n"
+"both sides and lands on the induction hypothesis."
+msgstr "在 §0 的情形中，§1 会改写等式两边，得到的正是归纳假设。"
+
+#. §0: `true`
+#. §1: `simp only [oddOnes, countOnes]`
+#. §2: `oddOnes «{bs}»`
+#. §3: `cases h : oddOnes «{bs}»`
+#. §4: `h :`
+#. §5: `oddOnes «{bs}» = false`
+#. §6: `= true`
+#. §7: `«{ih}»`
+#. §8: `simp_all`
+#. §9: `omega`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:71
+msgid "In the §0 case, unfold both definitions with\n"
+"§1, then split on the value of §2 with\n"
+"§3. The §4 keeps the equation §5 (or §6),\n"
+"which the induction hypothesis §7 needs. Finish each case with §8 and §9."
+msgstr "在 §0 的情形中，先用 §1 展开两个定义，再用 §3 按 §2 的取值分情形讨论。这里的 §4 会保留等式 §5（或 §6），归纳假设 §7 需要用到它。每种情形最后用 §8 和 §9 完成。"
+
+#. §0: `simpa [oddOnes, countOnes] using «{ih}»`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:76
 msgid "§0 rewrites both sides and lands on the\n"
 "induction hypothesis."
 msgstr "§0 把两边都改写，落到归纳假设上。"
 
-#. §0: `oddOnes bs`
-#. §1: `true`
-#. §2: `false`
-#. §3: `«{ih}»`
-#. §4: `countOnes bs % 2`
-#. §5: `omega`
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:70
-msgid "Unfold both definitions, then split on what §0 is. Once that is a\n"
-"concrete §1 or §2, §3 pins down §4 and §5 finishes the\n"
-"arithmetic."
-msgstr "把两个定义都展开，然后对 §0 是什么做分情形。一旦它是具体的\n"
-"§1 或 §2，§3 就把 §4 钉死，而 §5 完成剩下的\n"
-"算术。"
+#. §0: `simp only [oddOnes, countOnes]`
+#. §1: `oddOnes «{bs}»`
+#. §2: `cases h : oddOnes «{bs}»`
+#. §3: `h :`
+#. §4: `h : oddOnes «{bs}» = false`
+#. §5: `= true`
+#. §6: `«{ih}»`
+#. §7: `countOnes «{bs}» % 2`
+#. §8: `cases oddOnes «{bs}»`
+#. §9: `simp_all`
+#. §10: `omega`
+#. §11: `cases h : oddOnes «{bs}» <;> simp_all <;> omega`
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:79
+msgid "Unfold both definitions with §0. The goal now depends\n"
+"on the value of §1, so split on it with §2.\n"
+"\n"
+"The §3 matters. It keeps the equation §4 (or §5) in each\n"
+"case, and with it the induction hypothesis §6 tells you §7. Plain\n"
+"§8 would forget which value you are in.\n"
+"\n"
+"Then §9 and §10 finish each case:\n"
+"§11."
+msgstr "先用 §0 展开两个定义。现在目标取决于 §1 的值，所以用 §2 按它的取值分情形讨论。\n"
+"\n"
+"这里的 §3 很重要。它会在每种情形中保留等式 §4（或 §5），有了这个等式，归纳假设 §6 就能告诉你 §7 的值。如果只写 §8，就会丢掉当前是哪种取值的信息。\n"
+"\n"
+"之后用 §9 和 §10 完成每种情形：§11。"
 
-#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:76
+#: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:91
 msgid "The machine and the program agree — and they agree even though their states are not the same\n"
 "kind of thing.\n"
 "\n"
@@ -2418,29 +2481,23 @@ msgstr "理解程序的行为"
 msgid "Before you can say what a program *should* do, you need a way to say what it *does*.\n"
 "\n"
 "This world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**\n"
-"and **invariants**. We work with a deterministic automaton from CSlib, small enough to hold in\n"
-"your head, and build up from running it on one word to proving properties that hold for every\n"
-"possible input — and for a second machine, properties that hold for every possible run.\n"
+"and **invariants**. We start with a deterministic automaton from CSlib, small enough to hold in\n"
+"your head. First you run it on a single input, then you prove properties that hold for every\n"
+"possible input. A second machine then brings properties that hold for every possible run.\n"
 "\n"
-"The machine here reads bits and tracks parity. It is a toy, but the move you make in this\n"
-"world is the one you will make for the rest of the game: replace *I ran it and it looked\n"
-"right* with *here is an argument covering all runs*.\n"
+"The first machine reads bits and tracks parity. It is a toy, but the move you make in this\n"
+"world is the one you will make for the rest of the game: replace “I ran it and it looked\n"
+"right” with “here is an argument that covers every run”.\n"
 "\n"
-"The last level is the bridge. A state machine is a model of a program, not a replacement for\n"
-"one, and World 2 onwards proves things about ordinary Lean functions."
-msgstr "在你能说出一个程序*应当*做什么之前，你得先有办法说出它*做了*什么。\n"
+"The last level connects machines to programs. A state machine is a model of a program, not a\n"
+"replacement for one, and from World 2 onwards you prove things about ordinary Lean functions."
+msgstr "要说清一个程序应当做什么，先得有办法描述它实际做了什么。\n"
 "\n"
-"本世界引入这套词汇：**状态**、**转移**、**运行**、**可达性**\n"
-"和**不变式**。我们用 CSlib 里的一台确定性自动机，小到能装在脑子里，\n"
-"从让它跑一个词开始，一步步做到证明对每个可能输入都成立的性质——\n"
-"以及对第二台机器，证明对每次可能运行都成立的性质。\n"
+"本世界介绍一套基本词汇：**状态**、**转移**、**运行**、**可达性**和**不变式**。我们从 CSlib 中的一台确定性自动机开始，它小到可以完全装在脑子里。你先让它在一个输入上运行，再证明对所有可能的输入都成立的性质。之后的第二台机器会带来对所有可能的运行都成立的性质。\n"
 "\n"
-"这里的机器读比特并跟踪奇偶性。它是个玩具，但你在本世界迈出的这一步，\n"
-"也是你在游戏余下部分会一直迈的那一步：把*我跑了一下看起来没问题*\n"
-"换成*这里有一个覆盖所有运行的论证*。\n"
+"第一台机器读入比特，并记录读到的 1 是奇数个还是偶数个。它只是个玩具，但你在本世界学到的思路会贯穿整个游戏：把“我运行了一下，看起来没问题”换成“这里有一个覆盖所有运行的论证”。\n"
 "\n"
-"最后一关是桥。状态机是程序的模型，不是程序的替代品，而从第二世界起\n"
-"我们证明的是关于普通 Lean 函数的事情。"
+"最后一关把状态机和程序联系起来。状态机是程序的模型，而不是程序的替代品；从第 2 世界开始，你证明的都是关于普通 Lean 函数的性质。"
 
 #: Game/Levels/Specification/L01_AContractForAFunction.lean:8
 msgid "A Contract for a Function"
@@ -6040,7 +6097,7 @@ msgstr "现在是两个带状态的系统。规约是一个抽象的计数器—
 "每个系统有能力执行的操作序列。那个集合是 §2，而 §3 是本游戏用来表示实现从状态 §4\n"
 "出发的迹的记号。\n"
 "\n"
-"一个词是迹，当且仅当某段执行把它走完——所以证明它属于迹集合，意味着把那段执行拿出来。\n"
+"一个字符串是迹，当且仅当某段执行把它走完——所以证明它属于迹集合，意味着把那段执行拿出来。\n"
 "§5 让你一步一步地给出它：\n"
 "\n"
 "§6\n"
@@ -6068,7 +6125,7 @@ msgstr "表明 §0 是空的、基于列表的栈能表现出的一条行为。"
 msgid "Membership in §0 means some execution performs the word.\n"
 "§1 turns the goal into that existential, and the state it ends\n"
 "in is a one-element stack: §2."
-msgstr "属于 §0 意味着某段执行把这个词走完。§1 把目标变成那个存在陈述，\n"
+msgstr "属于 §0 意味着某段执行把这个字符串走完。§1 把目标变成那个存在陈述，\n"
 "而它停在的状态是一个单元素的栈：§2。"
 
 #. §0: `rw [Cslib.LTS.MTr.cons_iff]`
@@ -6103,11 +6160,11 @@ msgid "One behavior, and the run that produces it.\n"
 "an observer exactly the same words and still differ in a way that matters."
 msgstr "一条行为，以及产生它的那次运行。\n"
 "\n"
-"所有这类词构成的集合，是一个能看见操作却看不见状态的观察者所能接触到的全部，\n"
+"所有这类字符串构成的集合，是一个能看见操作却看不见状态的观察者所能接触到的全部，\n"
 "所以它是比较两个状态类型不同的系统时自然的通货。接下来两关就是拿它来做事。\n"
 "\n"
 "关于迹有一句警告，本世界结尾会回到它。一个迹集合记录的是*哪些*序列是可能的，\n"
-"却忘掉了系统是*何时*对它们做出承诺的。两个系统可以提供给观察者完全相同的词，\n"
+"却忘掉了系统是*何时*对它们做出承诺的。两个系统可以提供给观察者完全相同的字符串，\n"
 "却仍然在要紧的地方不同。"
 
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:8
@@ -6135,7 +6192,7 @@ msgid "Comparing trace sets directly means reasoning about words of arbitrary le
 "\n"
 "Prove that it is a simulation. There are two cases, one per operation, and neither mentions\n"
 "words at all — which is the point."
-msgstr "直接比较迹集合，意味着要对任意长度的词做推理——这和第三世界在执行上遇到的是同一个问题，\n"
+msgstr "直接比较迹集合，意味着要对任意长度的字符串做推理——这和第三世界在执行上遇到的是同一个问题，\n"
 "而它也有同一个解法：找一个局部条件，让一条一般的定理去做归纳。\n"
 "\n"
 "那个局部条件就是**模拟**。把两个系统的状态关联起来，并要求：只要给定一对相关的状态、\n"
@@ -6147,7 +6204,7 @@ msgstr "直接比较迹集合，意味着要对任意长度的词做推理——
 "\n"
 "对栈和计数器而言，这个关系是显然的那个：一个列表代表它的长度。\n"
 "\n"
-"证明它是一个模拟。有两种情形，每个操作一种，而且两者都完全没有提到词——这正是要点。"
+"证明它是一个模拟。有两种情形，每个操作一种，而且两者都完全没有提到字符串——这正是要点。"
 
 #. §0: `stack_sim_counter : LTS.IsSimulation stackImpl counterSpec (fun l n => l.length = n)`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:33
@@ -6269,7 +6326,7 @@ msgstr "**精化**是这样一个论断：实现能表现出的每条行为，�
 "\n"
 "§2\n"
 "\n"
-"那条定理里面装着你不必自己做的、对词的归纳。"
+"那条定理里面装着你不必自己做的、对字符串的归纳。"
 
 #. §0: `stack_refines_counter : l.length = n → implTraces l ⊆ specTraces n`
 #: Game/Levels/Refinement/L05_ImplementationRefinesSpec.lean:34
@@ -6324,7 +6381,7 @@ msgstr "两个状态表示不同的系统之间的一次精化，而你所推理
 "有三个区分值得保持清楚，因为它们很容易被混淆，而本世界余下的部分会一个一个把它们拆开：\n"
 "\n"
 "* **迹包含是单向的。**这里的规约恰好允许完全相同的行为，但一般而言它可以允许更多。\n"
-"* **模拟蕴涵迹包含，而且严格更强。**它要求一步一步的对应；迹包含只比较词的集合。\n"
+"* **模拟蕴涵迹包含，而且严格更强。**它要求一步一步的对应；迹包含只比较字符串的集合。\n"
 "  两个系统可以有相同的迹而它们之间没有模拟，因为迹集合忘掉了选择是*何时*做出的。\n"
 "* **一个方向上的模拟对另一个方向什么也没说。**第六、第七关给出一对系统，\n"
 "  一个方向成立而另一个方向可证地不成立。\n"
@@ -6391,7 +6448,7 @@ msgid "Two systems that offer an observer exactly the same words, and differ in 
 "Prove it is a simulation. Both systems are finite, so splitting on every state, label and\n"
 "target settles most of it outright; the handful of goals that survive are the real steps, and\n"
 "each needs the state §19 answers with."
-msgstr "两个系统提供给观察者完全相同的词，区别在于它们何时做决定。\n"
+msgstr "两个系统提供给观察者完全相同的字符串，区别在于它们何时做决定。\n"
 "\n"
 "§0 先做一个 §1，*然后*做 §2 或 §3 之一：\n"
 "\n"
@@ -6661,7 +6718,7 @@ msgstr "一个方向成立，另一个不可能。相似性不是对称的，而
 "这就是第五关那句警告背后的事实。如果你证明了 §0 被 §1 所模拟，就下结论说*A 与 B 表现相同*，\n"
 "那你断言了你没有证明的东西，有时还是错的东西。\n"
 "\n"
-"让这两个系统不同的，不是它们能产生*哪些*词——那两个集合是一样的——而是它们*何时*做承诺。\n"
+"让这两个系统不同的，不是它们能产生*哪些*字符串——那两个集合是一样的——而是它们*何时*做承诺。\n"
 "一个能交互而不只是旁观的观察者分辨得出来：给 §2 一个 §3，然后坚持要 §4，\n"
 "而它可能已经选了 §5 从而卡住。§6 则从不会。\n"
 "\n"
@@ -7172,24 +7229,21 @@ msgid "Most programmers test. This game is about the other thing you can do: **p
 "transition systems in World 3, and asks when one implementation may replace another.\n"
 "\n"
 "No prior formal-methods, automata or CSlib knowledge is assumed. Some basic Lean tactic\n"
-"experience will help: §0, §1, §2, §3, and elementary induction."
-msgstr "大多数程序员靠测试。这个游戏讲的是你还能做的另一件事：**证明**。\n"
+"experience will help: §0, §1, §2, §3, and elementary induction. If these are\n"
+"new to you, play the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)\n"
+"first."
+msgstr "大多数程序员靠测试来检查程序。这个游戏讲的是另一种做法：**证明**。\n"
 "\n"
-"你会先描述一个程序*做了什么*——状态、转移、运行——再学着说清它*应当*做什么，\n"
-"然后证明它确实如此。例子刻意保持短小；要害在论证，而能够放大的正是论证。\n"
+"你会先学习描述程序实际做了什么，也就是状态、转移和运行；再学习说清它应当做什么；最后证明它确实做到了。例子刻意保持简短，因为重点在论证，而这些论证方法可以推广到更大的程序。\n"
 "\n"
-"一路上你会用到 [CSlib](https://github.com/leanprover/cslib)，Lean 的计算机科学抽象库。\n"
-"你会使用自动机与带标号转移系统，运用定理证明不变式，验证算法的正确性，\n"
-"并探索模拟与精化。这一课有一部分是*为什么*这样一个库值得拥有——\n"
-"在核心路线上你会有两次白得一条定理，而若没有它，这条定理本要花你一次归纳。\n"
+"一路上你会用到 [CSlib](https://github.com/leanprover/cslib)，这是 Lean 的计算机科学抽象库。你会使用自动机和带标号转移系统，运用定理证明不变式，验证算法的正确性，并了解模拟与精化。你也会看到这样一个库为什么值得拥有：在核心路线上，有两次你可以直接用上一条现成的定理，否则就得自己做一次归纳证明。\n"
 "\n"
-"**核心路线**是第 1 到第 4 世界。**第 5 世界是可选的**：\n"
-"你在第 3 世界见过转移系统之后它就会开启，所问的是一个实现何时可以替换另一个。\n"
+"**核心路线**是第 1 到第 4 世界。**第 5 世界是可选的**：在第 3 世界接触过转移系统后就会开放，讨论的是一个实现什么时候可以替换另一个实现。\n"
 "\n"
-"不预设任何形式化方法、自动机或 CSlib 的基础。有一点 Lean 策略的经验会有帮助：\n"
-"§0、§1、§2、§3，以及初等的归纳。"
+"本游戏不要求你事先了解形式化方法、自动机或 CSlib。有一些 Lean 策略的基础会有帮助：§0、§1、§2、§3，以及基本的归纳法。如果你还不熟悉这些，可以先玩[自然数游戏](https://adam.math.hhu.de/g/leanprover-community/nng4)。"
 
-#: Game.lean:33
+#. §0: `·`
+#: Game.lean:35
 msgid "**Introduction to Program Verification**\n"
 "\n"
 "An introduction to program verification in Lean 4, built on\n"
@@ -7198,21 +7252,36 @@ msgid "**Introduction to Program Verification**\n"
 "Available in English and Simplified Chinese — switch under *Menu → Preferences*.\n"
 "\n"
 "Built with the [Lean 4 Game Server](https://github.com/leanprover-community/lean4game).\n"
-"Diagrams are original and shipped with the game."
+"Diagrams are original and shipped with the game.\n"
+"\n"
+"**About hints.** Hints follow your proof one step at a time. A step is a line together with the\n"
+"lines indented below it, so while you work inside an indented block (for example a case after\n"
+"§0) the hints pause. If you get stuck there, use **Next hint** at the start of that case, or\n"
+"write the case's tactics as unindented lines.\n"
+"\n"
+"This is a limitation of the current Game Server, not part of the game's design. The game will\n"
+"make full use of hints inside nested proofs once the server supports it."
 msgstr "**程序验证入门**\n"
 "\n"
 "一份基于 [CSlib](https://github.com/leanprover/cslib) 抽象的 Lean 4 程序验证入门。\n"
 "\n"
-"提供英文与简体中文——在*菜单 → 偏好设置*中切换。\n"
+"提供英文和简体中文两种语言，可在“菜单 → 偏好设置”中切换。\n"
 "\n"
-"使用 [Lean 4 Game Server](https://github.com/leanprover-community/lean4game) 构建。\n"
-"图示均为原创，随游戏一同发布。"
+"使用 [Lean 4 Game Server](https://github.com/leanprover-community/lean4game) 构建。图示均为原创，随游戏一同发布。\n"
+"\n"
+"**关于提示。** 提示会跟着你的证明一步一步给出，而一步是指一行，连同它下面缩进的各行。因此，当你在一个缩进的代码块里写证明时（例如 §0 之后的一个情形），提示会暂停。如果在那里卡住了，可以在这个情形开始处点击“下一条提示”，或者把这个情形的策略写成不缩进的单独几行。\n"
+"\n"
+"这是当前 Game Server 的限制，而不是本游戏的设计。等服务器支持之后，本游戏会在嵌套的证明中充分使用提示。"
 
-#: Game.lean:53
+#: Game.lean:63
+msgid "NNG"
+msgstr "NNG"
+
+#: Game.lean:64
 msgid "Specify, reason about, and verify programs in Lean 4."
 msgstr "在 Lean 4 中对程序进行规约、推理与验证。"
 
-#: Game.lean:54
+#: Game.lean:65
 msgid "Learn program verification with CSlib abstractions: explore state-based models,\n"
 "write specifications that describe intended behavior, prove invariants that hold across executions,\n"
 "and verify a complete sorting implementation. An optional branch covers refinement, simulation and\n"

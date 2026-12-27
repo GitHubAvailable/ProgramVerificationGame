@@ -30,3 +30,5 @@ theorem,定理,
 world,世界,a node of the game's dependency tree
 level,关卡,polysemous — 本关 is fine inside a level
 inventory,物品栏,the unlocked tactics/theorems/definitions panel
+word,字符串,"polysemous — also ordinary English (""in other words""); 比特串 when the symbols are bits; never 词; see STYLE.md"
+empty word,空串,

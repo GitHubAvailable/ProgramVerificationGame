@@ -23,6 +23,11 @@ a time is a proof* — as long as there are finitely many of them, and you leave
 You could write the two cases out with focus dots `·`. It is shorter to write
 `cases s <;> rfl`, which means *split into cases, then run `rfl` on every goal the split
 produced*.
+
+A note on hints: they follow your proof one step at a time, and a step is a line together with
+the lines indented below it. So while you work inside a case that spans several indented lines,
+the hints pause. If you get stuck there, use **Next hint** at the start of that case, or write
+the case's tactics as unindented lines.
 "
 
 /--

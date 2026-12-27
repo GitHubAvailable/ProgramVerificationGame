@@ -55,21 +55,36 @@ Statement parity_abstracts_count (xs : List Bool) :
   statement about two ordinary recursive functions."
   rw [parity_correct]
   Hint "Now induct on `{xs}`. No `generalizing` is needed this time: neither function carries
-  a state across the recursion."
+  a state across the recursion.
+
+  `induction {xs}` leaves two goals: the empty word, and a word `head :: tail` with the
+  induction hypothesis `tail_ih`. Take them in turn, each after a focus dot `·`."
   induction xs with
   | nil =>
     Hint "Both functions on the empty word are immediate: `simp [oddOnes, countOnes]`."
     simp [oddOnes, countOnes]
   | cons b bs ih =>
-    Hint "Split on the first bit: `cases b`. A `false` contributes nothing to either side; a
+    Hint "Split on the first bit: `cases {b}`. A `false` contributes nothing to either side; a
     `true` flips the parity on one side and adds one to the count on the other."
+    Hint (hidden := true) "In the `false` case, `simpa [oddOnes, countOnes] using {ih}` rewrites
+    both sides and lands on the induction hypothesis."
+    Hint (hidden := true) "In the `true` case, unfold both definitions with
+    `simp only [oddOnes, countOnes]`, then split on the value of `oddOnes {bs}` with
+    `cases h : oddOnes {bs}`. The `h :` keeps the equation `oddOnes {bs} = false` (or `= true`),
+    which the induction hypothesis `{ih}` needs. Finish each case with `simp_all` and `omega`."
     cases b
-    · Hint "`simpa [oddOnes, countOnes] using ih` rewrites both sides and lands on the
+    · Hint "`simpa [oddOnes, countOnes] using {ih}` rewrites both sides and lands on the
       induction hypothesis."
       simpa [oddOnes, countOnes] using ih
-    · Hint "Unfold both definitions, then split on what `oddOnes bs` is. Once that is a
-      concrete `true` or `false`, `{ih}` pins down `countOnes bs % 2` and `omega` finishes the
-      arithmetic."
+    · Hint "Unfold both definitions with `simp only [oddOnes, countOnes]`. The goal now depends
+      on the value of `oddOnes {bs}`, so split on it with `cases h : oddOnes {bs}`.
+
+      The `h :` matters. It keeps the equation `h : oddOnes {bs} = false` (or `= true`) in each
+      case, and with it the induction hypothesis `{ih}` tells you `countOnes {bs} % 2`. Plain
+      `cases oddOnes {bs}` would forget which value you are in.
+
+      Then `simp_all` and `omega` finish each case:
+      `cases h : oddOnes {bs} <;> simp_all <;> omega`."
       simp only [oddOnes, countOnes]
       cases h : oddOnes bs <;> simp_all <;> omega
 

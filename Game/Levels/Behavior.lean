@@ -8,16 +8,16 @@ Introduction
 Before you can say what a program *should* do, you need a way to say what it *does*.
 
 This world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**
-and **invariants**. We work with a deterministic automaton from CSlib, small enough to hold in
-your head, and build up from running it on one word to proving properties that hold for every
-possible input — and for a second machine, properties that hold for every possible run.
+and **invariants**. We start with a deterministic automaton from CSlib, small enough to hold in
+your head. First you run it on a single input, then you prove properties that hold for every
+possible input. A second machine then brings properties that hold for every possible run.
 
-The machine here reads bits and tracks parity. It is a toy, but the move you make in this
-world is the one you will make for the rest of the game: replace *I ran it and it looked
-right* with *here is an argument covering all runs*.
+The first machine reads bits and tracks parity. It is a toy, but the move you make in this
+world is the one you will make for the rest of the game: replace “I ran it and it looked
+right” with “here is an argument that covers every run”.
 
-The last level is the bridge. A state machine is a model of a program, not a replacement for
-one, and World 2 onwards proves things about ordinary Lean functions.
+The last level connects machines to programs. A state machine is a model of a program, not a
+replacement for one, and from World 2 onwards you prove things about ordinary Lean functions.
 "
 
 /- The world picture uses the language-neutral variant on purpose: a world-level `Image`
