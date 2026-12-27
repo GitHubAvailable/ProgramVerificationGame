@@ -37,26 +37,27 @@ TheoremDoc account_never_overdrawn as "account_never_overdrawn" in "Invariants"
 withdrawals can leave the account overdrawn. -/
 Statement account_never_overdrawn (s₀ s : Int) (ops : List Op)
     (h₀ : 0 ≤ s₀) (h : account.MTr s₀ ops s) : 0 ≤ s := by
-  Hint "Do not induct on `{h}`. State the single-step obligation first:
-  `have hstep : account.TrInv (fun b => 0 ≤ b) := by ...`"
-  have hstep : account.TrInv (fun b => 0 ≤ b) := by
-    Hint "`TrInv` unfolds to: for all `s1 μ s2`, if `account.Tr s1 μ s2` and `0 ≤ s1`, then
-    `0 ≤ s2`. Introduce all of them."
-    intro s1 μ s2 htr hs1
-    Hint "Now split on which operation `{μ}` is. `cases μ` gives you the deposit case and the
-    withdrawal case."
-    cases μ
-    · Hint "A deposit. `simp [account] at htr` turns the abstract transition into a concrete
-      equation about `{s2}`, and the arithmetic is then routine."
-      simp [account] at htr
-      omega
-    · Hint "A withdrawal. Here `simp [account] at htr` gives you two facts: the withdrawal was
-      affordable, and what the new balance is."
-      simp [account] at htr
-      omega
-  Hint "You now have the one-step fact `{hstep}`. `Cslib.LTS.mtrInv_of_trInv` upgrades it to
-  the whole execution — apply it to `{h}` and `{h₀}`."
-  exact Cslib.LTS.mtrInv_of_trInv hstep s₀ ops s h h₀
+  Hint "Do not induct on `{h}`. One step is enough: `Cslib.LTS.mtrInv_of_trInv` upgrades a
+  fact about single transitions to the whole execution, given `{h}` and `{h₀}`. Say so first,
+  and leave the single-step fact to prove:
+
+  `suffices hstep : account.TrInv (fun b => 0 ≤ b) by exact Cslib.LTS.mtrInv_of_trInv hstep s₀ ops s h h₀`"
+  suffices hstep : account.TrInv (fun b => 0 ≤ b) by
+    exact Cslib.LTS.mtrInv_of_trInv hstep s₀ ops s h h₀
+  Hint "`TrInv` unfolds to: for all `s1 μ s2`, if `account.Tr s1 μ s2` and `0 ≤ s1`, then
+  `0 ≤ s2`. Introduce all of them: `intro s1 μ s2 htr hs1`."
+  intro s1 μ s2 htr hs1
+  Hint "Now split on which operation `{μ}` is. `cases {μ}` gives you the deposit case and the
+  withdrawal case."
+  cases μ
+  · Hint "A deposit. `simp [account] at {htr}` turns the abstract transition into a concrete
+    equation about `{s2}`, and `omega` does the routine arithmetic."
+    simp [account] at htr
+    omega
+  · Hint "A withdrawal. Here `simp [account] at {htr}` gives you two facts: the withdrawal was
+    affordable, and what the new balance is. `omega` combines them."
+    simp [account] at htr
+    omega
 
 Conclusion
 "

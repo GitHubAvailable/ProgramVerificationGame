@@ -45,7 +45,9 @@ Statement total_reverse (xs : List ℕ) : total xs.reverse = total xs := by
   | cons x xs ih =>
     Hint "`List.reverse_cons` turns the reversed list into a concatenation, `total_append`
     splits the sum over it, and `{ih}` handles the reversed tail:
-    `rw [List.reverse_cons, total_append, ih]`."
+    `rw [List.reverse_cons, total_append, {ih}]`."
+    Hint (hidden := true) "After the rewrite, unfold `total` on the singleton with
+    `simp [total]`, and finish with `omega`."
     rw [List.reverse_cons, total_append, ih]
     Hint "What is left is `total {xs} + total [{x}] = {x} + total {xs}`. Unfold `total` on the
     singleton with `simp [total]` and finish with `omega`."

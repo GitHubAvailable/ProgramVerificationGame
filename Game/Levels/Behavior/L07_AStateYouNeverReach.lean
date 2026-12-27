@@ -53,34 +53,44 @@ TheoremDoc light_never_broken as "light_never_broken" in "States & Transitions"
 runs. -/
 Statement light_never_broken (xs : List Unit) :
     lightDA.mtr lightDA.start xs ≠ Light.broken := by
-  Hint "The statement about the start state is not strong enough to induct on. State the
-  strengthened version first:
-  `have key : ∀ (s : Light) (ys : List Unit), s ≠ Light.broken → lightDA.mtr s ys ≠ Light.broken := by ...`"
-  have key : ∀ (s : Light) (ys : List Unit),
-      s ≠ Light.broken → lightDA.mtr s ys ≠ Light.broken := by
-    Hint "Introduce the state and the word, then induct on the word — `generalizing s`, so the
-    hypothesis covers every state."
-    intro s ys
-    induction ys generalizing s with
-    | nil =>
-      Hint "No ticks have happened, so the machine is still in `{s}`, and that is the
-      assumption. `Cslib.FLTS.mtr_nil_eq` rewrites the run away."
-      intro h
-      rwa [Cslib.FLTS.mtr_nil_eq]
-    | cons u us ih =>
-      Hint "One tick, then the rest. `show lightDA.mtr (lightDA.tr {s} {u}) us ≠ Light.broken`
-      makes that visible, because running a word from the front is a transition followed by
-      the remaining run."
-      intro h
-      show lightDA.mtr (lightDA.tr s u) us ≠ Light.broken
-      Hint "Now the induction hypothesis applies — provided the state after one tick is still
-      not `broken`. `apply ih` leaves exactly that obligation."
-      apply ih
-      Hint "Check the four states one at a time: `cases {s}`, and in each the transition is a
-      concrete value. `cases s <;> simp_all [lightDA]` does all four."
-      cases s <;> simp_all [lightDA]
-  Hint "The strengthened statement covers the start state too, and `green` is not `broken`."
-  exact key _ _ (by simp [lightDA])
+  Hint "The statement about the start state is not strong enough to induct on: the induction
+  step runs the machine from a state that is not `green`. Prove the stronger statement about
+  every state that is not `broken`, after first saying how it gives the goal:
+
+  `suffices key : ∀ (s : Light) (ys : List Unit), s ≠ Light.broken → lightDA.mtr s ys ≠ Light.broken by exact key _ _ (by simp [lightDA])`
+
+  The part after `by` applies `key` to the start state, which is not `broken`. What remains to
+  prove is `key` itself."
+  suffices key : ∀ (s : Light) (ys : List Unit),
+      s ≠ Light.broken → lightDA.mtr s ys ≠ Light.broken by
+    exact key _ _ (by simp [lightDA])
+  Hint "Introduce the state and the word with `intro s ys`, then induct on the word with
+  `induction ys generalizing s`, so that the induction hypothesis covers every state. Take the
+  two cases in turn, each after a focus dot `·`."
+  intro s ys
+  induction ys generalizing s with
+  | nil =>
+    Hint "No ticks have happened, so the machine is still in `{s}`, which is not `broken` by
+    assumption. Introduce the assumption with `intro h`, then `rwa [Cslib.FLTS.mtr_nil_eq]`
+    rewrites the run away and finishes with it."
+    intro h
+    rwa [Cslib.FLTS.mtr_nil_eq]
+  | cons u us ih =>
+    Hint "One tick, then the rest. Start by introducing the assumption with `intro h`."
+    Hint (hidden := true) "Write the run as one transition followed by the rest:
+    `show lightDA.mtr (lightDA.tr {s} {u}) {us} ≠ Light.broken`. Then `apply {ih}` leaves the
+    obligation that the state after one tick is not `broken`, and
+    `cases {s} <;> simp_all [lightDA]` checks it for all four states."
+    intro h
+    Hint "`show lightDA.mtr (lightDA.tr {s} {u}) {us} ≠ Light.broken` makes the tick visible,
+    because running a word from the front is a transition followed by the remaining run."
+    show lightDA.mtr (lightDA.tr s u) us ≠ Light.broken
+    Hint "Now the induction hypothesis applies, provided the state after one tick is still not
+    `broken`. `apply {ih}` leaves exactly that obligation."
+    apply ih
+    Hint "Check the four states one at a time: `cases {s}`, and in each the transition is a
+    concrete value. `cases {s} <;> simp_all [lightDA]` does all four."
+    cases s <;> simp_all [lightDA]
 
 Conclusion
 "

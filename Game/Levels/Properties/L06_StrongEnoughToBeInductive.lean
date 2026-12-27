@@ -55,33 +55,41 @@ TheoremDoc tokens_bounded as "tokens_bounded" in "Invariants"
 the conservation of the total. -/
 Statement tokens_bounded (p q : ℕ × ℕ) (ms : List Move)
     (h₀ : p.1 + p.2 = 5) (h : tokens.MTr p ms q) : q.1 ≤ 5 := by
-  Hint "State the *strengthened* invariant, not the one you want:
-  `have hstep : tokens.TrInv (fun r => r.1 + r.2 = 5) := by ...`"
-  have hstep : tokens.TrInv (fun r => r.1 + r.2 = 5) := by
-    Hint "Introduce everything, then split on the move."
-    intro r m r' htr hr
-    cases m
-    · Hint "A `toA` move. `simp [tokens] at htr` gives you that the second bucket was
-      non-empty and what the new pair is; `obtain ⟨h1, h2⟩ := htr` names both, and `subst h2`
-      replaces `{r'}` by it."
-      simp [tokens] at htr
-      obtain ⟨h1, h2⟩ := htr
-      subst h2
-      Hint "Now the goal is arithmetic about the components of `{r}`. `simp` exposes them and
-      `omega` finishes — but note that you need `{h1}`, because subtraction on `ℕ` truncates
-      and the equation is only true when the bucket really was non-empty."
-      simp
-      omega
-    · Hint "The mirror image."
-      simp [tokens] at htr
-      obtain ⟨h1, h2⟩ := htr
-      subst h2
-      simp
-      omega
-  Hint "Inherit the strengthened property over the whole execution, then weaken it to what
-  you were asked for: `have hq := Cslib.LTS.mtrInv_of_trInv hstep p ms q h h₀`, and `omega`."
-  have hq := Cslib.LTS.mtrInv_of_trInv hstep p ms q h h₀
-  omega
+  Hint "State the *strengthened* invariant, not the one you want, and first say how it gives
+  the goal: inherit it over the whole execution, then weaken it with `omega`.
+
+  ```
+  suffices hstep : tokens.TrInv (fun r => r.1 + r.2 = 5) by
+    have hq := Cslib.LTS.mtrInv_of_trInv hstep p ms q h h₀
+    omega
+  ```"
+  suffices hstep : tokens.TrInv (fun r => r.1 + r.2 = 5) by
+    have hq := Cslib.LTS.mtrInv_of_trInv hstep p ms q h h₀
+    omega
+  Hint "Introduce everything with `intro r m r' htr hr`, then split on the move with
+  `cases m`."
+  intro r m r' htr hr
+  cases m
+  · Hint "A `toA` move. `simp [tokens] at {htr}` gives you that the second bucket was
+    non-empty and what the new pair is; `obtain ⟨h1, h2⟩ := {htr}` names both, and `subst h2`
+    replaces `{r'}` by it."
+    Hint (hidden := true) "After `subst h2`, the goal is arithmetic about the components of
+    `{r}`. `simp` exposes them and `omega` finishes. It needs `h1`, because subtraction on `ℕ`
+    truncates and the equation is only true when the bucket really was non-empty."
+    simp [tokens] at htr
+    obtain ⟨h1, h2⟩ := htr
+    subst h2
+    Hint "Now the goal is arithmetic about the components of `{r}`. `simp` exposes them and
+    `omega` finishes — but note that you need `{h1}`, because subtraction on `ℕ` truncates
+    and the equation is only true when the bucket really was non-empty."
+    simp
+    omega
+  · Hint "The mirror image."
+    simp [tokens] at htr
+    obtain ⟨h1, h2⟩ := htr
+    subst h2
+    simp
+    omega
 
 Conclusion
 "

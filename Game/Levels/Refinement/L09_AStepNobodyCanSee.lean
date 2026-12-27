@@ -62,7 +62,11 @@ Statement delayed_sw_direct : Cslib.LTS.IsSWBisimulation delayed direct matchDN 
   constructor
   · Hint "The implementation challenges. `intro d' htr`, then split on everything and let
     `simp_all` discard the impossible combinations:
-    `cases d <;> cases n <;> cases μ <;> cases d' <;> simp_all [delayed, direct, matchDN]`."
+    `cases {d} <;> cases {n} <;> cases {μ} <;> cases d' <;> simp_all [delayed, direct, matchDN]`."
+    Hint (hidden := true) "Two combinations survive. For `d0 -τ→ d1`, the specification
+    stands still: `refine ⟨Direct.n0, Cslib.LTS.STr.refl, ?_⟩`, then `trivial`. For
+    `d1 -out→ d2`, it answers with its own `out`:
+    `refine ⟨Direct.n1, Cslib.LTS.STr.single (by trivial), ?_⟩`, then `trivial`."
     intro d' htr
     cases d <;> cases n <;> cases μ <;> cases d' <;>
       simp_all [delayed, direct, matchDN]
@@ -74,7 +78,13 @@ Statement delayed_sw_direct : Cslib.LTS.IsSWBisimulation delayed direct matchDN 
       `refine ⟨Direct.n1, Cslib.LTS.STr.single (by trivial), ?_⟩`, then `trivial`."
       refine ⟨Direct.n1, Cslib.LTS.STr.single (by trivial), ?_⟩
       trivial
-  · Hint "Now the specification challenges, and the implementation must answer."
+  · Hint "Now the specification challenges, and the implementation must answer.
+    `intro n' htr`, then split on everything again:
+    `cases {d} <;> cases {n} <;> cases {μ} <;> cases n' <;> simp_all [delayed, direct, matchDN]`."
+    Hint (hidden := true) "Two combinations survive. From `d0`, answering `out` needs the
+    invisible step first: `refine ⟨Delayed.d2, delayed_out_step, ?_⟩`, then `trivial`. From
+    `d1`, the `out` is immediate:
+    `refine ⟨Delayed.d2, Cslib.LTS.STr.single (by trivial), ?_⟩`, then `trivial`."
     intro n' htr
     cases d <;> cases n <;> cases μ <;> cases n' <;>
       simp_all [delayed, direct, matchDN]

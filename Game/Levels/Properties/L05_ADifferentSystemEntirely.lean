@@ -39,17 +39,19 @@ TheoremDoc room_capacity as "room_capacity" in "Invariants"
 departures occurs. -/
 Statement room_capacity (n₀ n : ℕ) (ops : List Gate)
     (h₀ : n₀ ≤ 10) (h : room.MTr n₀ ops n) : n ≤ 10 := by
-  Hint "Same shape as before. State the single-step obligation:
-  `have hstep : room.TrInv (fun k => k ≤ 10) := by ...`"
-  have hstep : room.TrInv (fun k => k ≤ 10) := by
-    Hint "Introduce the two states, the operation, the transition and the assumption."
-    intro k op k' htr hk
-    Hint "Split on the operation and let `simp` turn each abstract transition into an
-    equation, after which it is arithmetic:
-    `cases op <;> simp [room] at htr <;> omega`."
-    cases op <;> simp [room] at htr <;> omega
-  Hint "And inherit the rest: `exact Cslib.LTS.mtrInv_of_trInv hstep n₀ ops n h h₀`."
-  exact Cslib.LTS.mtrInv_of_trInv hstep n₀ ops n h h₀
+  Hint "Same shape as before. Say how the single-step obligation gives the goal, and leave it
+  to prove:
+
+  `suffices hstep : room.TrInv (fun k => k ≤ 10) by exact Cslib.LTS.mtrInv_of_trInv hstep n₀ ops n h h₀`"
+  suffices hstep : room.TrInv (fun k => k ≤ 10) by
+    exact Cslib.LTS.mtrInv_of_trInv hstep n₀ ops n h h₀
+  Hint "Introduce the two states, the operation, the transition and the assumption:
+  `intro k op k' htr hk`."
+  intro k op k' htr hk
+  Hint "Split on the operation and let `simp` turn each abstract transition into an
+  equation, after which it is arithmetic:
+  `cases {op} <;> simp [room] at {htr} <;> omega`."
+  cases op <;> simp [room] at htr <;> omega
 
 Conclusion
 "

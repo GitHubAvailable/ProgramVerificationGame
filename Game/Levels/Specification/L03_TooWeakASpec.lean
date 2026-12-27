@@ -46,10 +46,13 @@ Statement upperBound_too_weak :
   `max` somewhere. Split them with `constructor`."
   constructor
   · Hint "Take arbitrary `a` and `b` with `intro a b`, then prove both halves of the `∧`."
+    Hint (hidden := true) "After `intro a b` and `constructor`, the first goal reads better as
+    `show a ≤ max a b + 1`. Then `have h := le_max_left a b` and `omega` finish it. The second
+    goal is the same with `b` and `le_max_right`."
     intro a b
     constructor
-    · Hint "`show a ≤ max a b + 1` makes the goal readable, then `le_max_left` plus `omega`
-      finishes it."
+    · Hint "`show {a} ≤ max {a} {b} + 1` makes the goal readable, then `le_max_left` plus
+      `omega` finishes it."
       show a ≤ max a b + 1
       have h := le_max_left a b
       omega

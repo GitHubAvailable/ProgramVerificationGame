@@ -47,20 +47,25 @@ TheoremDoc account_safe_by_hand as "account_safe_by_hand" in "Invariants"
 becomes overdrawn. -/
 Statement account_safe_by_hand (s₀ s : Int) (ops : List Op)
     (h₀ : 0 ≤ s₀) (h : account.MTr s₀ ops s) : 0 ≤ s := by
-  Hint "Induct on the execution itself: `induction h with`. Lean will carry `{h₀}` along,
-  re-stating it about whichever state the current case begins in."
+  Hint "Induct on the execution itself: `induction {h}`. Lean will carry `{h₀}` along,
+  re-stating it about whichever state the current case begins in.
+
+  There are two cases: `refl`, the execution that takes no steps, and `stepL`, one transition
+  followed by an execution. Take them in turn, each after a focus dot `·`."
   induction h with
   | refl =>
     Hint "No steps were taken, so the final balance is the initial one, and that is `{h₀}`."
     exact h₀
   | @stepL s1 μ s2 μs s3 htr hmtr ih =>
     Hint "One transition from `{s1}` to `{s2}`, then an execution from `{s2}`. The induction
-    hypothesis `{ih}` handles the rest, provided you can show `0 ≤ {s2}`. `apply ih` leaves
+    hypothesis `{ih}` handles the rest, provided you can show `0 ≤ {s2}`. `apply {ih}` leaves
     exactly that."
+    Hint (hidden := true) "After `apply {ih}`, split on the operation and turn `{htr}` into an
+    equation: `cases {μ} <;> simp [account] at {htr} <;> omega`."
     apply ih
     Hint "Now split on which operation `{μ}` was, turn the abstract transition `{htr}` into a
     concrete equation, and let arithmetic finish:
-    `cases μ <;> simp [account] at htr <;> omega`."
+    `cases {μ} <;> simp [account] at {htr} <;> omega`."
     cases μ <;> simp [account] at htr <;> omega
 
 Conclusion

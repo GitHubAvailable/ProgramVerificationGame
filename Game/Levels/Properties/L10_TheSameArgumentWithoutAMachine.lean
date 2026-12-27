@@ -35,7 +35,7 @@ TheoremDoc totalTR_ge_acc as "totalTR_ge_acc" in "Invariants"
 /-- Show that the accumulating sum never returns a value below its starting accumulator. -/
 Statement totalTR_ge_acc (xs : List ℕ) (acc : ℕ) : acc ≤ totalTR xs acc := by
   Hint "The accumulator changes as the recursion proceeds, so quantify over it:
-  `induction xs generalizing acc with`."
+  `induction {xs} generalizing {acc}`. Take the two cases in turn, each after a focus dot `·`."
   induction xs generalizing acc with
   | nil =>
     Hint "Nothing left to add; the result is the accumulator itself. `simp [totalTR]`."
@@ -43,7 +43,8 @@ Statement totalTR_ge_acc (xs : List ℕ) (acc : ℕ) : acc ≤ totalTR xs acc :=
   | cons x xs ih =>
     Hint "One step takes the accumulator from `{acc}` to `{acc} + {x}`, and the induction
     hypothesis bounds the rest from there. `simp only [totalTR]` exposes the step, and then
-    `exact le_trans (Nat.le_add_right acc x) (ih (acc + x))` chains the two inequalities."
+    `exact le_trans (Nat.le_add_right {acc} {x}) ({ih} ({acc} + {x}))` chains the two
+    inequalities."
     simp only [totalTR]
     exact le_trans (Nat.le_add_right acc x) (ih (acc + x))
 

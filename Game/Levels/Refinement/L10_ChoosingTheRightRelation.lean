@@ -50,9 +50,11 @@ Statement relation_choice :
     intro l n h
     exact stack_bisim_counter.traceEq h
   · Hint "Assume a bisimulation and take it apart: `rintro ⟨r, hr, hb⟩`."
+    Hint (hidden := true) "Then `exact late_not_sim_early ⟨r, hr, hb.isSimulation⟩`: a
+    bisimulation is a simulation, and Level 7 ruled those out."
     rintro ⟨r, hr, hb⟩
     Hint "A bisimulation is a simulation, and Level 7 ruled those out:
-    `exact late_not_sim_early ⟨r, hr, hb.isSimulation⟩`."
+    `exact late_not_sim_early ⟨{r}, {hr}, {hb}.isSimulation⟩`."
     exact late_not_sim_early ⟨r, hr, hb.isSimulation⟩
 
 Conclusion

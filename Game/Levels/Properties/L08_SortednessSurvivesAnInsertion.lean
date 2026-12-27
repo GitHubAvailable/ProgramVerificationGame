@@ -38,46 +38,59 @@ TheoremDoc ins_sorted as "ins_sorted" in "Algorithms & Data"
 list. -/
 Statement ins_sorted (a : ℕ) (xs : List ℕ) (h : xs.Pairwise (· ≤ ·)) :
     (ins a xs).Pairwise (· ≤ ·) := by
-  Hint "Induct on the list."
+  Hint "Induct on the list: `induction {xs}`. Take the two cases in turn, each after a focus
+  dot `·`."
   induction xs with
   | nil =>
     Hint "A one-element list is sorted. `simp [ins]`."
     simp [ins]
   | cons x xs ih =>
-    Hint "First take the assumption apart: `rw [List.pairwise_cons] at h` splits `{h}` into
-    *`x` is below everything in `xs`* and *`xs` is sorted*."
+    Hint "First take the assumption apart: `rw [List.pairwise_cons] at {h}` splits `{h}` into
+    *`{x}` is below everything in `{xs}`* and *`{xs}` is sorted*."
+    Hint (hidden := true) "The plan: `rw [List.pairwise_cons] at {h}`, then split on
+    `by_cases hax : a ≤ {x}`. In each case, build the sorted list with `List.pairwise_cons`,
+    and then show that the new head is below every element after it."
+    Hint (hidden := true) "If `a ≤ {x}`, the result is `a :: {x} :: {xs}`:
+    `simp only [ins, hax]`, then
+    `refine List.pairwise_cons.mpr ⟨?_, List.pairwise_cons.mpr ⟨{h}.1, {h}.2⟩⟩`.
+    For the rest, take an element with `intro c hc`, split `simp at hc` with
+    `rcases hc with rfl | hc`, and finish with `exact hax` and `exact le_trans hax ({h}.1 c hc)`."
+    Hint (hidden := true) "If not, the result is `{x} :: ins a {xs}`: `simp only [ins, hax]`,
+    then `refine List.pairwise_cons.mpr ⟨?_, {ih} {h}.2⟩`. For the rest, take an element with
+    `intro c hc`, find out what it is with `rw [ins_mem] at hc`, split with
+    `rcases hc with rfl | hc`, and finish with `omega` and `exact {h}.1 c hc`."
     rw [List.pairwise_cons] at h
-    Hint "Then split on the comparison: `by_cases hax : a ≤ x`."
+    Hint "Then split on the comparison: `by_cases hax : a ≤ {x}`."
     by_cases hax : a ≤ x
-    · Hint "The result is `a :: x :: xs`. Build it with `pairwise_cons` twice — the inner one
-      is just `{h}` again:
-      `simp only [ins, hax]`, then
+    · Hint "The result is `a :: {x} :: {xs}`. Build it with `pairwise_cons` twice — the inner
+      one is just `{h}` again:
+      `simp only [ins, {hax}]`, then
       `refine List.pairwise_cons.mpr ⟨?_, List.pairwise_cons.mpr ⟨h.1, h.2⟩⟩`."
       simp only [ins, hax]
       refine List.pairwise_cons.mpr ⟨?_, List.pairwise_cons.mpr ⟨h.1, h.2⟩⟩
-      Hint "What remains: every element of `x :: xs` is at least `a`. Take one with
-      `intro c hc`, and `simp at hc` splits it into *it is `x`* or *it is in `xs`*."
+      Hint "What remains: every element of `{x} :: {xs}` is at least `a`. Take one with
+      `intro c hc`, and `simp at hc` splits it into *it is `{x}`* or *it is in `{xs}`*."
       intro c hc
       simp at hc
       rcases hc with rfl | hc
-      · Hint "It is `x`, and that is the branch assumption `{hax}`."
+      · Hint "It is the head, and that is the branch assumption `{hax}`."
         exact hax
-      · Hint "It is further along, so it is at least `x` by `{h}`, and `a ≤ x`. Chain them
+      · Hint "It is further along, so it is at least `{x}` by `{h}`, and `a ≤ {x}`. Chain them
         with `le_trans`."
         exact le_trans hax (h.1 c hc)
-    · Hint "The result is `x :: ins a xs`. The tail is sorted by the induction hypothesis:
-      `simp only [ins, hax]`, then `refine List.pairwise_cons.mpr ⟨?_, ih h.2⟩`."
+    · Hint "The result is `{x} :: ins a {xs}`. The tail is sorted by the induction hypothesis:
+      `simp only [ins, {hax}]`, then `refine List.pairwise_cons.mpr ⟨?_, {ih} {h}.2⟩`."
       simp only [ins, hax]
       refine List.pairwise_cons.mpr ⟨?_, ih h.2⟩
-      Hint "What remains: every element of `ins a {xs}` is at least `x`. Take one, and use
+      Hint "What remains: every element of `ins a {xs}` is at least `{x}`. Take one, and use
       `ins_mem` to find out what it is: `intro c hc`, `rw [ins_mem] at hc`."
       intro c hc
       rw [ins_mem] at hc
       rcases hc with rfl | hc
-      · Hint "It is `a`, and this branch assumed `¬(a ≤ x)`, so `x ≤ a`. `omega` extracts
+      · Hint "It is `a`, and this branch assumed `¬(a ≤ {x})`, so `{x} ≤ a`. `omega` extracts
         that from `{hax}`."
         omega
-      · Hint "It came from `{xs}`, so `{h}` already says it is at least `x`."
+      · Hint "It came from `{xs}`, so `{h}` already says it is at least `{x}`."
         exact h.1 c hc
 
 Conclusion

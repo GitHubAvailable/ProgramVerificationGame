@@ -54,7 +54,7 @@ Statement timedSort_ret (xs : List ℕ) : (timedSort xs).ret = xs.insertionSort 
   have h := Cslib.IsMonadHom.map_listInsertionSortM
     (Cslib.Algorithms.Lean.TimeM.isMonadHom_pure_ret (T := ℕ)) cmpCost xs
   Hint "`{h}` is the right statement wrapped in `pure` and phrased with a `decide`. Unfold the
-  two definitions in the hypothesis and the goal at once: `simp [timedSort, cmpCost] at h ⊢`."
+  two definitions in the hypothesis and the goal at once: `simp [timedSort, cmpCost] at {h} ⊢`."
   simp [timedSort, cmpCost] at h ⊢
   Hint "What is left is exactly `{h}`."
   exact h

@@ -38,21 +38,26 @@ TheoremDoc ins_perm as "ins_perm" in "Algorithms & Data"
 
 /-- Prove that inserting `a` into `xs` yields a permutation of `a :: xs`. -/
 Statement ins_perm (a : ℕ) (xs : List ℕ) : (ins a xs).Perm (a :: xs) := by
-  Hint "Induct on the list."
+  Hint "Induct on the list: `induction {xs}`. Take the two cases in turn, each after a focus
+  dot `·`."
   induction xs with
   | nil =>
     Hint "Inserting into the empty list gives `[a]`, which is `a :: []`. `simp [ins]`."
     simp [ins]
   | cons x xs ih =>
-    Hint "Split on the comparison: `by_cases hax : a ≤ x`."
+    Hint "Split on the comparison: `by_cases hax : a ≤ {x}`."
+    Hint (hidden := true) "If `a ≤ {x}`, then `a` goes straight to the front:
+    `simp only [ins, hax]`, then `exact List.Perm.refl _`. Otherwise `{x}` stays in front:
+    `simp only [ins, hax]`, then
+    `exact List.Perm.trans (List.Perm.cons {x} {ih}) (List.Perm.swap a {x} {xs})`."
     by_cases hax : a ≤ x
     · Hint "`a` goes straight to the front, so the two lists are equal and nothing needs
-      rearranging. `simp only [ins, hax]`, then `exact List.Perm.refl _`."
+      rearranging. `simp only [ins, {hax}]`, then `exact List.Perm.refl _`."
       simp only [ins, hax]
       exact List.Perm.refl _
-    · Hint "`x` stays in front and `a` is inserted into the tail. `simp only [ins, hax]`,
-      then put `x` on the front of the induction hypothesis and swap the first two elements:
-      `exact List.Perm.trans (List.Perm.cons x ih) (List.Perm.swap a x xs)`."
+    · Hint "`{x}` stays in front and `a` is inserted into the tail. `simp only [ins, {hax}]`,
+      then put `{x}` on the front of the induction hypothesis and swap the first two elements:
+      `exact List.Perm.trans (List.Perm.cons {x} {ih}) (List.Perm.swap a {x} {xs})`."
       simp only [ins, hax]
       exact List.Perm.trans (List.Perm.cons x ih) (List.Perm.swap a x xs)
 

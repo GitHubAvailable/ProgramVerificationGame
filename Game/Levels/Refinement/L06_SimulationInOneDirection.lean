@@ -57,7 +57,7 @@ Statement early_sim_late : Cslib.LTS.IsSimulation chooseEarly chooseLate matchEL
   intro e l hr μ e' htr
   Hint "Both state spaces are finite, so split on all four and let `simp_all` discard every
   combination that is not a real transition of a related pair:
-  `cases e <;> cases l <;> cases μ <;> cases e' <;> simp_all [chooseEarly, chooseLate, matchEL]`."
+  `cases {e} <;> cases {l} <;> cases {μ} <;> cases {e'} <;> simp_all [chooseEarly, chooseLate, matchEL]`."
   cases e <;> cases l <;> cases μ <;> cases e' <;>
     simp_all [chooseEarly, chooseLate, matchEL]
   · Hint "`e0 -a→ e1`, answered by `l0 -a→ l1`. Name the answering state and let `trivial`

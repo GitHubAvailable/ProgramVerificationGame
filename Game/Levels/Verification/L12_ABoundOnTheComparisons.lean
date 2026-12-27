@@ -46,6 +46,11 @@ performs. -/
 Statement timedSort_time_le (xs : List ℕ) : (timedSort xs).time ≤ xs.length * xs.length := by
   Hint "First ingredient: one insertion costs at most the length of the list it inserts into.
   `have hoi : ∀ (a : ℕ) (ys : List ℕ), (List.orderedInsertM cmpCost a ys).time ≤ ys.length := by ...`"
+  Hint (hidden := true) "To prove `hoi`: `intro a ys`, then `induction ys`. The empty list
+  needs only `simp`. For a list `head :: tail`, `rw [List.orderedInsertM_cons]` and
+  `simp [cmpCost, TimeM.tick]` expose and charge the single comparison. Then split on it with
+  `by_cases h : a ≤ head`: the first case is `simp [h]`, and the second `simp [h]`, then
+  `omega`."
   have hoi : ∀ (a : ℕ) (ys : List ℕ),
       (List.orderedInsertM cmpCost a ys).time ≤ ys.length := by
     intro a ys
@@ -61,7 +66,7 @@ Statement timedSort_time_le (xs : List ℕ) : (timedSort xs).time ≤ xs.length 
       simp [cmpCost, TimeM.tick]
       Hint "Then split on the comparison: if the element belongs here the recursion stops, and
       otherwise the induction hypothesis `{ih}` bounds the rest.
-      `by_cases h : a ≤ y`."
+      `by_cases h : {a} ≤ {y}`."
       by_cases h : a ≤ y
       · simp [h]
       · simp [h]
@@ -73,7 +78,8 @@ Statement timedSort_time_le (xs : List ℕ) : (timedSort xs).time ≤ xs.length 
     intro ys
     rw [timedSort_ret, List.length_insertionSort]
   Hint "Now unfold `timedSort` everywhere — in the goal and in `{hlen}` — and induct on
-  `{xs}`: `unfold timedSort at *`, then `induction xs with`."
+  `{xs}`: `unfold timedSort at *`, then `induction {xs}`. Take the two cases in turn, each
+  after a focus dot `·`."
   unfold timedSort at *
   induction xs with
   | nil =>
@@ -83,13 +89,17 @@ Statement timedSort_time_le (xs : List ℕ) : (timedSort xs).time ≤ xs.length 
     Hint "`rw [List.insertionSortM_cons]` exposes one recursive call followed by one
     insertion, and `simp only [TimeM.time_bind, List.length_cons]` shows that their costs
     add."
+    Hint (hidden := true) "After those two steps, collect the facts the arithmetic needs:
+    `have h1 := {hoi} {x} (List.insertionSortM cmpCost {xs}).ret`, `have h2 := {hlen} {xs}`, and
+    `have h3 : ({xs}.length + 1) * ({xs}.length + 1) = {xs}.length * {xs}.length + 2 * {xs}.length + 1 := by ring`.
+    Then `omega` finishes."
     rw [List.insertionSortM_cons]
     simp only [TimeM.time_bind, List.length_cons]
     Hint "Collect the three facts the arithmetic needs: the insertion's cost, the length of
     what it inserts into, and the expansion of `(n+1)²`.
-    `have h1 := hoi x (List.insertionSortM cmpCost xs).ret`,
-    `have h2 := hlen xs`,
-    `have h3 : (xs.length + 1) * (xs.length + 1) = xs.length * xs.length + 2 * xs.length + 1 := by ring`"
+    `have h1 := {hoi} {x} (List.insertionSortM cmpCost {xs}).ret`,
+    `have h2 := {hlen} {xs}`,
+    `have h3 : ({xs}.length + 1) * ({xs}.length + 1) = {xs}.length * {xs}.length + 2 * {xs}.length + 1 := by ring`"
     have h1 := hoi x (List.insertionSortM cmpCost xs).ret
     have h2 := hlen xs
     have h3 : (xs.length + 1) * (xs.length + 1)

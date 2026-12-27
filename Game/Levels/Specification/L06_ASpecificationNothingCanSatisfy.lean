@@ -36,10 +36,10 @@ Statement no_total_index : ¬∃ f : List ℕ → ℕ, ∀ xs, f xs < xs.length 
   Hint "Assume such a function exists and take it apart: `rintro ⟨f, hf⟩`."
   rintro ⟨f, hf⟩
   Hint "`{hf}` is supposed to hold for *every* list. Ask it about the empty one:
-  `have h := hf []`."
+  `have h := {hf} []`."
   have h := hf []
   Hint "`{h}` now says some natural number is smaller than `[].length`, which is `0`.
-  `simp at h` evaluates the length and finds the contradiction."
+  `simp at {h}` evaluates the length and finds the contradiction."
   simp at h
 
 Conclusion

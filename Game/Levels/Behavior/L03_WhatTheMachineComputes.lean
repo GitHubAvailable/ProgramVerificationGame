@@ -53,12 +53,17 @@ TheoremDoc parity_mtr as "parity_mtr" in "States & Transitions"
 `xor s (oddOnes xs)`: the parity you had, combined with the parity of what you read. -/
 Statement parity_mtr (s : Bool) (xs : List Bool) :
     parityDA.mtr s xs = xor s (oddOnes xs) := by
-  Hint "Induct on the word `{xs}`. Remember to write `induction xs generalizing s`, so that the
-  induction hypothesis holds for *every* state, not just `{s}`."
+  Hint "Induct on the word `{xs}`, and write `induction {xs} generalizing {s}`, so that the
+  induction hypothesis holds for *every* state, not just `{s}`.
+
+  This leaves two goals: the empty word, and a word `head :: tail` with the induction
+  hypothesis `tail_ih`. Take them in turn, each after a focus dot `·`."
   induction xs generalizing s with
   | nil =>
     Hint "The machine read nothing, so it has not moved. `Cslib.FLTS.mtr_nil_eq` says exactly
     that."
+    Hint (hidden := true) "Rewrite with `rw [Cslib.FLTS.mtr_nil_eq]`, then compute with
+    `simp [oddOnes]`: `oddOnes []` is `false`, and `xor {s} false` is `{s}`."
     rw [Cslib.FLTS.mtr_nil_eq]
     Hint "Now just compute: `oddOnes []` is `false`, and `xor {s} false` is `{s}`."
     simp [oddOnes]
@@ -66,6 +71,8 @@ Statement parity_mtr (s : Bool) (xs : List Bool) :
     Hint "`parityDA_mtr_cons` takes one transition on `{b}` and leaves you running the rest of
     the word from the new state — which is exactly where the induction hypothesis `{ih}`
     applies."
+    Hint (hidden := true) "After `rw [parityDA_mtr_cons, {ih}]`, unfold `oddOnes` and rebracket
+    the `xor`: `rw [oddOnes, Bool.xor_assoc]`."
     rw [parityDA_mtr_cons, ih]
     Hint "Unfold `oddOnes` on `{b} :: {xs}`. What is left is a question about how `xor`
     brackets, and `Bool.xor_assoc` answers it."

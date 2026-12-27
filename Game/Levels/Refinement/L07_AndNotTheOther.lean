@@ -39,17 +39,17 @@ Statement late_not_sim_early :
   Hint "Assume one exists and name its parts: `rintro ⟨r, hr, hsim⟩`."
   rintro ⟨r, hr, hsim⟩
   Hint "The step `l0 -a→ l1` has to be answered. Ask the simulation for the answer:
-  `obtain ⟨e', htr, hr'⟩ := hsim hr Act.a Late.l1 (by trivial)`."
+  `obtain ⟨e', htr, hr'⟩ := {hsim} {hr} Act.a Late.l1 (by trivial)`."
   obtain ⟨e', htr, hr'⟩ := hsim hr Act.a Late.l1 (by trivial)
-  Hint "Now split on which state `{e'}` is: `cases e'`. Three of the five cannot be reached by
+  Hint "Now split on which state `{e'}` is: `cases {e'}`. Three of the five cannot be reached by
   an `a` from `e0` at all; the other two each lack one of `l1`'s continuations. Take the five
   goals in constructor order with focus dots."
   cases e'
   · Hint "`e0`. There is no `a`-transition from `e0` to `e0`, so `{htr}` is already false:
-    `simp [chooseEarly] at htr`."
+    `simp [chooseEarly] at {htr}`."
     simp [chooseEarly] at htr
   · Hint "`e1` can do `b` but not `c`. Ask the simulation to answer `l1 -c→ l3` and there is
-    nowhere for it to go: `obtain ⟨ec, htrc, _⟩ := hsim hr' Act.c Late.l3 (by trivial)`, then
+    nowhere for it to go: `obtain ⟨ec, htrc, _⟩ := {hsim} {hr'} Act.c Late.l3 (by trivial)`, then
     `cases ec <;> simp [chooseEarly] at htrc`."
     obtain ⟨ec, htrc, _⟩ := hsim hr' Act.c Late.l3 (by trivial)
     cases ec <;> simp [chooseEarly] at htrc

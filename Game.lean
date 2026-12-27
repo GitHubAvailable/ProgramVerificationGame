@@ -48,8 +48,8 @@ lines indented below it, so while you work inside an indented block (for example
 `·`) the hints pause. If you get stuck there, use **Next hint** at the start of that case, or
 write the case's tactics as unindented lines.
 
-This is a limitation of the current Game Server, not part of the game's design. The game will
-make full use of hints inside nested proofs once the server supports it.
+This is a limitation of the current Game Server, not part of the game's design. It may change
+if a later version of the server supports hints inside nested proofs.
 "
 
 /-! The world tree. The core path runs Behavior → Specification → Properties → Verification.
