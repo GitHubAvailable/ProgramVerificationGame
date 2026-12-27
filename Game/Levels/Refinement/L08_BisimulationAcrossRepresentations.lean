@@ -47,24 +47,28 @@ Statement stack_bisim_counter :
   Hint "Introduce the related states and the label: `intro l n hr μ`."
   intro l n hr μ
   Hint "The first half is exactly the simulation you already proved. Supply it and keep the
-  second: `refine ⟨fun l' htr => stack_sim_counter hr μ l' htr, ?_⟩`."
+  second: `refine ⟨fun l' htr => stack_sim_counter {hr} {μ} l' htr, ?_⟩`."
   refine ⟨fun l' htr => stack_sim_counter hr μ l' htr, ?_⟩
   Hint "Now the new direction: the specification steps, and the implementation must answer.
-  `intro n' htr`, then `cases μ`."
+  `intro n' htr`, then `cases {μ}`."
   intro n' htr
   cases μ
   · Hint "A push. The implementation can always push, producing `() :: {l}`:
-    `refine ⟨() :: l, rfl, ?_⟩`, and then the lengths match."
+    `refine ⟨() :: {l}, rfl, ?_⟩`, and then the lengths match."
     refine ⟨() :: l, rfl, ?_⟩
     simp [counterSpec] at htr
     simp [htr, ← hr]
-  · Hint "A pop. `simp [counterSpec] at htr` gives you `0 < {n}` and what the new count is;
-    `obtain ⟨hpos, rfl⟩ := htr` names them."
+  · Hint "A pop. `simp [counterSpec] at {htr}` gives you `0 < {n}` and what the new count is;
+    `obtain ⟨hpos, rfl⟩ := {htr}` names them."
+    Hint (hidden := true) "Then split with `cases {l}`, since the implementation needs a
+    non-empty list to pop. The empty case contradicts `{hr}` together with `hpos`:
+    `simp at {hr}`, then `omega`. In the case `head :: tail`, pop the head:
+    `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at {hr}; omega⟩`."
     simp [counterSpec] at htr
     obtain ⟨hpos, rfl⟩ := htr
-    Hint "To answer, the implementation needs a non-empty list. Split: `cases l with`. The
-    empty case contradicts `{hr}` together with `{hpos}`, and the non-empty case supplies the
-    tail."
+    Hint "To answer, the implementation needs a non-empty list. Split with `cases {l}`. The
+    empty case contradicts `{hr}` together with `{hpos}`, and the non-empty case `head :: tail`
+    supplies the tail: `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at {hr}; omega⟩`."
     cases l with
     | nil => simp at hr; omega
     | cons u t => exact ⟨t, ⟨t, rfl, rfl⟩, by simp at hr; omega⟩

@@ -38,15 +38,16 @@ TheoremDoc isort_sorted as "isort_sorted" in "Algorithms & Data"
 
 /-- Prove that `isort` always returns a sorted list. -/
 Statement isort_sorted (xs : List ℕ) : (isort xs).Pairwise (· ≤ ·) := by
-  Hint "Induct on the list."
+  Hint "Induct on the list: `induction {xs}`. Take the two cases in turn, each after a focus
+  dot `·`."
   induction xs with
   | nil =>
     Hint "Sorting nothing gives nothing, and the empty list is sorted. `simp [isort]`."
     simp [isort]
   | cons x xs ih =>
-    Hint "The result is `ins x (isort xs)`. The tail is sorted by `{ih}`, and `ins_sorted`
+    Hint "The result is `ins {x} (isort {xs})`. The tail is sorted by `{ih}`, and `ins_sorted`
     says inserting into a sorted list leaves it sorted:
-    `exact ins_sorted x (isort xs) ih`."
+    `exact ins_sorted {x} (isort {xs}) {ih}`."
     exact ins_sorted x (isort xs) ih
 
 Conclusion

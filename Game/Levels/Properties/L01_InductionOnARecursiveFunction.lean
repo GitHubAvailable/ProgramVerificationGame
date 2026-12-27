@@ -39,14 +39,16 @@ TheoremDoc total_append as "total_append" in "Algorithms & Data"
 /-- Prove that summing a concatenation gives the same answer as summing each part and
 adding. -/
 Statement total_append (xs ys : List ℕ) : total (xs ++ ys) = total xs + total ys := by
-  Hint "Induct on the first list: `induction xs with`."
+  Hint "Induct on the first list: `induction {xs}`. It leaves two goals: the empty list, and a
+  list `head :: tail` with the induction hypothesis `tail_ih`. Take them in turn, each after a
+  focus dot `·`."
   induction xs with
   | nil =>
     Hint "Appending to the empty list changes nothing, and `total [] = 0`.
     `simp [total]` does both."
     simp [total]
   | cons x xs ih =>
-    Hint "Unfold `total` on both sides — `simp [total, ih]` also rewrites with the induction
+    Hint "Unfold `total` on both sides — `simp [total, {ih}]` also rewrites with the induction
     hypothesis `{ih}` — and then the two sides differ only in how the additions are
     bracketed, which `omega` settles."
     simp [total, ih]

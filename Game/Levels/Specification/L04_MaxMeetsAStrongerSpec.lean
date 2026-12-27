@@ -39,17 +39,18 @@ least as large as both. -/
 Statement max_isMaxSpec : IsMaxSpec (fun a b => max a b) := by
   Hint "Take arbitrary arguments with `intro a b`."
   intro a b
-  Hint "Two of the three clauses are Mathlib lemmas. `refine ⟨?_, le_max_left a b, le_max_right a b⟩`
-  supplies them and leaves you the interesting one."
+  Hint "Two of the three clauses are Mathlib lemmas.
+  `refine ⟨?_, le_max_left {a} {b}, le_max_right {a} {b}⟩` supplies them and leaves you the
+  interesting one."
   refine ⟨?_, le_max_left a b, le_max_right a b⟩
   Hint "Which argument the maximum equals depends on which is bigger.
-  `rcases le_total a b with h | h` splits into those two cases."
+  `rcases le_total {a} {b} with h | h` splits into those two cases."
   rcases le_total a b with h | h
-  · Hint "Here `{h} : a ≤ b`, so the maximum is `b` — the right disjunct. `right` selects it,
-    and `max_eq_right` proves it."
+  · Hint "Here `{h} : {a} ≤ {b}`, so the maximum is `{b}` — the right disjunct. `right`
+    selects it, and `max_eq_right` proves it."
     right
     exact max_eq_right h
-  · Hint "Here `{h} : b ≤ a`, so the maximum is `a`. `left`, then `max_eq_left`."
+  · Hint "Here `{h} : {b} ≤ {a}`, so the maximum is `{a}`. `left`, then `max_eq_left`."
     left
     exact max_eq_left h
 

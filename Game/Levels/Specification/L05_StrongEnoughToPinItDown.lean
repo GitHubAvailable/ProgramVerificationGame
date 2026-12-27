@@ -42,12 +42,12 @@ Statement maxSpec_unique (f : Int → Int → Int) (hf : IsMaxSpec f) (a b : Int
   obtain ⟨hcase, h1, h2⟩ := hf a b
   Hint "Now split on which of `{a}` and `{b}` is larger: `rcases le_total a b with h | h`."
   rcases le_total a b with h | h
-  · Hint "With `{h} : a ≤ b` the right-hand side is `b`, so `rw [max_eq_right h]` makes the
+  · Hint "With `{h} : a ≤ b` the right-hand side is `b`, so `rw [max_eq_right {h}]` makes the
     goal `f {a} {b} = {b}`. Then `{hcase}`, `{h1}`, `{h2}` and `{h}` together force it, and
     `omega` can see that once the disjunction is in the context."
     rw [max_eq_right h]
     omega
-  · Hint "Symmetrically, `rw [max_eq_left h]` and then `omega`."
+  · Hint "Symmetrically, `rw [max_eq_left {h}]` and then `omega`."
     rw [max_eq_left h]
     omega
 

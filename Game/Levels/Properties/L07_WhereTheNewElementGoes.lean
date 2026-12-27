@@ -43,20 +43,24 @@ TheoremDoc ins_mem as "ins_mem" in "Algorithms & Data"
 
 /-- Show that `ins a xs` contains exactly the elements of `xs` together with `a`. -/
 Statement ins_mem (a : ℕ) (xs : List ℕ) (y : ℕ) : y ∈ ins a xs ↔ y = a ∨ y ∈ xs := by
-  Hint "Induct on the list being inserted into."
+  Hint "Induct on the list being inserted into: `induction {xs}`. Take the two cases in turn,
+  each after a focus dot `·`."
   induction xs with
   | nil =>
     Hint "Inserting into the empty list gives `[a]`, so membership is just equality with `a`.
     `simp [ins]`."
     simp [ins]
   | cons x xs ih =>
-    Hint "Split on the comparison that decides the branch: `by_cases hax : a ≤ x`."
+    Hint "Split on the comparison that decides the branch: `by_cases hax : a ≤ {x}`."
+    Hint (hidden := true) "If `a ≤ {x}`, then `a` goes at the front and `simp [ins, hax]`
+    finishes. Otherwise `{x}` stays at the front and `a` goes into the tail, which the
+    induction hypothesis `{ih}` describes: `simp [ins, hax, {ih}]`, then `tauto`."
     by_cases hax : a ≤ x
     · Hint "`a` goes at the front, and the rest of the list is untouched, so membership is
-      immediate: `simp [ins, hax]`."
+      immediate: `simp [ins, {hax}]`."
       simp [ins, hax]
-    · Hint "`x` stays at the front and `a` is inserted into the tail, so the induction
-      hypothesis `{ih}` describes the tail. `simp [ins, hax, ih]` gets you to a goal that is
+    · Hint "`{x}` stays at the front and `a` is inserted into the tail, so the induction
+      hypothesis `{ih}` describes the tail. `simp [ins, {hax}, {ih}]` gets you to a goal that is
       pure propositional rearrangement, which `tauto` finishes."
       simp [ins, hax, ih]
       tauto

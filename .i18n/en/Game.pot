@@ -1743,41 +1743,67 @@ msgid "Running §0 from any state §1 over any word §2 lands in the state\n"
 msgstr ""
 
 #. §0: `«{xs}»`
-#. §1: `induction xs generalizing s`
+#. §1: `induction «{xs}» generalizing «{s}»`
 #. §2: `«{s}»`
+#. §3: `head :: tail`
+#. §4: `tail_ih`
+#. §5: `·`
 #: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:56
-msgid "Induct on the word §0. Remember to write §1, so that the\n"
-"induction hypothesis holds for *every* state, not just §2."
+msgid "Induct on the word §0, and write §1, so that the\n"
+"induction hypothesis holds for *every* state, not just §2.\n"
+"\n"
+"This leaves two goals: the empty word, and a word §3 with the induction\n"
+"hypothesis §4. Take them in turn, each after a focus dot §5."
 msgstr ""
 
 #. §0: `Cslib.FLTS.mtr_nil_eq`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:60
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:63
 msgid "The machine read nothing, so it has not moved. §0 says exactly\n"
 "that."
+msgstr ""
+
+#. §0: `rw [Cslib.FLTS.mtr_nil_eq]`
+#. §1: `simp [oddOnes]`
+#. §2: `oddOnes []`
+#. §3: `false`
+#. §4: `xor «{s}» false`
+#. §5: `«{s}»`
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:65
+msgid "Rewrite with §0, then compute with\n"
+"§1: §2 is §3, and §4 is §5."
 msgstr ""
 
 #. §0: `oddOnes []`
 #. §1: `false`
 #. §2: `xor «{s}» false`
 #. §3: `«{s}»`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:63
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:68
 msgid "Now just compute: §0 is §1, and §2 is §3."
 msgstr ""
 
 #. §0: `parityDA_mtr_cons`
 #. §1: `«{b}»`
 #. §2: `«{ih}»`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:66
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:71
 msgid "§0 takes one transition on §1 and leaves you running the rest of\n"
 "the word from the new state — which is exactly where the induction hypothesis §2\n"
 "applies."
+msgstr ""
+
+#. §0: `rw [parityDA_mtr_cons, «{ih}»]`
+#. §1: `oddOnes`
+#. §2: `xor`
+#. §3: `rw [oddOnes, Bool.xor_assoc]`
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:74
+msgid "After §0, unfold §1 and rebracket\n"
+"the §2: §3."
 msgstr ""
 
 #. §0: `oddOnes`
 #. §1: `«{b}» :: «{xs}»`
 #. §2: `xor`
 #. §3: `Bool.xor_assoc`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:70
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:77
 msgid "Unfold §0 on §1. What is left is a question about how §2\n"
 "brackets, and §3 answers it."
 msgstr ""
@@ -1786,7 +1812,7 @@ msgstr ""
 #. §1: `foldl`
 #. §2: `s`
 #. §3: `parityDA.start`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:74
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:81
 msgid "You proved an **operational** description (step through the word, carrying a state) and a\n"
 "**denotational** one (recurse on the word's structure) describe the same function — for every\n"
 "input, not for a handful of examples you tried.\n"
@@ -2068,54 +2094,80 @@ msgid "Show that the traffic-light controller never reaches §0, however many ti
 "runs."
 msgstr ""
 
-#. §0: `have key : ∀ (s : Light) (ys : List Unit), s ≠ Light.broken → lightDA.mtr s ys ≠ Light.broken := by ...`
+#. §0: `green`
+#. §1: `broken`
+#. §2: `suffices key : ∀ (s : Light) (ys : List Unit), s ≠ Light.broken → lightDA.mtr s ys ≠ Light.broken by exact key _ _ (by simp [lightDA])`
+#. §3: `by`
+#. §4: `key`
+#. §5: `broken`
+#. §6: `key`
 #: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:56
-msgid "The statement about the start state is not strong enough to induct on. State the\n"
-"strengthened version first:\n"
-"§0"
+msgid "The statement about the start state is not strong enough to induct on: the induction\n"
+"step runs the machine from a state that is not §0. Prove the stronger statement about\n"
+"every state that is not §1, after first saying how it gives the goal:\n"
+"\n"
+"§2\n"
+"\n"
+"The part after §3 applies §4 to the start state, which is not §5. What remains to\n"
+"prove is §6 itself."
 msgstr ""
 
-#. §0: `generalizing s`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:61
-msgid "Introduce the state and the word, then induct on the word — §0, so the\n"
-"hypothesis covers every state."
+#. §0: `intro s ys`
+#. §1: `induction ys generalizing s`
+#. §2: `·`
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:67
+msgid "Introduce the state and the word with §0, then induct on the word with\n"
+"§1, so that the induction hypothesis covers every state. Take the\n"
+"two cases in turn, each after a focus dot §2."
 msgstr ""
 
 #. §0: `«{s}»`
-#. §1: `Cslib.FLTS.mtr_nil_eq`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:66
-msgid "No ticks have happened, so the machine is still in §0, and that is the\n"
-"assumption. §1 rewrites the run away."
+#. §1: `broken`
+#. §2: `intro h`
+#. §3: `rwa [Cslib.FLTS.mtr_nil_eq]`
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:73
+msgid "No ticks have happened, so the machine is still in §0, which is not §1 by\n"
+"assumption. Introduce the assumption with §2, then §3\n"
+"rewrites the run away and finishes with it."
 msgstr ""
 
-#. §0: `show lightDA.mtr (lightDA.tr «{s}» «{u}») us ≠ Light.broken`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:71
-msgid "One tick, then the rest. §0\n"
-"makes that visible, because running a word from the front is a transition followed by\n"
-"the remaining run."
+#. §0: `intro h`
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:79
+msgid "One tick, then the rest. Start by introducing the assumption with §0."
+msgstr ""
+
+#. §0: `show lightDA.mtr (lightDA.tr «{s}» «{u}») «{us}» ≠ Light.broken`
+#. §1: `apply «{ih}»`
+#. §2: `broken`
+#. §3: `cases «{s}» <;> simp_all [lightDA]`
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:80
+msgid "Write the run as one transition followed by the rest:\n"
+"§0. Then §1 leaves the\n"
+"obligation that the state after one tick is not §2, and\n"
+"§3 checks it for all four states."
+msgstr ""
+
+#. §0: `show lightDA.mtr (lightDA.tr «{s}» «{u}») «{us}» ≠ Light.broken`
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:85
+msgid "§0 makes the tick visible,\n"
+"because running a word from the front is a transition followed by the remaining run."
 msgstr ""
 
 #. §0: `broken`
-#. §1: `apply ih`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:76
-msgid "Now the induction hypothesis applies — provided the state after one tick is still\n"
-"not §0. §1 leaves exactly that obligation."
+#. §1: `apply «{ih}»`
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:88
+msgid "Now the induction hypothesis applies, provided the state after one tick is still not\n"
+"§0. §1 leaves exactly that obligation."
 msgstr ""
 
 #. §0: `cases «{s}»`
-#. §1: `cases s <;> simp_all [lightDA]`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:79
+#. §1: `cases «{s}» <;> simp_all [lightDA]`
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:91
 msgid "Check the four states one at a time: §0, and in each the transition is a\n"
 "concrete value. §1 does all four."
 msgstr ""
 
-#. §0: `green`
-#. §1: `broken`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:82
-msgid "The strengthened statement covers the start state too, and §0 is not §1."
-msgstr ""
-
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:85
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:95
 msgid "The controller never breaks, and you proved it without examining a single run.\n"
 "\n"
 "What carried the argument was not anything about traffic lights. It was the pattern: a\n"
@@ -2530,23 +2582,36 @@ msgstr ""
 msgid "Take arbitrary §0 and §1 with §2, then prove both halves of the §3."
 msgstr ""
 
-#. §0: `show a ≤ max a b + 1`
+#. §0: `intro a b`
+#. §1: `constructor`
+#. §2: `show a ≤ max a b + 1`
+#. §3: `have h := le_max_left a b`
+#. §4: `omega`
+#. §5: `b`
+#. §6: `le_max_right`
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:49
+msgid "After §0 and §1, the first goal reads better as\n"
+"§2. Then §3 and §4 finish it. The second\n"
+"goal is the same with §5 and §6."
+msgstr ""
+
+#. §0: `show «{a}» ≤ max «{a}» «{b}» + 1`
 #. §1: `le_max_left`
 #. §2: `omega`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:51
-msgid "§0 makes the goal readable, then §1 plus §2\n"
-"finishes it."
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:54
+msgid "§0 makes the goal readable, then §1 plus\n"
+"§2 finishes it."
 msgstr ""
 
 #. §0: `use 0, 0`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:59
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:62
 msgid "Now pick any concrete pair of numbers where the two disagree. §0 is as good\n"
 "as any."
 msgstr ""
 
 #. §0: `fun a b => max a b + 1`
 #. §1: `max`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:65
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:68
 msgid "§0 satisfies the proposed contract and is not §1. So the contract\n"
 "does not say what its author meant.\n"
 "\n"
@@ -2612,38 +2677,39 @@ msgstr ""
 msgid "Take arbitrary arguments with §0."
 msgstr ""
 
-#. §0: `refine ⟨?_, le_max_left a b, le_max_right a b⟩`
+#. §0: `refine ⟨?_, le_max_left «{a}» «{b}», le_max_right «{a}» «{b}»⟩`
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:42
-msgid "Two of the three clauses are Mathlib lemmas. §0\n"
-"supplies them and leaves you the interesting one."
+msgid "Two of the three clauses are Mathlib lemmas.\n"
+"§0 supplies them and leaves you the\n"
+"interesting one."
 msgstr ""
 
-#. §0: `rcases le_total a b with h | h`
-#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:45
+#. §0: `rcases le_total «{a}» «{b}» with h | h`
+#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:46
 msgid "Which argument the maximum equals depends on which is bigger.\n"
 "§0 splits into those two cases."
 msgstr ""
 
-#. §0: `«{h}» : a ≤ b`
-#. §1: `b`
+#. §0: `«{h}» : «{a}» ≤ «{b}»`
+#. §1: `«{b}»`
 #. §2: `right`
 #. §3: `max_eq_right`
-#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:48
-msgid "Here §0, so the maximum is §1 — the right disjunct. §2 selects it,\n"
-"and §3 proves it."
+#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:49
+msgid "Here §0, so the maximum is §1 — the right disjunct. §2\n"
+"selects it, and §3 proves it."
 msgstr ""
 
-#. §0: `«{h}» : b ≤ a`
-#. §1: `a`
+#. §0: `«{h}» : «{b}» ≤ «{a}»`
+#. §1: `«{a}»`
 #. §2: `left`
 #. §3: `max_eq_left`
-#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:52
+#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:53
 msgid "Here §0, so the maximum is §1. §2, then §3."
 msgstr ""
 
 #. §0: `max`
 #. §1: `IsUpperBound`
-#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:56
+#: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:57
 msgid "The strengthened contract is satisfiable, and §0 satisfies it.\n"
 "\n"
 "That is only half of what you want to know. A contract can be satisfiable and still be wrong —\n"
@@ -2715,7 +2781,7 @@ msgstr ""
 
 #. §0: `«{h}» : a ≤ b`
 #. §1: `b`
-#. §2: `rw [max_eq_right h]`
+#. §2: `rw [max_eq_right «{h}»]`
 #. §3: `f «{a}» «{b}» = «{b}»`
 #. §4: `«{hcase}»`
 #. §5: `«{h1}»`
@@ -2728,7 +2794,7 @@ msgid "With §0 the right-hand side is §1, so §2 makes the\n"
 "§8 can see that once the disjunction is in the context."
 msgstr ""
 
-#. §0: `rw [max_eq_left h]`
+#. §0: `rw [max_eq_left «{h}»]`
 #. §1: `omega`
 #: Game/Levels/Specification/L05_StrongEnoughToPinItDown.lean:50
 msgid "Symmetrically, §0 and then §1."
@@ -2795,7 +2861,7 @@ msgid "Assume such a function exists and take it apart: §0."
 msgstr ""
 
 #. §0: `«{hf}»`
-#. §1: `have h := hf []`
+#. §1: `have h := «{hf}» []`
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:38
 msgid "§0 is supposed to hold for *every* list. Ask it about the empty one:\n"
 "§1."
@@ -2804,7 +2870,7 @@ msgstr ""
 #. §0: `«{h}»`
 #. §1: `[].length`
 #. §2: `0`
-#. §3: `simp at h`
+#. §3: `simp at «{h}»`
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:41
 msgid "§0 now says some natural number is smaller than §1, which is §2.\n"
 "§3 evaluates the length and finds the contradiction."
@@ -2955,7 +3021,7 @@ msgid "Take an arbitrary element of the output together with the evidence that i
 "§0."
 msgstr ""
 
-#. §0: `simp [scaleNonNeg] at hy`
+#. §0: `simp [scaleNonNeg] at «{hy}»`
 #. §1: `List.map`
 #. §2: `List.filter`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:45
@@ -2968,22 +3034,23 @@ msgstr ""
 #. §2: `x * 2`
 #. §3: `x`
 #. §4: `x`
-#. §5: `obtain ⟨x, hx0, rfl⟩ := hy`
+#. §5: `obtain ⟨x, hx0, rfl⟩ := «{hy}»`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:48
 msgid "§0 now says §1 is §2 for some non-negative §3. Name that §4, keep the\n"
 "sign fact, and substitute the equation: §5."
 msgstr ""
 
-#. §0: `x * 2`
-#. §1: `0 ≤ x`
+#. §0: `«{x}» * 2`
+#. §1: `0 ≤ «{x}»`
 #. §2: `omega`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:51
-msgid "Both halves are now arithmetic about §0 given §1, which §2 handles."
+msgid "Both halves are now arithmetic about §0 given §1, which §2\n"
+"handles."
 msgstr ""
 
 #. §0: `filter`
 #. §1: `map`
-#: Game/Levels/Specification/L08_ContractsThatCompose.lean:54
+#: Game/Levels/Specification/L08_ContractsThatCompose.lean:55
 msgid "The contract of a composition, assembled from the contracts of its parts.\n"
 "\n"
 "That is the only way proofs survive contact with real code. Nobody verifies a thousand-line\n"
@@ -3062,29 +3129,34 @@ msgid "Prove that summing a concatenation gives the same answer as summing each 
 "adding."
 msgstr ""
 
-#. §0: `induction xs with`
+#. §0: `induction «{xs}»`
+#. §1: `head :: tail`
+#. §2: `tail_ih`
+#. §3: `·`
 #: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:42
-msgid "Induct on the first list: §0."
+msgid "Induct on the first list: §0. It leaves two goals: the empty list, and a\n"
+"list §1 with the induction hypothesis §2. Take them in turn, each after a\n"
+"focus dot §3."
 msgstr ""
 
 #. §0: `total [] = 0`
 #. §1: `simp [total]`
-#: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:45
+#: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:47
 msgid "Appending to the empty list changes nothing, and §0.\n"
 "§1 does both."
 msgstr ""
 
 #. §0: `total`
-#. §1: `simp [total, ih]`
+#. §1: `simp [total, «{ih}»]`
 #. §2: `«{ih}»`
 #. §3: `omega`
-#: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:49
+#: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:51
 msgid "Unfold §0 on both sides — §1 also rewrites with the induction\n"
 "hypothesis §2 — and then the two sides differ only in how the additions are\n"
 "bracketed, which §3 settles."
 msgstr ""
 
-#: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:55
+#: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:57
 msgid "One theorem, every pair of lists.\n"
 "\n"
 "Keep an eye on *why* the induction worked: the proof followed the recursion of the function.\n"
@@ -3136,7 +3208,7 @@ msgstr ""
 
 #. §0: `«{xs}»`
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:39
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:52
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:57
 msgid "Induct on §0."
 msgstr ""
 
@@ -3150,18 +3222,26 @@ msgstr ""
 #. §0: `List.reverse_cons`
 #. §1: `total_append`
 #. §2: `«{ih}»`
-#. §3: `rw [List.reverse_cons, total_append, ih]`
+#. §3: `rw [List.reverse_cons, total_append, «{ih}»]`
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:46
 msgid "§0 turns the reversed list into a concatenation, §1\n"
 "splits the sum over it, and §2 handles the reversed tail:\n"
 "§3."
 msgstr ""
 
+#. §0: `total`
+#. §1: `simp [total]`
+#. §2: `omega`
+#: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:49
+msgid "After the rewrite, unfold §0 on the singleton with\n"
+"§1, and finish with §2."
+msgstr ""
+
 #. §0: `total «{xs}» + total [«{x}»] = «{x}» + total «{xs}»`
 #. §1: `total`
 #. §2: `simp [total]`
 #. §3: `omega`
-#: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:50
+#: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:52
 msgid "What is left is §0. Unfold §1 on the\n"
 "singleton with §2 and finish with §3."
 msgstr ""
@@ -3170,7 +3250,7 @@ msgstr ""
 #. §1: `total`
 #. §2: `++`
 #. §3: `++`
-#: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:55
+#: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:57
 msgid "Two levels, two theorems, and the second needed the first.\n"
 "\n"
 "That is worth pausing on, because it is the only way large proofs are ever built. §0\n"
@@ -3235,15 +3315,21 @@ msgid "Prove directly, by induction on the execution, that an account starting i
 "becomes overdrawn."
 msgstr ""
 
-#. §0: `induction h with`
+#. §0: `induction «{h}»`
 #. §1: `«{h₀}»`
+#. §2: `refl`
+#. §3: `stepL`
+#. §4: `·`
 #: Game/Levels/Properties/L03_SafetyTheHardWay.lean:50
 msgid "Induct on the execution itself: §0. Lean will carry §1 along,\n"
-"re-stating it about whichever state the current case begins in."
+"re-stating it about whichever state the current case begins in.\n"
+"\n"
+"There are two cases: §2, the execution that takes no steps, and §3, one transition\n"
+"followed by an execution. Take them in turn, each after a focus dot §4."
 msgstr ""
 
 #. §0: `«{h₀}»`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:54
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:57
 msgid "No steps were taken, so the final balance is the initial one, and that is §0."
 msgstr ""
 
@@ -3252,24 +3338,32 @@ msgstr ""
 #. §2: `«{s2}»`
 #. §3: `«{ih}»`
 #. §4: `0 ≤ «{s2}»`
-#. §5: `apply ih`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:57
+#. §5: `apply «{ih}»`
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:60
 msgid "One transition from §0 to §1, then an execution from §2. The induction\n"
 "hypothesis §3 handles the rest, provided you can show §4. §5 leaves\n"
 "exactly that."
 msgstr ""
 
+#. §0: `apply «{ih}»`
+#. §1: `«{htr}»`
+#. §2: `cases «{μ}» <;> simp [account] at «{htr}» <;> omega`
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:63
+msgid "After §0, split on the operation and turn §1 into an\n"
+"equation: §2."
+msgstr ""
+
 #. §0: `«{μ}»`
 #. §1: `«{htr}»`
-#. §2: `cases μ <;> simp [account] at htr <;> omega`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:61
+#. §2: `cases «{μ}» <;> simp [account] at «{htr}» <;> omega`
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:66
 msgid "Now split on which operation §0 was, turn the abstract transition §1 into a\n"
 "concrete equation, and let arithmetic finish:\n"
 "§2."
 msgstr ""
 
 #. §0: `MTr`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:66
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:71
 msgid "Proved — and notice how little of that proof was about bank accounts.\n"
 "\n"
 "The induction on §0, the base case, the appeal to the induction hypothesis: none of it\n"
@@ -3316,10 +3410,16 @@ msgid "Starting from a balance that is not negative, no finite sequence of depos
 msgstr ""
 
 #. §0: `«{h}»`
-#. §1: `have hstep : account.TrInv (fun b => 0 ≤ b) := by ...`
+#. §1: `Cslib.LTS.mtrInv_of_trInv`
+#. §2: `«{h}»`
+#. §3: `«{h₀}»`
+#. §4: `suffices hstep : account.TrInv (fun b => 0 ≤ b) by exact Cslib.LTS.mtrInv_of_trInv hstep s₀ ops s h h₀`
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:40
-msgid "Do not induct on §0. State the single-step obligation first:\n"
-"§1"
+msgid "Do not induct on §0. One step is enough: §1 upgrades a\n"
+"fact about single transitions to the whole execution, given §2 and §3. Say so first,\n"
+"and leave the single-step fact to prove:\n"
+"\n"
+"§4"
 msgstr ""
 
 #. §0: `TrInv`
@@ -3327,43 +3427,37 @@ msgstr ""
 #. §2: `account.Tr s1 μ s2`
 #. §3: `0 ≤ s1`
 #. §4: `0 ≤ s2`
-#: Game/Levels/Properties/L04_OneStepIsEnough.lean:43
+#. §5: `intro s1 μ s2 htr hs1`
+#: Game/Levels/Properties/L04_OneStepIsEnough.lean:47
 msgid "§0 unfolds to: for all §1, if §2 and §3, then\n"
-"§4. Introduce all of them."
+"§4. Introduce all of them: §5."
 msgstr ""
 
 #. §0: `«{μ}»`
-#. §1: `cases μ`
-#: Game/Levels/Properties/L04_OneStepIsEnough.lean:46
+#. §1: `cases «{μ}»`
+#: Game/Levels/Properties/L04_OneStepIsEnough.lean:50
 msgid "Now split on which operation §0 is. §1 gives you the deposit case and the\n"
 "withdrawal case."
 msgstr ""
 
-#. §0: `simp [account] at htr`
+#. §0: `simp [account] at «{htr}»`
 #. §1: `«{s2}»`
-#: Game/Levels/Properties/L04_OneStepIsEnough.lean:49
-msgid "A deposit. §0 turns the abstract transition into a concrete\n"
-"equation about §1, and the arithmetic is then routine."
-msgstr ""
-
-#. §0: `simp [account] at htr`
+#. §2: `omega`
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:53
-msgid "A withdrawal. Here §0 gives you two facts: the withdrawal was\n"
-"affordable, and what the new balance is."
+msgid "A deposit. §0 turns the abstract transition into a concrete\n"
+"equation about §1, and §2 does the routine arithmetic."
 msgstr ""
 
-#. §0: `«{hstep}»`
-#. §1: `Cslib.LTS.mtrInv_of_trInv`
-#. §2: `«{h}»`
-#. §3: `«{h₀}»`
+#. §0: `simp [account] at «{htr}»`
+#. §1: `omega`
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:57
-msgid "You now have the one-step fact §0. §1 upgrades it to\n"
-"the whole execution — apply it to §2 and §3."
+msgid "A withdrawal. Here §0 gives you two facts: the withdrawal was\n"
+"affordable, and what the new balance is. §1 combines them."
 msgstr ""
 
 #. §0: `LTS.mtrInv_of_trInv`
 #. §1: `LTS`
-#: Game/Levels/Properties/L04_OneStepIsEnough.lean:61
+#: Game/Levels/Properties/L04_OneStepIsEnough.lean:62
 msgid "You proved a property of *every* finite execution of the system, and the only thing you\n"
 "checked by hand was what one deposit and one withdrawal do.\n"
 "\n"
@@ -3416,32 +3510,31 @@ msgid "Show that the room never holds more than ten people, whatever sequence of
 "departures occurs."
 msgstr ""
 
-#. §0: `have hstep : room.TrInv (fun k => k ≤ 10) := by ...`
+#. §0: `suffices hstep : room.TrInv (fun k => k ≤ 10) by exact Cslib.LTS.mtrInv_of_trInv hstep n₀ ops n h h₀`
 #: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:42
-msgid "Same shape as before. State the single-step obligation:\n"
+msgid "Same shape as before. Say how the single-step obligation gives the goal, and leave it\n"
+"to prove:\n"
+"\n"
 "§0"
 msgstr ""
 
-#: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:45
-msgid "Introduce the two states, the operation, the transition and the assumption."
+#. §0: `intro k op k' htr hk`
+#: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:48
+msgid "Introduce the two states, the operation, the transition and the assumption:\n"
+"§0."
 msgstr ""
 
 #. §0: `simp`
-#. §1: `cases op <;> simp [room] at htr <;> omega`
-#: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:47
+#. §1: `cases «{op}» <;> simp [room] at «{htr}» <;> omega`
+#: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:51
 msgid "Split on the operation and let §0 turn each abstract transition into an\n"
 "equation, after which it is arithmetic:\n"
 "§1."
 msgstr ""
 
-#. §0: `exact Cslib.LTS.mtrInv_of_trInv hstep n₀ ops n h h₀`
-#: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:51
-msgid "And inherit the rest: §0."
-msgstr ""
-
 #. §0: `mtrInv_of_trInv`
 #. §1: `LTS`
-#: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:54
+#: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:56
 msgid "The same theorem, a system it was never written for, and no new induction.\n"
 "\n"
 "This is the first of the game's two demonstrations that a library earns its keep. The saving\n"
@@ -3512,25 +3605,47 @@ msgid "Show that the first bucket never exceeds five tokens, by strengthening th
 "the conservation of the total."
 msgstr ""
 
-#. §0: `have hstep : tokens.TrInv (fun r => r.1 + r.2 = 5) := by ...`
+#. §0: `omega`
+#. §1: ```
+#. suffices hstep : tokens.TrInv (fun r => r.1 + r.2 = 5) by
+#. have hq := Cslib.LTS.mtrInv_of_trInv hstep p ms q h h₀
+#. omega
+#. ```
 #: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:58
-msgid "State the *strengthened* invariant, not the one you want:\n"
-"§0"
+msgid "State the *strengthened* invariant, not the one you want, and first say how it gives\n"
+"the goal: inherit it over the whole execution, then weaken it with §0.\n"
+"\n"
+"§1"
 msgstr ""
 
-#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:61
-msgid "Introduce everything, then split on the move."
+#. §0: `intro r m r' htr hr`
+#. §1: `cases m`
+#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:69
+msgid "Introduce everything with §0, then split on the move with\n"
+"§1."
 msgstr ""
 
 #. §0: `toA`
-#. §1: `simp [tokens] at htr`
-#. §2: `obtain ⟨h1, h2⟩ := htr`
+#. §1: `simp [tokens] at «{htr}»`
+#. §2: `obtain ⟨h1, h2⟩ := «{htr}»`
 #. §3: `subst h2`
 #. §4: `«{r'}»`
-#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:64
+#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:73
 msgid "A §0 move. §1 gives you that the second bucket was\n"
 "non-empty and what the new pair is; §2 names both, and §3\n"
 "replaces §4 by it."
+msgstr ""
+
+#. §0: `subst h2`
+#. §1: `«{r}»`
+#. §2: `simp`
+#. §3: `omega`
+#. §4: `h1`
+#. §5: `ℕ`
+#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:76
+msgid "After §0, the goal is arithmetic about the components of\n"
+"§1. §2 exposes them and §3 finishes. It needs §4, because subtraction on §5\n"
+"truncates and the equation is only true when the bucket really was non-empty."
 msgstr ""
 
 #. §0: `«{r}»`
@@ -3538,21 +3653,14 @@ msgstr ""
 #. §2: `omega`
 #. §3: `«{h1}»`
 #. §4: `ℕ`
-#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:70
+#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:82
 msgid "Now the goal is arithmetic about the components of §0. §1 exposes them and\n"
 "§2 finishes — but note that you need §3, because subtraction on §4 truncates\n"
 "and the equation is only true when the bucket really was non-empty."
 msgstr ""
 
-#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:75
+#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:87
 msgid "The mirror image."
-msgstr ""
-
-#. §0: `have hq := Cslib.LTS.mtrInv_of_trInv hstep p ms q h h₀`
-#. §1: `omega`
-#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:81
-msgid "Inherit the strengthened property over the whole execution, then weaken it to what\n"
-"you were asked for: §0, and §1."
 msgstr ""
 
 #. §0: `p.1 ≤ 5`
@@ -3563,7 +3671,7 @@ msgstr ""
 #. §5: `0`
 #. §6: `-1`
 #. §7: `0 < p.2`
-#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:86
+#: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:94
 msgid "The bound you wanted, by way of a statement you did not ask for.\n"
 "\n"
 "This is the standard shape of a real invariant proof, and it is worth naming the two\n"
@@ -3631,42 +3739,59 @@ msgstr ""
 msgid "Show that §0 contains exactly the elements of §1 together with §2."
 msgstr ""
 
+#. §0: `induction «{xs}»`
+#. §1: `·`
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:46
-msgid "Induct on the list being inserted into."
+msgid "Induct on the list being inserted into: §0. Take the two cases in turn,\n"
+"each after a focus dot §1."
 msgstr ""
 
 #. §0: `[a]`
 #. §1: `a`
 #. §2: `simp [ins]`
-#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:49
+#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:50
 msgid "Inserting into the empty list gives §0, so membership is just equality with §1.\n"
 "§2."
 msgstr ""
 
-#. §0: `by_cases hax : a ≤ x`
-#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:53
+#. §0: `by_cases hax : a ≤ «{x}»`
+#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:54
 msgid "Split on the comparison that decides the branch: §0."
 msgstr ""
 
-#. §0: `a`
-#. §1: `simp [ins, hax]`
+#. §0: `a ≤ «{x}»`
+#. §1: `a`
+#. §2: `simp [ins, hax]`
+#. §3: `«{x}»`
+#. §4: `a`
+#. §5: `«{ih}»`
+#. §6: `simp [ins, hax, «{ih}»]`
+#. §7: `tauto`
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:55
+msgid "If §0, then §1 goes at the front and §2\n"
+"finishes. Otherwise §3 stays at the front and §4 goes into the tail, which the\n"
+"induction hypothesis §5 describes: §6, then §7."
+msgstr ""
+
+#. §0: `a`
+#. §1: `simp [ins, «{hax}»]`
+#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:59
 msgid "§0 goes at the front, and the rest of the list is untouched, so membership is\n"
 "immediate: §1."
 msgstr ""
 
-#. §0: `x`
+#. §0: `«{x}»`
 #. §1: `a`
 #. §2: `«{ih}»`
-#. §3: `simp [ins, hax, ih]`
+#. §3: `simp [ins, «{hax}», «{ih}»]`
 #. §4: `tauto`
-#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:58
+#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:62
 msgid "§0 stays at the front and §1 is inserted into the tail, so the induction\n"
 "hypothesis §2 describes the tail. §3 gets you to a goal that is\n"
 "pure propositional rearrangement, which §4 finishes."
 msgstr ""
 
-#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:64
+#: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:68
 msgid "Insertion adds one element and loses none.\n"
 "\n"
 "On its own this says nothing about order, which is deliberate: it is the part of the story\n"
@@ -3724,109 +3849,152 @@ msgid "Prove that insertion preserves sortedness: inserting into a sorted list y
 "list."
 msgstr ""
 
+#. §0: `induction «{xs}»`
+#. §1: `·`
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:41
 #: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:41
 #: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:41
 #: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:31
-msgid "Induct on the list."
+msgid "Induct on the list: §0. Take the two cases in turn, each after a focus\n"
+"dot §1."
 msgstr ""
 
 #. §0: `simp [ins]`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:44
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:45
 msgid "A one-element list is sorted. §0."
 msgstr ""
 
-#. §0: `rw [List.pairwise_cons] at h`
+#. §0: `rw [List.pairwise_cons] at «{h}»`
 #. §1: `«{h}»`
-#. §2: `x`
-#. §3: `xs`
-#. §4: `xs`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:47
+#. §2: `«{x}»`
+#. §3: `«{xs}»`
+#. §4: `«{xs}»`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:48
 msgid "First take the assumption apart: §0 splits §1 into\n"
 "*§2 is below everything in §3* and *§4 is sorted*."
 msgstr ""
 
-#. §0: `by_cases hax : a ≤ x`
+#. §0: `rw [List.pairwise_cons] at «{h}»`
+#. §1: `by_cases hax : a ≤ «{x}»`
+#. §2: `List.pairwise_cons`
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:50
+msgid "The plan: §0, then split on\n"
+"§1. In each case, build the sorted list with §2,\n"
+"and then show that the new head is below every element after it."
+msgstr ""
+
+#. §0: `a ≤ «{x}»`
+#. §1: `a :: «{x}» :: «{xs}»`
+#. §2: `simp only [ins, hax]`
+#. §3: `refine List.pairwise_cons.mpr ⟨?_, List.pairwise_cons.mpr ⟨«{h}».1, «{h}».2⟩⟩`
+#. §4: `intro c hc`
+#. §5: `simp at hc`
+#. §6: `rcases hc with rfl | hc`
+#. §7: `exact hax`
+#. §8: `exact le_trans hax («{h}».1 c hc)`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:53
+msgid "If §0, the result is §1:\n"
+"§2, then\n"
+"§3.\n"
+"For the rest, take an element with §4, split §5 with\n"
+"§6, and finish with §7 and §8."
+msgstr ""
+
+#. §0: `«{x}» :: ins a «{xs}»`
+#. §1: `simp only [ins, hax]`
+#. §2: `refine List.pairwise_cons.mpr ⟨?_, «{ih}» «{h}».2⟩`
+#. §3: `intro c hc`
+#. §4: `rw [ins_mem] at hc`
+#. §5: `rcases hc with rfl | hc`
+#. §6: `omega`
+#. §7: `exact «{h}».1 c hc`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:58
+msgid "If not, the result is §0: §1,\n"
+"then §2. For the rest, take an element with\n"
+"§3, find out what it is with §4, split with\n"
+"§5, and finish with §6 and §7."
+msgstr ""
+
+#. §0: `by_cases hax : a ≤ «{x}»`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:63
 msgid "Then split on the comparison: §0."
 msgstr ""
 
-#. §0: `a :: x :: xs`
+#. §0: `a :: «{x}» :: «{xs}»`
 #. §1: `pairwise_cons`
 #. §2: `«{h}»`
-#. §3: `simp only [ins, hax]`
+#. §3: `simp only [ins, «{hax}»]`
 #. §4: `refine List.pairwise_cons.mpr ⟨?_, List.pairwise_cons.mpr ⟨h.1, h.2⟩⟩`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:52
-msgid "The result is §0. Build it with §1 twice — the inner one\n"
-"is just §2 again:\n"
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:65
+msgid "The result is §0. Build it with §1 twice — the inner\n"
+"one is just §2 again:\n"
 "§3, then\n"
 "§4."
 msgstr ""
 
-#. §0: `x :: xs`
+#. §0: `«{x}» :: «{xs}»`
 #. §1: `a`
 #. §2: `intro c hc`
 #. §3: `simp at hc`
-#. §4: `x`
-#. §5: `xs`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:58
+#. §4: `«{x}»`
+#. §5: `«{xs}»`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:71
 msgid "What remains: every element of §0 is at least §1. Take one with\n"
 "§2, and §3 splits it into *it is §4* or *it is in §5*."
 msgstr ""
 
-#. §0: `x`
-#. §1: `«{hax}»`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:63
-msgid "It is §0, and that is the branch assumption §1."
+#. §0: `«{hax}»`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:76
+msgid "It is the head, and that is the branch assumption §0."
 msgstr ""
 
-#. §0: `x`
+#. §0: `«{x}»`
 #. §1: `«{h}»`
-#. §2: `a ≤ x`
+#. §2: `a ≤ «{x}»`
 #. §3: `le_trans`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:65
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:78
 msgid "It is further along, so it is at least §0 by §1, and §2. Chain them\n"
 "with §3."
 msgstr ""
 
-#. §0: `x :: ins a xs`
-#. §1: `simp only [ins, hax]`
-#. §2: `refine List.pairwise_cons.mpr ⟨?_, ih h.2⟩`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:68
+#. §0: `«{x}» :: ins a «{xs}»`
+#. §1: `simp only [ins, «{hax}»]`
+#. §2: `refine List.pairwise_cons.mpr ⟨?_, «{ih}» «{h}».2⟩`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:81
 msgid "The result is §0. The tail is sorted by the induction hypothesis:\n"
 "§1, then §2."
 msgstr ""
 
 #. §0: `ins a «{xs}»`
-#. §1: `x`
+#. §1: `«{x}»`
 #. §2: `ins_mem`
 #. §3: `intro c hc`
 #. §4: `rw [ins_mem] at hc`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:72
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:85
 msgid "What remains: every element of §0 is at least §1. Take one, and use\n"
 "§2 to find out what it is: §3, §4."
 msgstr ""
 
 #. §0: `a`
-#. §1: `¬(a ≤ x)`
-#. §2: `x ≤ a`
+#. §1: `¬(a ≤ «{x}»)`
+#. §2: `«{x}» ≤ a`
 #. §3: `omega`
 #. §4: `«{hax}»`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:77
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:90
 msgid "It is §0, and this branch assumed §1, so §2. §3 extracts\n"
 "that from §4."
 msgstr ""
 
 #. §0: `«{xs}»`
 #. §1: `«{h}»`
-#. §2: `x`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:80
+#. §2: `«{x}»`
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:93
 msgid "It came from §0, so §1 already says it is at least §2."
 msgstr ""
 
 #. §0: `List`
 #. §1: `LTS`
-#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:83
+#: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:96
 msgid "The invariant holds: insertion never breaks sortedness.\n"
 "\n"
 "Compare the shape with the transition-system proofs earlier in this world. There, an invariant\n"
@@ -3892,42 +4060,41 @@ msgstr ""
 msgid "Prove that the accumulator version of the sum agrees with the recursive one."
 msgstr ""
 
-#. §0: `have key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys := by ...`
+#. §0: `suffices key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys by simpa using key xs 0`
 #: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:47
-msgid "State the general version as an auxiliary fact:\n"
+msgid "State the general version, for every list and every accumulator, and first say how\n"
+"it gives the case you want:\n"
+"\n"
 "§0"
 msgstr ""
 
 #. §0: `intro ys`
-#. §1: `induction ys with`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:50
+#. §1: `induction ys`
+#. §2: `·`
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:53
 msgid "Introduce the list, then induct on it. The accumulator must stay quantified, so do\n"
-"not introduce it before the induction: §0, then §1."
+"not introduce it before the induction: §0, then §1. Take the two cases in\n"
+"turn, each after a focus dot §2."
 msgstr ""
 
 #. §0: `intro acc`
 #. §1: `simp [totalTR, total]`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:55
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:59
 msgid "Both sides are the accumulator: §0 and §1."
 msgstr ""
 
 #. §0: `«{ih}»`
-#. §1: `acc + x`
+#. §1: `acc + «{x}»`
 #. §2: `intro acc`
-#. §3: `simp [totalTR, total, ih]`
+#. §3: `simp [totalTR, total, «{ih}»]`
 #. §4: `omega`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:59
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:63
 msgid "Now introduce the accumulator for *this* case, unfold one step of each function,\n"
 "and rewrite with §0 — which applies at the new accumulator §1, not at the old\n"
 "one. §2, then §3, then §4 for the bracketing."
 msgstr ""
 
-#. §0: `simpa using key xs 0`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:65
-msgid "Read off the case you wanted: §0."
-msgstr ""
-
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:68
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:70
 msgid "The loop and the recursion agree, for every list.\n"
 "\n"
 "This is **functional equivalence**, and it is the first time in the game two different programs\n"
@@ -3977,10 +4144,11 @@ msgstr ""
 msgid "Show that the accumulating sum never returns a value below its starting accumulator."
 msgstr ""
 
-#. §0: `induction xs generalizing acc with`
+#. §0: `induction «{xs}» generalizing «{acc}»`
+#. §1: `·`
 #: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:37
 msgid "The accumulator changes as the recursion proceeds, so quantify over it:\n"
-"§0."
+"§0. Take the two cases in turn, each after a focus dot §1."
 msgstr ""
 
 #. §0: `simp [totalTR]`
@@ -3991,18 +4159,19 @@ msgstr ""
 #. §0: `«{acc}»`
 #. §1: `«{acc}» + «{x}»`
 #. §2: `simp only [totalTR]`
-#. §3: `exact le_trans (Nat.le_add_right acc x) (ih (acc + x))`
+#. §3: `exact le_trans (Nat.le_add_right «{acc}» «{x}») («{ih}» («{acc}» + «{x}»))`
 #: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:44
 msgid "One step takes the accumulator from §0 to §1, and the induction\n"
 "hypothesis bounds the rest from there. §2 exposes the step, and then\n"
-"§3 chains the two inequalities."
+"§3 chains the two\n"
+"inequalities."
 msgstr ""
 
 #. §0: `stepL`
 #. §1: `total_append`
 #. §2: `ins_mem`
 #. §3: `mtrInv_of_trInv`
-#: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:50
+#: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:51
 msgid "World 3 is done, and it is worth collecting what it was about.\n"
 "\n"
 "**Induction follows the recursion.** A function defined on lists is proved about by induction\n"
@@ -4287,29 +4456,43 @@ msgstr ""
 #. §0: `[a]`
 #. §1: `a :: []`
 #. §2: `simp [ins]`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:44
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:45
 msgid "Inserting into the empty list gives §0, which is §1. §2."
 msgstr ""
 
-#. §0: `by_cases hax : a ≤ x`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:47
+#. §0: `by_cases hax : a ≤ «{x}»`
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:48
 msgid "Split on the comparison: §0."
 msgstr ""
 
-#. §0: `a`
-#. §1: `simp only [ins, hax]`
-#. §2: `exact List.Perm.refl _`
+#. §0: `a ≤ «{x}»`
+#. §1: `a`
+#. §2: `simp only [ins, hax]`
+#. §3: `exact List.Perm.refl _`
+#. §4: `«{x}»`
+#. §5: `simp only [ins, hax]`
+#. §6: `exact List.Perm.trans (List.Perm.cons «{x}» «{ih}») (List.Perm.swap a «{x}» «{xs}»)`
 #: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:49
+msgid "If §0, then §1 goes straight to the front:\n"
+"§2, then §3. Otherwise §4 stays in front:\n"
+"§5, then\n"
+"§6."
+msgstr ""
+
+#. §0: `a`
+#. §1: `simp only [ins, «{hax}»]`
+#. §2: `exact List.Perm.refl _`
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:54
 msgid "§0 goes straight to the front, so the two lists are equal and nothing needs\n"
 "rearranging. §1, then §2."
 msgstr ""
 
-#. §0: `x`
+#. §0: `«{x}»`
 #. §1: `a`
-#. §2: `simp only [ins, hax]`
-#. §3: `x`
-#. §4: `exact List.Perm.trans (List.Perm.cons x ih) (List.Perm.swap a x xs)`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:53
+#. §2: `simp only [ins, «{hax}»]`
+#. §3: `«{x}»`
+#. §4: `exact List.Perm.trans (List.Perm.cons «{x}» «{ih}») (List.Perm.swap a «{x}» «{xs}»)`
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:58
 msgid "§0 stays in front and §1 is inserted into the tail. §2,\n"
 "then put §3 on the front of the induction hypothesis and swap the first two elements:\n"
 "§4."
@@ -4318,7 +4501,7 @@ msgstr ""
 #. §0: `ins_mem`
 #. §1: `≤`
 #. §2: `ins`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:59
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:64
 msgid "Insertion satisfies both obligations now: it keeps the list sorted, and it loses nothing.\n"
 "\n"
 "The two proofs looked quite different — the sortedness one needed §0 and transitivity\n"
@@ -4369,15 +4552,15 @@ msgid "Prove that §0 always returns a sorted list."
 msgstr ""
 
 #. §0: `simp [isort]`
-#: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:44
+#: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:45
 msgid "Sorting nothing gives nothing, and the empty list is sorted. §0."
 msgstr ""
 
-#. §0: `ins x (isort xs)`
+#. §0: `ins «{x}» (isort «{xs}»)`
 #. §1: `«{ih}»`
 #. §2: `ins_sorted`
-#. §3: `exact ins_sorted x (isort xs) ih`
-#: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:47
+#. §3: `exact ins_sorted «{x}» (isort «{xs}») «{ih}»`
+#: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:48
 msgid "The result is §0. The tail is sorted by §1, and §2\n"
 "says inserting into a sorted list leaves it sorted:\n"
 "§3."
@@ -4387,7 +4570,7 @@ msgstr ""
 #. §1: `ins_mem`
 #. §2: `List.pairwise_cons`
 #. §3: `isort`
-#: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:52
+#: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:53
 msgid "The first of the two obligations, for the whole algorithm, in three lines.\n"
 "\n"
 "Count what those three lines rest on: an induction here, §0 from World 3, §1\n"
@@ -4439,24 +4622,24 @@ msgid "Prove that §0 always returns a permutation of its input."
 msgstr ""
 
 #. §0: `simp [isort]`
-#: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:34
+#: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:35
 msgid "Sorting nothing gives nothing. §0."
 msgstr ""
 
-#. §0: `ins_perm x (isort xs)`
-#. §1: `ins x (isort xs)`
-#. §2: `x :: isort xs`
-#. §3: `List.Perm.cons x «{ih}»`
-#. §4: `x :: xs`
-#. §5: `exact List.Perm.trans (ins_perm x (isort xs)) (List.Perm.cons x ih)`
-#: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:37
+#. §0: `ins_perm «{x}» (isort «{xs}»)`
+#. §1: `ins «{x}» (isort «{xs}»)`
+#. §2: `«{x}» :: isort «{xs}»`
+#. §3: `List.Perm.cons «{x}» «{ih}»`
+#. §4: `«{x}» :: «{xs}»`
+#. §5: `exact List.Perm.trans (ins_perm «{x}» (isort «{xs}»)) (List.Perm.cons «{x}» «{ih}»)`
+#: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:38
 msgid "Two steps, chained. §0 moves from §1 to\n"
 "§2, and §3 moves from there to §4:\n"
 "§5."
 msgstr ""
 
 #. §0: `isort`
-#: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:42
+#: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:43
 msgid "Both obligations are now proved for §0, separately.\n"
 "\n"
 "Separately is how they should be proved — they are about different things, and mixing them\n"
@@ -4704,7 +4887,7 @@ msgstr ""
 #. §0: `«{h}»`
 #. §1: `pure`
 #. §2: `decide`
-#. §3: `simp [timedSort, cmpCost] at h ⊢`
+#. §3: `simp [timedSort, cmpCost] at «{h}» ⊢`
 #: Game/Levels/Verification/L10_DiscardingTheCost.lean:56
 msgid "§0 is the right statement wrapped in §1 and phrased with a §2. Unfold the\n"
 "two definitions in the hypothesis and the goal at once: §3."
@@ -4862,21 +5045,40 @@ msgid "First ingredient: one insertion costs at most the length of the list it i
 "§0"
 msgstr ""
 
+#. §0: `hoi`
+#. §1: `intro a ys`
+#. §2: `induction ys`
+#. §3: `simp`
+#. §4: `head :: tail`
+#. §5: `rw [List.orderedInsertM_cons]`
+#. §6: `simp [cmpCost, TimeM.tick]`
+#. §7: `by_cases h : a ≤ head`
+#. §8: `simp [h]`
+#. §9: `simp [h]`
+#. §10: `omega`
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:49
+msgid "To prove §0: §1, then §2. The empty list\n"
+"needs only §3. For a list §4, §5 and\n"
+"§6 expose and charge the single comparison. Then split on it with\n"
+"§7: the first case is §8, and the second §9, then\n"
+"§10."
+msgstr ""
+
 #. §0: `simp`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:55
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:60
 msgid "Inserting into the empty list compares nothing. §0."
 msgstr ""
 
 #. §0: `rw [List.orderedInsertM_cons]`
 #. §1: `simp [cmpCost, TimeM.tick]`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:58
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:63
 msgid "§0 exposes the single comparison, and\n"
 "§1 charges it and pushes the cost through the bind."
 msgstr ""
 
 #. §0: `«{ih}»`
-#. §1: `by_cases h : a ≤ y`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:62
+#. §1: `by_cases h : «{a}» ≤ «{y}»`
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:67
 msgid "Then split on the comparison: if the element belongs here the recursion stops, and\n"
 "otherwise the induction hypothesis §0 bounds the rest.\n"
 "§1."
@@ -4884,7 +5086,7 @@ msgstr ""
 
 #. §0: `have hlen : ∀ ys : List ℕ, (timedSort ys).ret.length = ys.length := by
 #. intro ys; rw [timedSort_ret, List.length_insertionSort]`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:69
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:74
 msgid "Second ingredient: sorting does not change the length. The bridge gives it to you:\n"
 "§0"
 msgstr ""
@@ -4893,30 +5095,43 @@ msgstr ""
 #. §1: `«{hlen}»`
 #. §2: `«{xs}»`
 #. §3: `unfold timedSort at *`
-#. §4: `induction xs with`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:75
+#. §4: `induction «{xs}»`
+#. §5: `·`
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:80
 msgid "Now unfold §0 everywhere — in the goal and in §1 — and induct on\n"
-"§2: §3, then §4."
+"§2: §3, then §4. Take the two cases in turn, each\n"
+"after a focus dot §5."
 msgstr ""
 
 #. §0: `simp`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:80
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:86
 msgid "Sorting nothing costs nothing. §0."
 msgstr ""
 
 #. §0: `rw [List.insertionSortM_cons]`
 #. §1: `simp only [TimeM.time_bind, List.length_cons]`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:83
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:89
 msgid "§0 exposes one recursive call followed by one\n"
 "insertion, and §1 shows that their costs\n"
 "add."
 msgstr ""
 
+#. §0: `have h1 := «{hoi}» «{x}» (List.insertionSortM cmpCost «{xs}»).ret`
+#. §1: `have h2 := «{hlen}» «{xs}»`
+#. §2: `have h3 : («{xs}».length + 1) * («{xs}».length + 1) = «{xs}».length * «{xs}».length + 2 * «{xs}».length + 1 := by ring`
+#. §3: `omega`
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:92
+msgid "After those two steps, collect the facts the arithmetic needs:\n"
+"§0, §1, and\n"
+"§2.\n"
+"Then §3 finishes."
+msgstr ""
+
 #. §0: `(n+1)²`
-#. §1: `have h1 := hoi x (List.insertionSortM cmpCost xs).ret`
-#. §2: `have h2 := hlen xs`
-#. §3: `have h3 : (xs.length + 1) * (xs.length + 1) = xs.length * xs.length + 2 * xs.length + 1 := by ring`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:88
+#. §1: `have h1 := «{hoi}» «{x}» (List.insertionSortM cmpCost «{xs}»).ret`
+#. §2: `have h2 := «{hlen}» «{xs}»`
+#. §3: `have h3 : («{xs}».length + 1) * («{xs}».length + 1) = «{xs}».length * «{xs}».length + 2 * «{xs}».length + 1 := by ring`
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:98
 msgid "Collect the three facts the arithmetic needs: the insertion's cost, the length of\n"
 "what it inserts into, and the expansion of §0.\n"
 "§1,\n"
@@ -4929,14 +5144,14 @@ msgstr ""
 #. §2: `«{h2}»`
 #. §3: `«{h3}»`
 #. §4: `omega`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:97
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:107
 msgid "With §0, §1, §2 and §3 in the context the goal is linear. §4."
 msgstr ""
 
 #. §0: `n²`
 #. §1: `n(n-1)/2`
 #. §2: `TimeM`
-#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:100
+#: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:110
 msgid "A cost bound on a library algorithm, proved where the cost actually lives.\n"
 "\n"
 "This is the level the whole world was built to reach, and it is worth saying why it could not\n"
@@ -5253,38 +5468,58 @@ msgid "Split on the operation §0: a push and a pop are answered differently."
 msgstr ""
 
 #. §0: `«{n}» + 1`
-#. §1: `refine ⟨n + 1, rfl, ?_⟩`
+#. §1: `refine ⟨«{n}» + 1, rfl, ?_⟩`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:50
 msgid "A push. The specification can always push, so the state it moves to is §0.\n"
 "Supply it and the proof that it is a legal step, and leave the relation:\n"
 "§1."
 msgstr ""
 
-#. §0: `simp [stackImpl] at htr`
+#. §0: `refine`
+#. §1: `simp [stackImpl] at «{htr}»`
+#. §2: `«{l'}»`
+#. §3: `simp [«{htr}», ← «{hr}»]`
+#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:53
+msgid "After the §0, §1 tells you what\n"
+"§2 is, and §3 matches the lengths."
+msgstr ""
+
+#. §0: `simp [stackImpl] at «{htr}»`
 #. §1: `«{l'}»`
-#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:54
+#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:56
 msgid "§0 tells you what §1 is, and then the lengths match."
 msgstr ""
 
-#. §0: `simp [stackImpl] at htr`
+#. §0: `simp [stackImpl] at «{htr}»`
 #. §1: `«{l}»`
-#. §2: `subst htr`
-#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:57
+#. §2: `subst «{htr}»`
+#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:59
 msgid "A pop. §0 tells you exactly what §1 looked like; then\n"
 "§2 replaces it."
 msgstr ""
 
-#. §0: `simp at hr`
+#. §0: `subst «{htr}»`
+#. §1: `simp at «{hr}»`
+#. §2: `«{hr}»`
+#. §3: `exact ⟨«{n}» - 1, ⟨by omega, rfl⟩, by omega⟩`
+#. §4: `0 < «{n}»`
+#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:61
+msgid "After §0, §1 turns §2 into a statement\n"
+"about lengths, and §3 finishes: the\n"
+"specification's pop needs §4, which follows by arithmetic, as does the new length."
+msgstr ""
+
+#. §0: `simp at «{hr}»`
 #. §1: `«{hr}»`
 #. §2: `0 < «{n}»`
-#. §3: `exact ⟨n - 1, ⟨by omega, rfl⟩, by omega⟩`
-#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:61
+#. §3: `exact ⟨«{n}» - 1, ⟨by omega, rfl⟩, by omega⟩`
+#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:66
 msgid "§0 turns §1 into a statement about lengths. The specification's pop\n"
 "needs §2, which now follows by arithmetic — as does the new length.\n"
 "§3."
 msgstr ""
 
-#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:67
+#: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:72
 msgid "A one-step condition, checked on two operations, between systems with different state types.\n"
 "\n"
 "Notice what the relation had to do. It is not a function from one state space to the other —\n"
@@ -5453,7 +5688,7 @@ msgid "Introduce the related states, the label and the step: §0."
 msgstr ""
 
 #. §0: `simp_all`
-#. §1: `cases e <;> cases l <;> cases μ <;> cases e' <;> simp_all [chooseEarly, chooseLate, matchEL]`
+#. §1: `cases «{e}» <;> cases «{l}» <;> cases «{μ}» <;> cases «{e'}» <;> simp_all [chooseEarly, chooseLate, matchEL]`
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:58
 msgid "Both state spaces are finite, so split on all four and let §0 discard every\n"
 "combination that is not a real transition of a related pair:\n"
@@ -5572,14 +5807,14 @@ msgid "Assume one exists and name its parts: §0."
 msgstr ""
 
 #. §0: `l0 -a→ l1`
-#. §1: `obtain ⟨e', htr, hr'⟩ := hsim hr Act.a Late.l1 (by trivial)`
+#. §1: `obtain ⟨e', htr, hr'⟩ := «{hsim}» «{hr}» Act.a Late.l1 (by trivial)`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:41
 msgid "The step §0 has to be answered. Ask the simulation for the answer:\n"
 "§1."
 msgstr ""
 
 #. §0: `«{e'}»`
-#. §1: `cases e'`
+#. §1: `cases «{e'}»`
 #. §2: `a`
 #. §3: `e0`
 #. §4: `l1`
@@ -5594,7 +5829,7 @@ msgstr ""
 #. §2: `e0`
 #. §3: `e0`
 #. §4: `«{htr}»`
-#. §5: `simp [chooseEarly] at htr`
+#. §5: `simp [chooseEarly] at «{htr}»`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:48
 msgid "§0. There is no §1-transition from §2 to §3, so §4 is already false:\n"
 "§5."
@@ -5604,7 +5839,7 @@ msgstr ""
 #. §1: `b`
 #. §2: `c`
 #. §3: `l1 -c→ l3`
-#. §4: `obtain ⟨ec, htrc, _⟩ := hsim hr' Act.c Late.l3 (by trivial)`
+#. §4: `obtain ⟨ec, htrc, _⟩ := «{hsim}» «{hr'}» Act.c Late.l3 (by trivial)`
 #. §5: `cases ec <;> simp [chooseEarly] at htrc`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:51
 msgid "§0 can do §1 but not §2. Ask the simulation to answer §3 and there is\n"
@@ -5705,44 +5940,60 @@ msgstr ""
 msgid "Introduce the related states and the label: §0."
 msgstr ""
 
-#. §0: `refine ⟨fun l' htr => stack_sim_counter hr μ l' htr, ?_⟩`
+#. §0: `refine ⟨fun l' htr => stack_sim_counter «{hr}» «{μ}» l' htr, ?_⟩`
 #: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:49
 msgid "The first half is exactly the simulation you already proved. Supply it and keep the\n"
 "second: §0."
 msgstr ""
 
 #. §0: `intro n' htr`
-#. §1: `cases μ`
+#. §1: `cases «{μ}»`
 #: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:52
 msgid "Now the new direction: the specification steps, and the implementation must answer.\n"
 "§0, then §1."
 msgstr ""
 
 #. §0: `() :: «{l}»`
-#. §1: `refine ⟨() :: l, rfl, ?_⟩`
+#. §1: `refine ⟨() :: «{l}», rfl, ?_⟩`
 #: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:56
 msgid "A push. The implementation can always push, producing §0:\n"
 "§1, and then the lengths match."
 msgstr ""
 
-#. §0: `simp [counterSpec] at htr`
+#. §0: `simp [counterSpec] at «{htr}»`
 #. §1: `0 < «{n}»`
-#. §2: `obtain ⟨hpos, rfl⟩ := htr`
+#. §2: `obtain ⟨hpos, rfl⟩ := «{htr}»`
 #: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:61
 msgid "A pop. §0 gives you §1 and what the new count is;\n"
 "§2 names them."
 msgstr ""
 
-#. §0: `cases l with`
+#. §0: `cases «{l}»`
 #. §1: `«{hr}»`
-#. §2: `«{hpos}»`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:65
-msgid "To answer, the implementation needs a non-empty list. Split: §0. The\n"
-"empty case contradicts §1 together with §2, and the non-empty case supplies the\n"
-"tail."
+#. §2: `hpos`
+#. §3: `simp at «{hr}»`
+#. §4: `omega`
+#. §5: `head :: tail`
+#. §6: `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at «{hr}»; omega⟩`
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:63
+msgid "Then split with §0, since the implementation needs a\n"
+"non-empty list to pop. The empty case contradicts §1 together with §2:\n"
+"§3, then §4. In the case §5, pop the head:\n"
+"§6."
 msgstr ""
 
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:72
+#. §0: `cases «{l}»`
+#. §1: `«{hr}»`
+#. §2: `«{hpos}»`
+#. §3: `head :: tail`
+#. §4: `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at «{hr}»; omega⟩`
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:69
+msgid "To answer, the implementation needs a non-empty list. Split with §0. The\n"
+"empty case contradicts §1 together with §2, and the non-empty case §3\n"
+"supplies the tail: §4."
+msgstr ""
+
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:76
 msgid "The stack and the counter are bisimilar. Neither can be distinguished from the other by any\n"
 "observer, however it interacts.\n"
 "\n"
@@ -5845,11 +6096,25 @@ msgstr ""
 
 #. §0: `intro d' htr`
 #. §1: `simp_all`
-#. §2: `cases d <;> cases n <;> cases μ <;> cases d' <;> simp_all [delayed, direct, matchDN]`
+#. §2: `cases «{d}» <;> cases «{n}» <;> cases «{μ}» <;> cases d' <;> simp_all [delayed, direct, matchDN]`
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:63
 msgid "The implementation challenges. §0, then split on everything and let\n"
 "§1 discard the impossible combinations:\n"
 "§2."
+msgstr ""
+
+#. §0: `d0 -τ→ d1`
+#. §1: `refine ⟨Direct.n0, Cslib.LTS.STr.refl, ?_⟩`
+#. §2: `trivial`
+#. §3: `d1 -out→ d2`
+#. §4: `out`
+#. §5: `refine ⟨Direct.n1, Cslib.LTS.STr.single (by trivial), ?_⟩`
+#. §6: `trivial`
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:66
+msgid "Two combinations survive. For §0, the specification\n"
+"stands still: §1, then §2. For\n"
+"§3, it answers with its own §4:\n"
+"§5, then §6."
 msgstr ""
 
 #. §0: `d0 -τ→ d1`
@@ -5858,7 +6123,7 @@ msgstr ""
 #. §3: `n0`
 #. §4: `refine ⟨Direct.n0, Cslib.LTS.STr.refl, ?_⟩`
 #. §5: `trivial`
-#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:69
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:73
 msgid "§0. The specification answers by standing still — §1 — and §2\n"
 "still stands for §3: §4, then §5."
 msgstr ""
@@ -5867,13 +6132,32 @@ msgstr ""
 #. §1: `out`
 #. §2: `refine ⟨Direct.n1, Cslib.LTS.STr.single (by trivial), ?_⟩`
 #. §3: `trivial`
-#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:73
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:77
 msgid "§0, answered by the specification's own §1:\n"
 "§2, then §3."
 msgstr ""
 
-#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:77
-msgid "Now the specification challenges, and the implementation must answer."
+#. §0: `intro n' htr`
+#. §1: `cases «{d}» <;> cases «{n}» <;> cases «{μ}» <;> cases n' <;> simp_all [delayed, direct, matchDN]`
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:81
+msgid "Now the specification challenges, and the implementation must answer.\n"
+"§0, then split on everything again:\n"
+"§1."
+msgstr ""
+
+#. §0: `d0`
+#. §1: `out`
+#. §2: `refine ⟨Delayed.d2, delayed_out_step, ?_⟩`
+#. §3: `trivial`
+#. §4: `d1`
+#. §5: `out`
+#. §6: `refine ⟨Delayed.d2, Cslib.LTS.STr.single (by trivial), ?_⟩`
+#. §7: `trivial`
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:84
+msgid "Two combinations survive. From §0, answering §1 needs the\n"
+"invisible step first: §2, then §3. From\n"
+"§4, the §5 is immediate:\n"
+"§6, then §7."
 msgstr ""
 
 #. §0: `d0`
@@ -5881,7 +6165,7 @@ msgstr ""
 #. §2: `delayed_out_step`
 #. §3: `refine ⟨Delayed.d2, delayed_out_step, ?_⟩`
 #. §4: `trivial`
-#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:81
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:91
 msgid "From §0, answering §1 requires doing the invisible step first. That composite\n"
 "is §2: §3, then §4."
 msgstr ""
@@ -5890,7 +6174,7 @@ msgstr ""
 #. §1: `out`
 #. §2: `refine ⟨Delayed.d2, Cslib.LTS.STr.single (by trivial), ?_⟩`
 #. §3: `trivial`
-#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:85
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:95
 msgid "From §0 the §1 is immediate:\n"
 "§2, then §3."
 msgstr ""
@@ -5900,7 +6184,7 @@ msgstr ""
 #. §2: `τ`
 #. §3: `Divergence`
 #. §4: `Termination`
-#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:90
+#: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:100
 msgid "The implementation and the specification are weakly bisimilar: §0, via\n"
 "§1.\n"
 "\n"
@@ -5978,12 +6262,18 @@ msgid "Assume a bisimulation and take it apart: §0."
 msgstr ""
 
 #. §0: `exact late_not_sim_early ⟨r, hr, hb.isSimulation⟩`
-#: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:54
+#: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:53
+msgid "Then §0: a\n"
+"bisimulation is a simulation, and Level 7 ruled those out."
+msgstr ""
+
+#. §0: `exact late_not_sim_early ⟨«{r}», «{hr}», «{hb}».isSimulation⟩`
+#: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:56
 msgid "A bisimulation is a simulation, and Level 7 ruled those out:\n"
 "§0."
 msgstr ""
 
-#: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:58
+#: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:60
 msgid "Four relations, and the discipline for choosing between them.\n"
 "\n"
 "* **Conditional functional equivalence.** The replacement computes the same answers, on the\n"
@@ -6085,8 +6375,8 @@ msgid "**Introduction to Program Verification**\n"
 "§0) the hints pause. If you get stuck there, use **Next hint** at the start of that case, or\n"
 "write the case's tactics as unindented lines.\n"
 "\n"
-"This is a limitation of the current Game Server, not part of the game's design. The game will\n"
-"make full use of hints inside nested proofs once the server supports it."
+"This is a limitation of the current Game Server, not part of the game's design. It may change\n"
+"if a later version of the server supports hints inside nested proofs."
 msgstr ""
 
 #: Game.lean:63

@@ -44,26 +44,28 @@ TheoremDoc totalTR_eq as "totalTR_eq" in "Algorithms & Data"
 
 /-- Prove that the accumulator version of the sum agrees with the recursive one. -/
 Statement totalTR_eq (xs : List ℕ) : totalTR xs 0 = total xs := by
-  Hint "State the general version as an auxiliary fact:
-  `have key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys := by ...`"
-  have key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys := by
-    Hint "Introduce the list, then induct on it. The accumulator must stay quantified, so do
-    not introduce it before the induction: `intro ys`, then `induction ys with`."
-    intro ys
-    induction ys with
-    | nil =>
-      Hint "Both sides are the accumulator: `intro acc` and `simp [totalTR, total]`."
-      intro acc
-      simp [totalTR, total]
-    | cons x xs ih =>
-      Hint "Now introduce the accumulator for *this* case, unfold one step of each function,
-      and rewrite with `{ih}` — which applies at the new accumulator `acc + x`, not at the old
-      one. `intro acc`, then `simp [totalTR, total, ih]`, then `omega` for the bracketing."
-      intro acc
-      simp [totalTR, total, ih]
-      omega
-  Hint "Read off the case you wanted: `simpa using key xs 0`."
-  simpa using key xs 0
+  Hint "State the general version, for every list and every accumulator, and first say how
+  it gives the case you want:
+
+  `suffices key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys by simpa using key xs 0`"
+  suffices key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys by
+    simpa using key xs 0
+  Hint "Introduce the list, then induct on it. The accumulator must stay quantified, so do
+  not introduce it before the induction: `intro ys`, then `induction ys`. Take the two cases in
+  turn, each after a focus dot `·`."
+  intro ys
+  induction ys with
+  | nil =>
+    Hint "Both sides are the accumulator: `intro acc` and `simp [totalTR, total]`."
+    intro acc
+    simp [totalTR, total]
+  | cons x xs ih =>
+    Hint "Now introduce the accumulator for *this* case, unfold one step of each function,
+    and rewrite with `{ih}` — which applies at the new accumulator `acc + {x}`, not at the old
+    one. `intro acc`, then `simp [totalTR, total, {ih}]`, then `omega` for the bracketing."
+    intro acc
+    simp [totalTR, total, ih]
+    omega
 
 Conclusion
 "

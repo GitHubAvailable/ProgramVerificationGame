@@ -28,15 +28,16 @@ TheoremDoc isort_perm as "isort_perm" in "Algorithms & Data"
 
 /-- Prove that `isort` always returns a permutation of its input. -/
 Statement isort_perm (xs : List ℕ) : (isort xs).Perm xs := by
-  Hint "Induct on the list."
+  Hint "Induct on the list: `induction {xs}`. Take the two cases in turn, each after a focus
+  dot `·`."
   induction xs with
   | nil =>
     Hint "Sorting nothing gives nothing. `simp [isort]`."
     simp [isort]
   | cons x xs ih =>
-    Hint "Two steps, chained. `ins_perm x (isort xs)` moves from `ins x (isort xs)` to
-    `x :: isort xs`, and `List.Perm.cons x {ih}` moves from there to `x :: xs`:
-    `exact List.Perm.trans (ins_perm x (isort xs)) (List.Perm.cons x ih)`."
+    Hint "Two steps, chained. `ins_perm {x} (isort {xs})` moves from `ins {x} (isort {xs})` to
+    `{x} :: isort {xs}`, and `List.Perm.cons {x} {ih}` moves from there to `{x} :: {xs}`:
+    `exact List.Perm.trans (ins_perm {x} (isort {xs})) (List.Perm.cons {x} {ih})`."
     exact List.Perm.trans (ins_perm x (isort xs)) (List.Perm.cons x ih)
 
 Conclusion

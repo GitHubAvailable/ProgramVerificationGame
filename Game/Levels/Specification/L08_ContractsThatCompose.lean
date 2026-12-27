@@ -42,13 +42,14 @@ Statement scaleNonNeg_spec (xs : List Int) : ∀ y ∈ scaleNonNeg xs, 0 ≤ y �
   Hint "Take an arbitrary element of the output together with the evidence that it is one:
   `intro y hy`."
   intro y hy
-  Hint "Now unfold what membership in the output means: `simp [scaleNonNeg] at hy`. This
+  Hint "Now unfold what membership in the output means: `simp [scaleNonNeg] at {hy}`. This
   pushes through both `List.map` and `List.filter` at once."
   simp [scaleNonNeg] at hy
   Hint "`{hy}` now says `{y}` is `x * 2` for some non-negative `x`. Name that `x`, keep the
-  sign fact, and substitute the equation: `obtain ⟨x, hx0, rfl⟩ := hy`."
+  sign fact, and substitute the equation: `obtain ⟨x, hx0, rfl⟩ := {hy}`."
   obtain ⟨x, hx0, rfl⟩ := hy
-  Hint "Both halves are now arithmetic about `x * 2` given `0 ≤ x`, which `omega` handles."
+  Hint "Both halves are now arithmetic about `{x} * 2` given `0 ≤ {x}`, which `omega`
+  handles."
   omega
 
 Conclusion

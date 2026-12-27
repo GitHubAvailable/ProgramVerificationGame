@@ -49,18 +49,23 @@ Statement stack_sim_counter :
   cases μ
   · Hint "A push. The specification can always push, so the state it moves to is `{n} + 1`.
     Supply it and the proof that it is a legal step, and leave the relation:
-    `refine ⟨n + 1, rfl, ?_⟩`."
+    `refine ⟨{n} + 1, rfl, ?_⟩`."
+    Hint (hidden := true) "After the `refine`, `simp [stackImpl] at {htr}` tells you what
+    `{l'}` is, and `simp [{htr}, ← {hr}]` matches the lengths."
     refine ⟨n + 1, rfl, ?_⟩
-    Hint "`simp [stackImpl] at htr` tells you what `{l'}` is, and then the lengths match."
+    Hint "`simp [stackImpl] at {htr}` tells you what `{l'}` is, and then the lengths match."
     simp [stackImpl] at htr
     simp [htr, ← hr]
-  · Hint "A pop. `simp [stackImpl] at htr` tells you exactly what `{l}` looked like; then
-    `subst htr` replaces it."
+  · Hint "A pop. `simp [stackImpl] at {htr}` tells you exactly what `{l}` looked like; then
+    `subst {htr}` replaces it."
+    Hint (hidden := true) "After `subst {htr}`, `simp at {hr}` turns `{hr}` into a statement
+    about lengths, and `exact ⟨{n} - 1, ⟨by omega, rfl⟩, by omega⟩` finishes: the
+    specification's pop needs `0 < {n}`, which follows by arithmetic, as does the new length."
     simp [stackImpl] at htr
     subst htr
-    Hint "`simp at hr` turns `{hr}` into a statement about lengths. The specification's pop
+    Hint "`simp at {hr}` turns `{hr}` into a statement about lengths. The specification's pop
     needs `0 < {n}`, which now follows by arithmetic — as does the new length.
-    `exact ⟨n - 1, ⟨by omega, rfl⟩, by omega⟩`."
+    `exact ⟨{n} - 1, ⟨by omega, rfl⟩, by omega⟩`."
     simp at hr
     exact ⟨n - 1, ⟨by omega, rfl⟩, by omega⟩
 
