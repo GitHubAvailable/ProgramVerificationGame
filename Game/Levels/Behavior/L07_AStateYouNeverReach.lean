@@ -97,6 +97,6 @@ write it again.
 "
 
 NewDefinition Light lightDA
-NewTactic «have» «show» rwa simp_all change replace specialize exfalso contradiction by_contra
+NewTactic «have» «show» rwa simp_all change replace specialize exfalso contradiction by_contra «suffices»
 
 TheoremTab "States & Transitions"

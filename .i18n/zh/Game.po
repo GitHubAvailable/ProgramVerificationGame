@@ -569,6 +569,60 @@ msgid "§0 closes a goal by combining case splits, reasoning with equations and 
 "and never leaves a changed goal behind."
 msgstr "§0 综合运用分情形讨论、等式推理和算术来关闭目标。§1 还允许它展开 §2 或使用定理 §3。它要么关闭目标，要么失败，不会留下一个改变过的目标。"
 
+#. §0: `all_goals tac`
+#. §1: `tac`
+#. §2: `t <;> tac`
+#. §3: `t`
+#: Game/Doc/Tactics.lean:357
+msgid "§0 runs §1 on every open goal, and fails if it fails on any of them.\n"
+"§2 does the same for the goals that §3 produces."
+msgstr "§0 对每个未完成的目标运行 §1，只要在其中任何一个上失败，它就失败。§2 对 §3 产生的目标做同样的事。"
+
+#. §0: `any_goals tac`
+#. §1: `tac`
+#: Game/Doc/Tactics.lean:363
+msgid "§0 runs §1 on every open goal, and succeeds if it works on at least one of\n"
+"them. The goals where it fails stay as they were."
+msgstr "§0 对每个未完成的目标运行 §1，只要在至少一个目标上成功，它就成功。失败的那些目标保持原样。"
+
+#. §0: `try tac`
+#. §1: `tac`
+#. §2: `<;>`
+#. §3: `all_goals`
+#: Game/Doc/Tactics.lean:369
+msgid "§0 runs §1, and does nothing if it fails. It is useful after §2 or §3,\n"
+"when a tactic finishes some of the goals but not the others."
+msgstr "§0 运行 §1，如果失败就什么也不做。当一个策略只能完成部分目标时，它在 §2 或 §3 之后很有用。"
+
+#. §0: `first | tac₁ | tac₂`
+#. §1: `tac₁`
+#. §2: `tac₂`
+#. §3: `tac₁`
+#. §4: `<;>`
+#: Game/Doc/Tactics.lean:375
+msgid "§0 runs §1, and §2 only if §3 fails. After §4, it handles\n"
+"each case with whichever tactic works for it."
+msgstr "§0 先运行 §1，只有当 §3 失败时才运行 §2。在 §4 之后，它会对每种情形使用其中能奏效的那个策略。"
+
+#. §0: `repeat tac`
+#. §1: `tac`
+#: Game/Doc/Tactics.lean:381
+msgid "§0 runs §1 on the first goal again and again, until it fails. Use it for a step\n"
+"you would otherwise write several times in a row."
+msgstr "§0 对第一个目标反复运行 §1，直到失败为止。某一步本来要连续写好几次时，就用它。"
+
+#. §0: `suffices h : t by tac`
+#. §1: `tac`
+#. §2: `h : t`
+#. §3: `t`
+#. §4: `have`
+#. §5: `t`
+#. §6: `t`
+#: Game/Doc/Tactics.lean:387
+msgid "§0 proves the goal with §1, using §2, and leaves §3 to prove.\n"
+"It is §4 in the other order: first show that §5 is enough, then prove §6."
+msgstr "§0 借助 §2 用 §1 证明目标，然后留下 §3 待证。它是顺序相反的 §4：先说明有 §5 就够了，再证明 §6。"
+
 #. §0: `Cslib.Automata.DA State Symbol`
 #. §1: `tr : State → Symbol → State`
 #. §2: `start : State`

@@ -353,3 +353,39 @@ TacticDoc nlinarith
 and never leaves a changed goal behind.
 -/
 TacticDoc grind
+
+/--
+`all_goals tac` runs `tac` on every open goal, and fails if it fails on any of them.
+`t <;> tac` does the same for the goals that `t` produces.
+-/
+TacticDoc all_goals
+
+/--
+`any_goals tac` runs `tac` on every open goal, and succeeds if it works on at least one of
+them. The goals where it fails stay as they were.
+-/
+TacticDoc any_goals
+
+/--
+`try tac` runs `tac`, and does nothing if it fails. It is useful after `<;>` or `all_goals`,
+when a tactic finishes some of the goals but not the others.
+-/
+TacticDoc «try»
+
+/--
+`first | tac₁ | tac₂` runs `tac₁`, and `tac₂` only if `tac₁` fails. After `<;>`, it handles
+each case with whichever tactic works for it.
+-/
+TacticDoc «first»
+
+/--
+`repeat tac` runs `tac` on the first goal again and again, until it fails. Use it for a step
+you would otherwise write several times in a row.
+-/
+TacticDoc «repeat»
+
+/--
+`suffices h : t by tac` proves the goal with `tac`, using `h : t`, and leaves `t` to prove.
+It is `have` in the other order: first show that `t` is enough, then prove `t`.
+-/
+TacticDoc «suffices»
