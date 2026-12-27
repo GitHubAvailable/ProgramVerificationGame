@@ -33,7 +33,7 @@ TacticDoc refine
 /--
 `rfl` closes a goal `a = b` when both sides compute to the same value.
 -/
-TacticDoc rfl
+TacticDoc rfl insert "rfl"
 
 /--
 `rw [h]` rewrites the goal using the equation `h`, left to right. `rw [← h]` rewrites right to
@@ -41,7 +41,7 @@ left, and `rw [h] at h'` rewrites in a hypothesis instead of the goal.
 
 See also `rwa`, which rewrites and then closes the goal with an assumption.
 -/
-TacticDoc rw
+TacticDoc rw insert "rw [$,]"
 
 /--
 `simp` simplifies the goal using the library's simplification lemmas. `simp [f]` additionally
@@ -51,7 +51,7 @@ without the rest of the simp set rearranging the goal.
 
 See also `simp_all` and `simpa`.
 -/
-TacticDoc simp
+TacticDoc simp insert "simp [$,]"
 
 /--
 `show t` restates the current goal as `t`, which must be definitionally equal to it. It is
@@ -84,13 +84,13 @@ TacticDoc cases
 `constructor` applies the single constructor of the goal. For `A ∧ B` it produces the two
 goals `A` and `B`.
 -/
-TacticDoc constructor
+TacticDoc constructor insert "constructor"
 
 /--
 `use a` supplies the witness `a` for a goal `∃ x, p x` and then tries to discharge what
 remains. `use a, b` supplies several witnesses at once.
 -/
-TacticDoc use
+TacticDoc use insert "use $,"
 
 /--
 `subst h` eliminates a variable using an equation `h : x = e` (or `e = x`), replacing `x`
@@ -106,7 +106,7 @@ subtraction on `ℕ` truncates.
 For numeric goals beyond linear arithmetic see `norm_num`; for a goal Lean can simply compute,
 see `decide`.
 -/
-TacticDoc omega
+TacticDoc omega insert "omega"
 
 /--
 `decide` proves a goal whose truth Lean can compute outright: a statement about concrete
@@ -114,7 +114,7 @@ values, built from decidable predicates. It is how you check a worked example �
 is the reason the rest of the game exists, since no computation settles a statement about
 infinitely many inputs.
 -/
-TacticDoc decide
+TacticDoc decide insert "decide"
 
 /--
 `apply h` reduces the goal to the hypotheses of `h`. If `h : A → B` and the goal is `B`, what
@@ -133,18 +133,18 @@ TacticDoc unfold
 condition (or its negation) as a hypothesis in each. Pair it with `omega` when the branches
 differ only arithmetically.
 -/
-TacticDoc split_ifs
+TacticDoc split_ifs insert "split_ifs"
 
 /--
 `left` and `right` choose which side of a goal `A ∨ B` you intend to prove. `left` leaves `A`;
 `right` leaves `B`.
 -/
-TacticDoc left
+TacticDoc left insert "left"
 
 /--
 `right` chooses the second disjunct of a goal `A ∨ B`, leaving `B`. See also `left`.
 -/
-TacticDoc right
+TacticDoc right insert "right"
 
 /--
 `by_cases h : P` splits the proof into the case where `P` holds and the case where it does
@@ -158,62 +158,62 @@ TacticDoc by_cases
 `→` and `¬` over facts already in the context. It is for the bookkeeping at the end of a
 `simp`, not for the mathematics.
 -/
-TacticDoc tauto
+TacticDoc tauto insert "tauto"
 
 /--
 `trivial` closes a goal that holds by definition, in particular `True`. It is what proves that
 a concrete transition of a small system really is a transition, when the transition relation
 was defined by a `match` returning `True`.
 -/
-TacticDoc trivial
+TacticDoc trivial insert "trivial"
 
 /--
 `ring` proves identities that hold in any commutative ring — expanding products, collecting
 terms, rearranging sums. Use it for the algebraic step `omega` cannot do, such as expanding
 `(n + 1) * (n + 1)`.
 -/
-TacticDoc ring
+TacticDoc ring insert "ring"
 
 /--
 `rwa [h]` rewrites with `h` and then closes the goal with a hypothesis from the context. It is
 a rewrite and an assumption lookup in one step, and it is the usual way to finish once a
 rewrite has made the goal match something you already have.
 -/
-TacticDoc rwa
+TacticDoc rwa insert "rwa [$,]"
 
 /--
 `simp_all` simplifies every hypothesis and the goal together, using each to simplify the
 others. Reach for it when a case split has left several concrete facts lying around and you
 want them combined; reach for plain `simp` when you know which one matters.
 -/
-TacticDoc simp_all
+TacticDoc simp_all insert "simp_all [$,]"
 
 /--
 `simpa using e` simplifies both the term `e` and the goal, then closes the goal with the
 result. `simpa [f] using e` additionally unfolds `f`. It is the way to land on an induction
 hypothesis that is almost, but not syntactically, the goal.
 -/
-TacticDoc simpa
+TacticDoc simpa insert "simpa using $+"
 
 /--
 `norm_num` evaluates and proves numeric goals, including ones beyond the linear arithmetic
 `omega` handles. Use it to discharge a concrete computation that a counterexample depends on.
 -/
-TacticDoc norm_num
+TacticDoc norm_num insert "norm_num"
 
 /--
 `rcases h with p` takes a hypothesis apart according to a pattern: `⟨a, b⟩` splits a
 conjunction or an existential, and `h₁ | h₂` splits a disjunction into two goals. `rfl` in a
 pattern position substitutes an equation instead of naming it.
 -/
-TacticDoc rcases
+TacticDoc rcases insert "rcases $_ with $+"
 
 /--
 `obtain ⟨a, b⟩ := h` is `rcases` written the other way round, and reads better when you are
 naming the parts of a fact you just proved. `obtain ⟨a, rfl⟩ := h` names one component and
 substitutes the other.
 -/
-TacticDoc obtain
+TacticDoc obtain insert "obtain ⟨⟩ := $_"
 
 /--
 `rintro p` is `intro` with an `rcases` pattern: it introduces a hypothesis and takes it apart
@@ -256,13 +256,13 @@ TacticDoc rename_i
 Unlike `simp`, it does not rewrite with lemmas, so the goal keeps its shape. `dsimp at h` works
 on a hypothesis.
 -/
-TacticDoc dsimp
+TacticDoc dsimp insert "dsimp [$,]"
 
 /--
 `nth_rw n [h]` rewrites only the `n`-th occurrence of the left-hand side of `h`, counting from
 `1`. Use it when `rw [h]` would rewrite more than you want.
 -/
-TacticDoc nth_rw
+TacticDoc nth_rw insert "nth_rw 1 [$,]"
 
 /--
 `revert h` is the reverse of `intro`: it moves `h` from the context back into the goal. Doing
@@ -300,14 +300,14 @@ TacticDoc specialize
 `exfalso` changes the goal to `False`. Use it in a case that cannot happen, and then derive a
 contradiction from the hypotheses.
 -/
-TacticDoc exfalso
+TacticDoc exfalso insert "exfalso"
 
 /--
 `contradiction` closes the goal when the hypotheses contradict each other in an obvious way:
 `h : False`, both `p` and `¬p`, or an equation between different constructors such as
 `h : true = false`.
 -/
-TacticDoc contradiction
+TacticDoc contradiction insert "contradiction"
 
 /--
 `by_contra h` proves the goal by contradiction: it assumes that the goal is false, as `h`, and
@@ -320,7 +320,7 @@ TacticDoc by_contra
 `∃ x, ¬p x`. `push Not at h` works on a hypothesis. Older versions of Mathlib call it
 `push_neg`.
 -/
-TacticDoc push
+TacticDoc push insert "push Not"
 
 /--
 `calc` proves an equation or an inequality as a chain of steps, each with its own proof:
@@ -339,50 +339,50 @@ TacticDoc «calc»
 multiplied by constants. On `ℕ` and `ℤ`, `omega` does the same and also understands
 subtraction on `ℕ`, which stops at `0`. See `nlinarith` for goals with products.
 -/
-TacticDoc linarith
+TacticDoc linarith insert "linarith"
 
 /--
 `nlinarith` is `linarith` that also multiplies hypotheses together, so it can prove some goals
 with products, such as `0 ≤ a * b` from `0 ≤ a` and `0 ≤ b`.
 -/
-TacticDoc nlinarith
+TacticDoc nlinarith insert "nlinarith"
 
 /--
 `grind` closes a goal by combining case splits, reasoning with equations and arithmetic.
 `grind [f]` also lets it unfold `f` or use the theorem `f`. It either closes the goal or fails,
 and never leaves a changed goal behind.
 -/
-TacticDoc grind
+TacticDoc grind insert "grind [$,]"
 
 /--
 `all_goals tac` runs `tac` on every open goal, and fails if it fails on any of them.
 `t <;> tac` does the same for the goals that `t` produces.
 -/
-TacticDoc all_goals
+TacticDoc all_goals insert "all_goals $;"
 
 /--
 `any_goals tac` runs `tac` on every open goal, and succeeds if it works on at least one of
 them. The goals where it fails stay as they were.
 -/
-TacticDoc any_goals
+TacticDoc any_goals insert "any_goals $;"
 
 /--
 `try tac` runs `tac`, and does nothing if it fails. It is useful after `<;>` or `all_goals`,
 when a tactic finishes some of the goals but not the others.
 -/
-TacticDoc «try»
+TacticDoc «try» insert "try $;"
 
 /--
 `first | tac₁ | tac₂` runs `tac₁`, and `tac₂` only if `tac₁` fails. After `<;>`, it handles
 each case with whichever tactic works for it.
 -/
-TacticDoc «first»
+TacticDoc «first» insert "first | $_ | $_"
 
 /--
 `repeat tac` runs `tac` on the first goal again and again, until it fails. Use it for a step
 you would otherwise write several times in a row.
 -/
-TacticDoc «repeat»
+TacticDoc «repeat» insert "repeat $;"
 
 /--
 `suffices h : t by tac` proves the goal with `tac`, using `h : t`, and leaves `t` to prove.
