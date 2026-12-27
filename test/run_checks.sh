@@ -58,6 +58,8 @@ run "world tree, inventory, level content and images" check-game.log \
     python3 test/check_game.py || rc=1
 run "every name a reference proof mentions is unlocked" check-names.log \
     python3 test/check_names.py || rc=1
+run "hints use the player's names and stay reachable" check-hints.log \
+    python3 test/check_hints.py -v || rc=1
 run "no unlocked one-liner closes a level" check-shortcuts.log \
     lake env lean test/Shortcuts.lean || rc=1
 run "translation coverage, placeholders, assets, glossary" check-i18n.log \
