@@ -64,5 +64,5 @@ checked one. The rest of this world is about the other thing you can do.
 "
 
 NewDefinition Cslib.Automata.DA Cslib.FLTS.mtr parityDA
-NewTactic decide rfl
+NewTactic decide rfl tauto intro apply
 TheoremTab "States & Transitions"

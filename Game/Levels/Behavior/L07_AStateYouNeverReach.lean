@@ -97,6 +97,6 @@ write it again.
 "
 
 NewDefinition Light lightDA
-NewTactic «have» intro apply «show» rwa simp_all
+NewTactic «have» «show» rwa simp_all
 
 TheoremTab "States & Transitions"
