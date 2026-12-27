@@ -99,13 +99,14 @@ msgstr ""
 #. §0: `cases x with ...`
 #. §1: `x`
 #. §2: `·`
-#. §3: `rcases`
-#. §4: `obtain`
+#. §3: `case`
+#. §4: `rcases`
+#. §5: `obtain`
 #: Game/Doc/Tactics.lean:75
 msgid "§0 splits the proof into one case per constructor of §1. Each case can be\n"
-"focused with a bullet §2, in constructor order.\n"
+"focused with a bullet §2, in constructor order, or by name with §3.\n"
 "\n"
-"For taking apart a hypothesis rather than a value, see §3 and §4."
+"For taking apart a hypothesis rather than a value, see §4 and §5."
 msgstr ""
 
 #. §0: `constructor`
@@ -309,6 +310,177 @@ msgstr ""
 msgid "§0 is §1 with an §2 pattern: it introduces a hypothesis and takes it apart\n"
 "in one step. §3 is how you assume an existential and immediately name its\n"
 "witness and its property — which is what proving a negation usually starts with."
+msgstr ""
+
+#. §0: `case tag => tac`
+#. §1: `tag`
+#. §2: `nil`
+#. §3: `cons`
+#. §4: `induction xs`
+#. §5: `false`
+#. §6: `true`
+#. §7: `cases b`
+#. §8: `·`
+#. §9: `case tag x y => tac`
+#. §10: `✝`
+#. §11: `head`
+#. §12: `tail`
+#. §13: `induction xs`
+#: Game/Doc/Tactics.lean:231
+msgid "§0 works on the goal named §1, such as §2 or §3 after §4,\n"
+"or §5 and §6 after §7. It is a named alternative to a focus dot §8, and it\n"
+"can take the goals in any order.\n"
+"\n"
+"§9 also names the case's inaccessible variables, the ones shown with a §10.\n"
+"Variables that already have names, such as §11 and §12 after §13, keep them."
+msgstr ""
+
+#. §0: `next => tac`
+#. §1: `·`
+#. §2: `next x y => tac`
+#. §3: `✝`
+#: Game/Doc/Tactics.lean:241
+msgid "§0 works on the first goal, like a focus dot §1. §2 also names that\n"
+"goal's inaccessible variables, the ones shown with a §3."
+msgstr ""
+
+#. §0: `rename_i x y`
+#. §1: `✝`
+#. §2: `x✝`
+#. §3: `cases`
+#: Game/Doc/Tactics.lean:247
+msgid "§0 names the most recent inaccessible variables, the ones shown with a §1 such as\n"
+"§2, in order. Use it when a tactic like §3 has introduced variables you cannot refer to\n"
+"otherwise."
+msgstr ""
+
+#. §0: `dsimp only [f]`
+#. §1: `f`
+#. §2: `simp`
+#. §3: `dsimp at h`
+#: Game/Doc/Tactics.lean:254
+msgid "§0 unfolds §1 and simplifies using only rewrites that hold by definition.\n"
+"Unlike §2, it does not rewrite with lemmas, so the goal keeps its shape. §3 works\n"
+"on a hypothesis."
+msgstr ""
+
+#. §0: `nth_rw n [h]`
+#. §1: `n`
+#. §2: `h`
+#. §3: `1`
+#. §4: `rw [h]`
+#: Game/Doc/Tactics.lean:261
+msgid "§0 rewrites only the §1-th occurrence of the left-hand side of §2, counting from\n"
+"§3. Use it when §4 would rewrite more than you want."
+msgstr ""
+
+#. §0: `revert h`
+#. §1: `intro`
+#. §2: `h`
+#. §3: `induction`
+#. §4: `h`
+#. §5: `induction xs generalizing h`
+#: Game/Doc/Tactics.lean:267
+msgid "§0 is the reverse of §1: it moves §2 from the context back into the goal. Doing\n"
+"this before §3 makes the induction hypothesis hold for every value of §4, which is\n"
+"what §5 does in one step."
+msgstr ""
+
+#. §0: `generalize h : e = x`
+#. §1: `e`
+#. §2: `x`
+#. §3: `h : e = x`
+#. §4: `e`
+#: Game/Doc/Tactics.lean:274
+msgid "§0 replaces the expression §1 in the goal with a new variable §2, and\n"
+"records §3. Use it when the argument should work for any value in place of §4, for\n"
+"example before an induction."
+msgstr ""
+
+#. §0: `change t`
+#. §1: `t`
+#. §2: `change t at h`
+#. §3: `show`
+#: Game/Doc/Tactics.lean:281
+msgid "§0 replaces the goal with §1, which must be equal to it by definition, and\n"
+"§2 does the same for a hypothesis. It is §3 for hypotheses as well as goals."
+msgstr ""
+
+#. §0: `replace h := e`
+#. §1: `e`
+#. §2: `h`
+#. §3: `h`
+#. §4: `replace h : t := by ...`
+#. §5: `have`
+#: Game/Doc/Tactics.lean:287
+msgid "§0 adds §1 under the name §2 and removes the old §3, so only the new version\n"
+"stays in the context. §4 works too, like §5."
+msgstr ""
+
+#. §0: `specialize h a`
+#. §1: `h : ∀ x, P x`
+#. §2: `h : P a`
+#. §3: `hp : p`
+#. §4: `specialize h hp`
+#. §5: `h : p → q`
+#. §6: `h : q`
+#: Game/Doc/Tactics.lean:293
+msgid "§0 turns a hypothesis §1 into §2. It also works for\n"
+"implications: if §3, then §4 turns §5 into §6."
+msgstr ""
+
+#. §0: `exfalso`
+#. §1: `False`
+#: Game/Doc/Tactics.lean:299
+msgid "§0 changes the goal to §1. Use it in a case that cannot happen, and then derive a\n"
+"contradiction from the hypotheses."
+msgstr ""
+
+#. §0: `contradiction`
+#. §1: `h : False`
+#. §2: `p`
+#. §3: `¬p`
+#. §4: `h : true = false`
+#: Game/Doc/Tactics.lean:305
+msgid "§0 closes the goal when the hypotheses contradict each other in an obvious way:\n"
+"§1, both §2 and §3, or an equation between different constructors such as\n"
+"§4."
+msgstr ""
+
+#. §0: `by_contra h`
+#. §1: `h`
+#. §2: `False`
+#: Game/Doc/Tactics.lean:312
+msgid "§0 proves the goal by contradiction: it assumes that the goal is false, as §1, and\n"
+"leaves §2 to prove."
+msgstr ""
+
+#. §0: `push Not`
+#. §1: `¬(p ∧ q)`
+#. §2: `p → ¬q`
+#. §3: `¬∀ x, p x`
+#. §4: `∃ x, ¬p x`
+#. §5: `push Not at h`
+#. §6: `push_neg`
+#: Game/Doc/Tactics.lean:318
+msgid "§0 moves negations inwards: §1 becomes §2, and §3 becomes\n"
+"§4. §5 works on a hypothesis. Older versions of Mathlib call it\n"
+"§6."
+msgstr ""
+
+#. §0: `calc`
+#. §1: ```
+#. calc a = b := by rw [h]
+#.   _ ≤ c := by omega
+#. ```
+#. §2: `_`
+#. §3: `a ≤ c`
+#: Game/Doc/Tactics.lean:325
+msgid "§0 proves an equation or an inequality as a chain of steps, each with its own proof:\n"
+"\n"
+"§1\n"
+"\n"
+"Each §2 stands for the right-hand side of the step before, and the chain proves §3."
 msgstr ""
 
 #. §0: `Cslib.Automata.DA State Symbol`

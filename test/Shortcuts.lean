@@ -50,6 +50,7 @@ example (xs : List Unit) : lightDA.mtr lightDA.start xs ≠ Light.broken := by
   fail_if_success (simp [lightDA]; done)
   fail_if_success (simp_all; done)
   fail_if_success (decide; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact light_never_broken xs
 
@@ -58,6 +59,7 @@ example (xs : List Bool) :
     parityDA.mtr parityDA.start xs = true ↔ countOnes xs % 2 = 1 := by
   fail_if_success (simp [parityDA, oddOnes, countOnes]; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact parity_abstracts_count xs
 
@@ -67,6 +69,7 @@ example (xs : List Bool) :
 example : ∃ f : Int → Int → Int, IsUpperBound f ∧ ∃ a b, f a b ≠ max a b := by
   fail_if_success (simp; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact upperBound_too_weak
 
@@ -74,6 +77,7 @@ example : ∃ f : Int → Int → Int, IsUpperBound f ∧ ∃ a b, f a b ≠ max
 example (f : Int → Int → Int) (hf : IsMaxSpec f) (a b : Int) : f a b = max a b := by
   fail_if_success (simp [IsMaxSpec] at hf ⊢; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact maxSpec_unique f hf a b
 
@@ -81,6 +85,7 @@ example (f : Int → Int → Int) (hf : IsMaxSpec f) (a b : Int) : f a b = max a
 example : ¬∃ f : List ℕ → ℕ, ∀ xs, f xs < xs.length := by
   fail_if_success (simp; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact no_total_index
 
@@ -90,6 +95,7 @@ example : ¬∃ f : List ℕ → ℕ, ∀ xs, f xs < xs.length := by
 example (s₀ s : Int) (ops : List Op) (h₀ : 0 ≤ s₀) (h : account.MTr s₀ ops s) : 0 ≤ s := by
   fail_if_success (simp_all; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact account_safe_by_hand s₀ s ops h₀ h
 
@@ -97,6 +103,7 @@ example (s₀ s : Int) (ops : List Op) (h₀ : 0 ≤ s₀) (h : account.MTr s₀
 example (s₀ s : Int) (ops : List Op) (h₀ : 0 ≤ s₀) (h : account.MTr s₀ ops s) : 0 ≤ s := by
   fail_if_success (simp_all; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact account_never_overdrawn s₀ s ops h₀ h
 
@@ -105,6 +112,7 @@ example (p q : ℕ × ℕ) (ms : List Move) (h₀ : p.1 + p.2 = 5) (h : tokens.M
     q.1 ≤ 5 := by
   fail_if_success (simp_all [tokens]; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact tokens_bounded p q ms h₀ h
 
@@ -112,6 +120,7 @@ example (p q : ℕ × ℕ) (ms : List Move) (h₀ : p.1 + p.2 = 5) (h : tokens.M
 example (a : ℕ) (xs : List ℕ) (h : xs.Pairwise (· ≤ ·)) : (ins a xs).Pairwise (· ≤ ·) := by
   fail_if_success (simp [ins] at h ⊢; done)
   fail_if_success (simp_all; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact ins_sorted a xs h
 
@@ -119,6 +128,7 @@ example (a : ℕ) (xs : List ℕ) (h : xs.Pairwise (· ≤ ·)) : (ins a xs).Pai
 example (xs : List ℕ) : totalTR xs 0 = total xs := by
   fail_if_success (simp [totalTR, total]; done)
   fail_if_success (omega; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact totalTR_eq xs
 
@@ -128,6 +138,7 @@ example (xs : List ℕ) : totalTR xs 0 = total xs := by
 example (xs : List ℕ) : (timedSort xs).ret = xs.insertionSort (· ≤ ·) := by
   fail_if_success (simp [timedSort, cmpCost]; done)
   fail_if_success (simp_all; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact timedSort_ret xs
 
@@ -136,6 +147,7 @@ example (xs : List ℕ) :
     List.Pairwise (· ≤ ·) (timedSort xs).ret ∧ (timedSort xs).ret.Perm xs := by
   fail_if_success (simp; done)
   fail_if_success (simp [timedSort, cmpCost]; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact timedSort_correct xs
 
@@ -145,6 +157,7 @@ example (xs : List ℕ) : (timedSort xs).time ≤ xs.length * xs.length := by
   fail_if_success (simp [timedSort, cmpCost]; done)
   fail_if_success (omega; done)
   fail_if_success (simp [timedSort_ret]; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact timedSort_time_le xs
 
@@ -154,6 +167,7 @@ example (xs : List ℕ) : (timedSort xs).time ≤ xs.length * xs.length := by
 example (l : List Unit) (n : ℕ) (h : l.length = n) : implTraces l ⊆ specTraces n := by
   fail_if_success (simp_all; done)
   fail_if_success (simp [implTraces, specTraces, stackImpl, counterSpec, Cslib.LTS.traces]; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact stack_refines_counter l n h
 
@@ -161,6 +175,7 @@ example (l : List Unit) (n : ℕ) (h : l.length = n) : implTraces l ⊆ specTrac
 example : ¬Cslib.LTS.Similarity chooseLate chooseEarly Late.l0 Early.e0 := by
   fail_if_success (simp [Cslib.LTS.Similarity, chooseLate, chooseEarly]; done)
   fail_if_success (decide; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact late_not_sim_early
 
@@ -169,6 +184,7 @@ non-empty list. -/
 example : Cslib.LTS.IsBisimulation stackImpl counterSpec (fun l n => l.length = n) := by
   fail_if_success (simp [Cslib.LTS.IsBisimulation, stackImpl, counterSpec]; done)
   fail_if_success (simp_all; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact stack_bisim_counter
 
@@ -176,6 +192,7 @@ example : Cslib.LTS.IsBisimulation stackImpl counterSpec (fun l n => l.length = 
 example : Cslib.LTS.IsSWBisimulation delayed direct matchDN := by
   fail_if_success (simp [Cslib.LTS.IsSWBisimulation, delayed, direct, matchDN]; done)
   fail_if_success (decide; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact delayed_sw_direct
 
@@ -186,5 +203,6 @@ example :
     ∧ ¬Cslib.LTS.Bisimilarity chooseLate chooseEarly Late.l0 Early.e0 := by
   fail_if_success (simp_all; done)
   fail_if_success (decide; done)
+  fail_if_success (contradiction; done)
   fail_if_success (tauto; done)
   exact relation_choice

@@ -74,7 +74,7 @@ TacticDoc induction
 
 /--
 `cases x with ...` splits the proof into one case per constructor of `x`. Each case can be
-focused with a bullet `·`, in constructor order.
+focused with a bullet `·`, in constructor order, or by name with `case`.
 
 For taking apart a hypothesis rather than a value, see `rcases` and `obtain`.
 -/
@@ -221,3 +221,115 @@ in one step. `rintro ⟨f, hf⟩` is how you assume an existential and immediate
 witness and its property — which is what proving a negation usually starts with.
 -/
 TacticDoc rintro
+
+/-! ## Convenience tactics
+
+These are not needed for any level, but they are common in everyday Lean, and they let you
+write a proof the way you would outside the game.
+-/
+
+/--
+`case tag => tac` works on the goal named `tag`, such as `nil` or `cons` after `induction xs`,
+or `false` and `true` after `cases b`. It is a named alternative to a focus dot `·`, and it
+can take the goals in any order.
+
+`case tag x y => tac` also names the case's inaccessible variables, the ones shown with a `✝`.
+Variables that already have names, such as `head` and `tail` after `induction xs`, keep them.
+-/
+TacticDoc «case»
+
+/--
+`next => tac` works on the first goal, like a focus dot `·`. `next x y => tac` also names that
+goal's inaccessible variables, the ones shown with a `✝`.
+-/
+TacticDoc «next»
+
+/--
+`rename_i x y` names the most recent inaccessible variables, the ones shown with a `✝` such as
+`x✝`, in order. Use it when a tactic like `cases` has introduced variables you cannot refer to
+otherwise.
+-/
+TacticDoc rename_i
+
+/--
+`dsimp only [f]` unfolds `f` and simplifies using only rewrites that hold by definition.
+Unlike `simp`, it does not rewrite with lemmas, so the goal keeps its shape. `dsimp at h` works
+on a hypothesis.
+-/
+TacticDoc dsimp
+
+/--
+`nth_rw n [h]` rewrites only the `n`-th occurrence of the left-hand side of `h`, counting from
+`1`. Use it when `rw [h]` would rewrite more than you want.
+-/
+TacticDoc nth_rw
+
+/--
+`revert h` is the reverse of `intro`: it moves `h` from the context back into the goal. Doing
+this before `induction` makes the induction hypothesis hold for every value of `h`, which is
+what `induction xs generalizing h` does in one step.
+-/
+TacticDoc revert
+
+/--
+`generalize h : e = x` replaces the expression `e` in the goal with a new variable `x`, and
+records `h : e = x`. Use it when the argument should work for any value in place of `e`, for
+example before an induction.
+-/
+TacticDoc generalize
+
+/--
+`change t` replaces the goal with `t`, which must be equal to it by definition, and
+`change t at h` does the same for a hypothesis. It is `show` for hypotheses as well as goals.
+-/
+TacticDoc change
+
+/--
+`replace h := e` adds `e` under the name `h` and removes the old `h`, so only the new version
+stays in the context. `replace h : t := by ...` works too, like `have`.
+-/
+TacticDoc replace
+
+/--
+`specialize h a` turns a hypothesis `h : ∀ x, P x` into `h : P a`. It also works for
+implications: if `hp : p`, then `specialize h hp` turns `h : p → q` into `h : q`.
+-/
+TacticDoc specialize
+
+/--
+`exfalso` changes the goal to `False`. Use it in a case that cannot happen, and then derive a
+contradiction from the hypotheses.
+-/
+TacticDoc exfalso
+
+/--
+`contradiction` closes the goal when the hypotheses contradict each other in an obvious way:
+`h : False`, both `p` and `¬p`, or an equation between different constructors such as
+`h : true = false`.
+-/
+TacticDoc contradiction
+
+/--
+`by_contra h` proves the goal by contradiction: it assumes that the goal is false, as `h`, and
+leaves `False` to prove.
+-/
+TacticDoc by_contra
+
+/--
+`push Not` moves negations inwards: `¬(p ∧ q)` becomes `p → ¬q`, and `¬∀ x, p x` becomes
+`∃ x, ¬p x`. `push Not at h` works on a hypothesis. Older versions of Mathlib call it
+`push_neg`.
+-/
+TacticDoc push
+
+/--
+`calc` proves an equation or an inequality as a chain of steps, each with its own proof:
+
+```
+calc a = b := by rw [h]
+  _ ≤ c := by omega
+```
+
+Each `_` stands for the right-hand side of the step before, and the chain proves `a ≤ c`.
+-/
+TacticDoc «calc»

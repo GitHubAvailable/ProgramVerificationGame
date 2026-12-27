@@ -59,5 +59,5 @@ but built up step by step? Induct.
 "
 
 NewTheorem Cslib.FLTS.mtr_nil_eq
-NewTactic cases
+NewTactic cases «case» «next» rename_i
 TheoremTab "States & Transitions"

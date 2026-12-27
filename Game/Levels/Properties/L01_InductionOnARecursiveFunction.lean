@@ -65,4 +65,5 @@ world.
 "
 
 NewDefinition total
+NewTactic «calc»
 TheoremTab "Algorithms & Data"

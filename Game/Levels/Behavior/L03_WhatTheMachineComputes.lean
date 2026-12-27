@@ -86,5 +86,5 @@ Specialising `s` to `parityDA.start` now gives the correctness of the machine it
 
 NewDefinition oddOnes
 NewTheorem parityDA_mtr_cons Bool.xor_assoc
-NewTactic induction rw simp
+NewTactic induction rw simp dsimp nth_rw revert generalize
 TheoremTab "States & Transitions"
