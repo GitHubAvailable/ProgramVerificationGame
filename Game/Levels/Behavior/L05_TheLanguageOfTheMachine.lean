@@ -42,7 +42,7 @@ Statement parity_language (xs : List Bool) :
     Acceptor.Accepts parityAcc xs ↔ oddOnes xs = true := by
   Hint "Unfold the acceptance condition and the machine:
   `simp [Cslib.Automata.Acceptor.Accepts, parityAcc]`. Membership in the one-element set
-  `{true}` is just an equation, so `simp` will clear that away too."
+  `\{true}` is just an equation, so `simp` will clear that away too."
   simp [Cslib.Automata.Acceptor.Accepts, parityAcc]
   Hint "What remains is `parityDA.mtr parityDA.start {xs} = oddOnes {xs}` — the theorem you
   proved one level ago."
