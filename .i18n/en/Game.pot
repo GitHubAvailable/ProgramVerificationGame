@@ -894,15 +894,16 @@ msgstr ""
 
 #. §0: `clamp lo hi x`
 #. §1: `x`
-#. §2: `[lo, hi]`
-#. §3: `lo`
-#. §4: `x`
-#. §5: `hi`
-#. §6: `x`
-#. §7: `lo ≤ hi`
+#. §2: `lo`
+#. §3: `hi`
+#. §4: `lo`
+#. §5: `x`
+#. §6: `hi`
+#. §7: `x`
+#. §8: `lo ≤ hi`
 #: Game/Doc/Definitions.lean:241
-msgid "§0 forces §1 into the range §2: it returns §3 if §4 is below the\n"
-"range, §5 if above, and §6 otherwise. Its contract only makes sense when §7."
+msgid "§0 forces §1 into the range from §2 to §3, both included: it returns §4\n"
+"if §5 is below the range, §6 if above, and §7 otherwise. Its contract only makes sense when §8."
 msgstr ""
 
 #. §0: `IsMaxSpec f`
@@ -2366,10 +2367,10 @@ msgstr ""
 #. ```
 #. §1: `P`
 #. §2: `Q`
-#. §3: `→`
-#. §4: `clamp lo hi x`
-#. §5: `x`
-#. §6: `[lo, hi]`
+#. §3: `clamp lo hi x`
+#. §4: `x`
+#. §5: `lo`
+#. §6: `hi`
 #. §7: ```
 #. def clamp (lo hi x : Int) : Int :=
 #.   if x < lo then lo else if hi < x then hi else x
@@ -2387,11 +2388,11 @@ msgid "A specification is a claim about an implementation. In Lean you can write
 "\n"
 "§0\n"
 "\n"
-"*if the input satisfies the precondition §1, then the input and the output together satisfy\n"
-"the postcondition §2.* You do not need Hoare triples for a pure function; the arrow **is** the\n"
-"contract, and §3 is the only connective involved.\n"
+"that is: if the input satisfies the **precondition** §1, then the input and the output\n"
+"together satisfy the **postcondition** §2. A specification of this shape is a **contract**.\n"
 "\n"
-"Here is the function. §4 forces §5 into the range §6:\n"
+"Here is the function. §3 forces §4 into the range from §5 to §6, both\n"
+"included:\n"
 "\n"
 "§7\n"
 "\n"
@@ -2529,16 +2530,17 @@ msgstr ""
 #. ```
 #. §1: `max`
 #: Game/Levels/Specification/L03_TooWeakASpec.lean:10
-msgid "The last two levels asked whether an implementation meets its contract. This one asks the\n"
-"harder question: whether the contract is the one you meant.\n"
+msgid "Level 1 checked that an implementation meets its contract, and Level 2 that the contract's\n"
+"assumption is needed. This level asks a harder question: whether the contract says what you\n"
+"meant.\n"
 "\n"
 "Suppose someone proposes this specification for a two-argument maximum:\n"
 "\n"
 "§0\n"
 "\n"
-"It is true of §1. It reads plausibly. And it is **too weak**: it pins down an upper bound,\n"
-"but says nothing about the result being one of the two arguments, or about it being the\n"
-"*least* such bound.\n"
+"It is true of §1. It reads plausibly. And it is **too weak**: it requires the result to be\n"
+"an upper bound, but says nothing about the result being one of the two arguments, or about it\n"
+"being the *least* such bound.\n"
 "\n"
 "The way to show a specification is too weak is to exhibit a second implementation that\n"
 "satisfies it and is nevertheless wrong. Not an argument in prose — a witness."
@@ -2548,7 +2550,7 @@ msgstr ""
 #. §1: `IsUpperBound`
 #. §2: `max`
 #. §3: `max`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:30
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:31
 msgid "§0\n"
 "\n"
 "§1 does not characterise §2: some function satisfies it while disagreeing with\n"
@@ -2558,20 +2560,20 @@ msgstr ""
 #. §0: `IsUpperBound`
 #. §1: `max`
 #. §2: `max`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:38
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:39
 msgid "Show that §0 fails to pin down §1: exhibit a function that satisfies the\n"
 "proposed specification and yet disagrees with §2 on some input."
 msgstr ""
 
 #. §0: `use fun a b => max a b + 1`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:42
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:43
 msgid "You have to *build* a counterexample function. Anything that overshoots will do — try\n"
 "§0."
 msgstr ""
 
 #. §0: `max`
 #. §1: `constructor`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:45
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:46
 msgid "Two things left: that your function really is an upper bound, and that it differs from\n"
 "§0 somewhere. Split them with §1."
 msgstr ""
@@ -2580,7 +2582,7 @@ msgstr ""
 #. §1: `b`
 #. §2: `intro a b`
 #. §3: `∧`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:48
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:49
 msgid "Take arbitrary §0 and §1 with §2, then prove both halves of the §3."
 msgstr ""
 
@@ -2591,29 +2593,30 @@ msgstr ""
 #. §4: `omega`
 #. §5: `b`
 #. §6: `le_max_right`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:49
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:50
 msgid "After §0 and §1, the first goal reads better as\n"
 "§2. Then §3 and §4 finish it. The second\n"
 "goal is the same with §5 and §6."
 msgstr ""
 
 #. §0: `show «{a}» ≤ max «{a}» «{b}» + 1`
-#. §1: `le_max_left`
+#. §1: `have h := le_max_left «{a}» «{b}»`
 #. §2: `omega`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:54
-msgid "§0 makes the goal readable, then §1 plus\n"
-"§2 finishes it."
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:55
+msgid "§0 makes the goal readable. Then\n"
+"§1 and §2 finish it."
 msgstr ""
 
 #. §0: `use 0, 0`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:62
+#. §1: `simp`
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:63
 msgid "Now pick any concrete pair of numbers where the two disagree. §0 is as good\n"
-"as any."
+"as any, and §1 then checks that the two results differ."
 msgstr ""
 
 #. §0: `fun a b => max a b + 1`
 #. §1: `max`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:68
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:69
 msgid "§0 satisfies the proposed contract and is not §1. So the contract\n"
 "does not say what its author meant.\n"
 "\n"
@@ -2695,7 +2698,7 @@ msgstr ""
 #. §0: `«{h}» : «{a}» ≤ «{b}»`
 #. §1: `«{b}»`
 #. §2: `right`
-#. §3: `max_eq_right`
+#. §3: `exact max_eq_right «{h}»`
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:49
 msgid "Here §0, so the maximum is §1 — the right disjunct. §2\n"
 "selects it, and §3 proves it."
@@ -2704,7 +2707,7 @@ msgstr ""
 #. §0: `«{h}» : «{b}» ≤ «{a}»`
 #. §1: `«{a}»`
 #. §2: `left`
-#. §3: `max_eq_left`
+#. §3: `exact max_eq_left «{h}»`
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:53
 msgid "Here §0, so the maximum is §1. §2, then §3."
 msgstr ""
@@ -2812,10 +2815,10 @@ msgid "Every implementation of this contract is §0. The specification is tight.
 "that. Writing one that *excludes everything else* is the work, and the way to check you have\n"
 "done it is to prove uniqueness, or to go hunting for a second implementation and fail.\n"
 "\n"
-"In practice you often cannot pin a function down completely, and should not want to — a\n"
-"specification that permits several correct implementations is what lets an implementation be\n"
-"replaced. World 5 is about exactly that freedom. The skill is knowing which parts of behavior\n"
-"you meant to fix and which you meant to leave open."
+"In practice you often do not want to pin a function down completely: a specification that\n"
+"permits several correct implementations is what lets one implementation replace another.\n"
+"World 5 is about exactly that freedom. The skill is knowing which parts of behavior you meant\n"
+"to fix and which you meant to leave open."
 msgstr ""
 
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:8
@@ -2902,15 +2905,17 @@ msgstr ""
 #. §0: ```
 #. b * q + r = a   and   r < b
 #. ```
-#. §1: `q = 0, r = 0`
-#. §2: `q = 0, r = a`
-#. §3: `divmod a b`
-#. §4: `(a / b, a % b)`
-#. §5: `0 < b`
-#. §6: `a % 0 = a`
-#. §7: `b = 0`
-#. §8: `Nat.div_add_mod a b : b * (a / b) + a % b = a`
-#. §9: `Nat.mod_lt a : 0 < b → a % b < b`
+#. §1: `q = 0`
+#. §2: `r = 0`
+#. §3: `q = 0`
+#. §4: `r = a`
+#. §5: `divmod a b`
+#. §6: `(a / b, a % b)`
+#. §7: `0 < b`
+#. §8: `a % 0 = a`
+#. §9: `b = 0`
+#. §10: `Nat.div_add_mod a b : b * (a / b) + a % b = a`
+#. §11: `Nat.mod_lt a : 0 < b → a % b < b`
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:10
 msgid "The most famous contract in programming is the one for integer division, and it has two parts\n"
 "that only mean something together:\n"
@@ -2918,16 +2923,16 @@ msgid "The most famous contract in programming is the one for integer division, 
 "§0\n"
 "\n"
 "The first says nothing was lost. The second says the remainder was reduced as far as it goes.\n"
-"Drop the first and §1 is fine; drop the second and §2 is fine. Neither\n"
+"Drop the first and §1, §2 is fine; drop the second and §3, §4 is fine. Neither\n"
 "is division.\n"
 "\n"
-"§3 returns the pair §4. Prove it satisfies both clauses — under the\n"
-"precondition §5, which you should expect by now to be load-bearing. (It is: Lean defines\n"
-"§6, so the second clause fails outright at §7.)\n"
+"§5 returns the pair §6. Prove it satisfies both clauses — under the\n"
+"precondition §7, which you should expect by now to be load-bearing. (It is: Lean defines\n"
+"§8, so the second clause fails outright at §9.)\n"
 "\n"
 "Two library facts do the work, and the contract is written in the direction they state it:\n"
-"§8 is the first clause and\n"
-"§9 is the second."
+"§10 is the first clause and\n"
+"§11 is the second."
 msgstr ""
 
 #. §0: `divmod_correct : 0 < b → b * (divmod a b).1 + (divmod a b).2 = a ∧ (divmod a b).2 < b`
@@ -2961,11 +2966,11 @@ msgstr ""
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:51
 msgid "Two obligations, one implementation, and neither obligation would have been enough alone.\n"
 "\n"
-"That is the pattern you will see again in the capstone. Real contracts are conjunctions,\n"
-"because a single property is almost never specific enough to rule out the degenerate\n"
-"implementations: returning nothing, returning the input unchanged, returning zero. When you\n"
-"write a specification, the useful question is not *is this true of my program* but *what else\n"
-"is this true of*."
+"You will see the pattern again in World 4, where sorting has a two-part contract too. Real\n"
+"contracts are conjunctions, because a single property is almost never specific enough to rule\n"
+"out the degenerate implementations: returning nothing, returning the input unchanged,\n"
+"returning zero. When you write a specification, the useful question is not *is this true of\n"
+"my program* but *what else is this true of*."
 msgstr ""
 
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:8
@@ -2983,9 +2988,10 @@ msgstr ""
 #. §5: `simp`
 #. §6: `map`
 #. §7: `filter`
-#. §8: `x`
-#. §9: `0 ≤ x`
-#. §10: `x * 2`
+#. §8: `simp`
+#. §9: `x`
+#. §10: `0 ≤ x`
+#. §11: `x * 2`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:10
 msgid "Programs are built by composing functions, and so are their contracts.\n"
 "\n"
@@ -3000,8 +3006,8 @@ msgid "Programs are built by composing functions, and so are their contracts.\n"
 "back through §4 to learn it was non-negative.\n"
 "\n"
 "§5 knows how membership in a §6 and a §7 unfolds, so the tracing-back is one\n"
-"simp call. What it leaves you is the element §8 it came from, the fact that §9, and the\n"
-"knowledge that your element is §10."
+"§8 call. What it leaves you is the element §9 it came from, the fact that §10, and the\n"
+"knowledge that your element is §11."
 msgstr ""
 
 #. §0: `scaleNonNeg_spec : ∀ y ∈ scaleNonNeg xs, 0 ≤ y ∧ y % 2 = 0`
@@ -3073,8 +3079,9 @@ msgstr ""
 msgid "You can now describe what a program does. This world is about saying what it *should* do.\n"
 "\n"
 "A specification in Lean is an ordinary proposition: a precondition on the input, a\n"
-"postcondition relating input to output, and an arrow between them. No separate program logic,\n"
-"no Hoare triples — for a pure function the arrow *is* the contract.\n"
+"postcondition relating input to output, and an arrow between them. For a pure function you\n"
+"need no separate program logic, such as the Hoare triples of other verification tools: the\n"
+"arrow *is* the contract.\n"
 "\n"
 "The work is rarely in proving a contract. It is in noticing that the contract you wrote is not\n"
 "the one you meant. So this world spends its time on the ways a specification goes wrong: too\n"
