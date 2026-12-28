@@ -14,14 +14,14 @@ Introduction
 Most programmers test. This game is about the other thing you can do: **prove**.
 
 You will start by describing what a program *does* — states, transitions, runs — then learn to
-say what it *should* do, then prove that it does. The examples stay small on purpose; the
-arguments are the point, and the arguments are the ones that scale.
+say what it *should* do, then prove that it does. The examples stay small on purpose: the
+arguments are the point, and they are what carries over to larger programs.
 
 Along the way you will use [CSlib](https://github.com/leanprover/cslib), Lean's library of
 computer-science abstractions. You will work with automata and labelled transition systems,
 apply theorems to prove invariants, verify algorithm correctness, and explore simulation and
 refinement. Part of the lesson is *why* a library like that is worth having — twice in the core
-path you will get a theorem for nothing that would otherwise have cost you an induction.
+path you will get a theorem for free that would otherwise have cost you an induction.
 
 **The core path** is Worlds 1 to 4. **World 5 is optional**: it opens once you have met
 transition systems in World 3, and asks when one implementation may replace another.
@@ -60,7 +60,7 @@ Dependency Properties → Refinement
 
 /-! Information to be displayed on the server's landing page. -/
 Languages "en" "zh"
-Prerequisites "NNG"
+Prerequisites "[Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)"
 CaptionShort "Specify, reason about, and verify programs in Lean 4."
 CaptionLong "Learn program verification with CSlib abstractions: explore state-based models,
 write specifications that describe intended behavior, prove invariants that hold across executions,

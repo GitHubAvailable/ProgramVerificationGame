@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.36.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27\n"
+"POT-Creation-Date: 2026-12-28\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -1514,34 +1514,22 @@ msgstr ""
 #. §1: `tr`
 #. §2: `start`
 #. §3: `parityDA`
-#. §4: `1`
-#. §5: `0`
-#. §6: `1`
-#. §7: `even`
-#. §8: `Bool`
-#. §9: `true`
+#. §4: `Bool`
+#. §5: `true`
+#. §6: `false`
+#. §7: `true`
+#. §8: `false`
+#. §9: `[true, false, true]`
 #. §10: `false`
 #. §11: `true`
-#. §12: `1`
-#. §13: `false`
-#. §14: `0`
-#. §15: `101`
-#. §16: `[true, false, true]`
-#. §17: `false`
-#. §18: `even`
-#. §19: `true`
-#. §20: `odd`
-#. §21: `false`
-#. §22: `Cslib.FLTS.mtr`
-#. §23: `parityDA.mtr s xs`
-#. §24: `s`
-#. §25: `xs`
-#. §26: `101`
-#. §27: `[true, false, true]`
-#. §28: `1`
-#. §29: `even`
-#. §30: `false`
-#. §31: `decide`
+#. §12: `false`
+#. §13: `Cslib.FLTS.mtr`
+#. §14: `parityDA.mtr s xs`
+#. §15: `s`
+#. §16: `xs`
+#. §17: `[true, false, true]`
+#. §18: `false`
+#. §19: `decide`
 #: Game/Levels/Behavior/L01_ReadingAWord.lean:10
 msgid "A **state machine** is the simplest honest picture of a running program: a set of states, and\n"
 "a rule saying which state you move to when the next input arrives.\n"
@@ -1549,40 +1537,38 @@ msgid "A **state machine** is the simplest honest picture of a running program: 
 "CSlib packages exactly that as §0: a transition function §1 and a §2\n"
 "state. Our machine is §3. Its input is a **word**, a finite sequence of symbols that\n"
 "the machine reads one at a time; here the symbols are bits. Its state is a single bit too:\n"
-"whether it has seen an odd number of §4s so far.\n"
+"whether it has seen an odd number of 1s so far.\n"
 "\n"
 "![The parity automaton](images/en/parity-automaton.svg)\n"
 "\n"
-"Reading §5 leaves the state alone; reading §6 flips it. The machine starts in §7.\n"
+"Reading 0 leaves the state alone; reading 1 flips it. The machine starts in the state even.\n"
 "\n"
-"In Lean, both the input bits and the state are §8s, so §9 and §10 play two roles:\n"
+"In Lean, both the input bits and the state are §4s, so §5 and §6 play two roles:\n"
 "\n"
-"* as an input symbol, §11 is the bit §12 and §13 is the bit §14, so the word §15 is\n"
-"  the list §16;\n"
-"* as a state, §17 means §18 and §19 means §20, so the machine starts in §21.\n"
+"* as an input symbol, §7 is the bit 1 and §8 is the bit 0, so the word 101 is the\n"
+"  list §9;\n"
+"* as a state, §10 means even and §11 means odd, so the machine starts in §12.\n"
 "\n"
-"To *run* the machine over a whole word, CSlib gives you §22:\n"
-"§23 is the state you reach by starting in §24 and reading every symbol of\n"
-"§25 in turn.\n"
+"To *run* the machine over a whole word, CSlib gives you §13:\n"
+"§14 is the state you reach by starting in §15 and reading every symbol of\n"
+"§16 in turn.\n"
 "\n"
-"Before proving anything about every word, run the machine on one. The word §26, written\n"
-"§27, has two §28s in it, so the machine should finish in §29, which is\n"
-"§30.\n"
+"Before proving anything about every word, run the machine on one. The word 101, written\n"
+"§17, has two 1s in it, so the machine should finish in even, which is\n"
+"§18.\n"
 "\n"
-"This is a goal Lean can settle by *computing*: both sides are concrete values, and §31\n"
+"This is a goal Lean can settle by *computing*: both sides are concrete values, and §19\n"
 "evaluates them and compares."
 msgstr ""
 
 #. §0: `parity_run : parityDA.mtr parityDA.start [true, false, true] = false`
-#. §1: `101`
-#. §2: `[true, false, true]`
-#. §3: `even`
-#. §4: `false`
+#. §1: `[true, false, true]`
+#. §2: `false`
 #: Game/Levels/Behavior/L01_ReadingAWord.lean:42
 msgid "§0\n"
 "\n"
-"Reading the word §1, written §2, leaves the parity automaton in its\n"
-"§3 state, §4."
+"Reading the word 101, written §1, leaves the parity automaton in its even\n"
+"state, §2."
 msgstr ""
 
 #. §0: `[true, false, true]`
@@ -1598,10 +1584,9 @@ msgid "Everything here is a concrete value, so there is nothing to reason about 
 "something to compute. §0 evaluates both sides and checks they agree."
 msgstr ""
 
-#. §0: `1`
-#. §1: `false`
+#. §0: `false`
 #: Game/Levels/Behavior/L01_ReadingAWord.lean:57
-msgid "Two §0s, so the parity is even, so the machine ends in §1. The automaton agrees.\n"
+msgid "Two 1s, so the parity is even, so the machine ends in §0. The automaton agrees.\n"
 "\n"
 "That is testing, and it is worth doing: it is how you find out that you wrote down the machine\n"
 "you meant. But notice what it does not tell you. There are infinitely many words, and you have\n"
@@ -1612,31 +1597,29 @@ msgstr ""
 msgid "Every Starting State at Once"
 msgstr ""
 
-#. §0: `11`
-#. §1: `cases s`
+#. §0: `cases s`
+#. §1: `s : Bool`
 #. §2: `s`
-#. §3: `s : Bool`
+#. §3: `false`
 #. §4: `s`
-#. §5: `false`
-#. §6: `s`
-#. §7: `true`
-#. §8: `·`
-#. §9: `cases s <;> rfl`
-#. §10: `rfl`
+#. §5: `true`
+#. §6: `·`
+#. §7: `cases s <;> rfl`
+#. §8: `rfl`
 #: Game/Levels/Behavior/L02_EveryStartingState.lean:10
-msgid "Here is a claim that is not about one run but about *all* of them: **reading §0 always\n"
+msgid "Here is a claim that is not about one run but about *all* of them: **reading 11 always\n"
 "brings the machine back where it started.**\n"
 "\n"
 "Two flips cancel. That is obvious from the picture, and it is obvious for each of the two\n"
 "states if you check them one at a time. The point of this level is that *checking them one at\n"
 "a time is a proof* — as long as there are finitely many of them, and you leave none out.\n"
 "\n"
-"§1 does exactly that: it splits the proof into one goal per constructor of §2. Since\n"
-"§3, you get two goals, one with §4 replaced by §5 and one with §6 replaced by\n"
-"§7. In each, everything is concrete again.\n"
+"§0 does exactly that: it splits the proof into one goal per constructor of its type. Since\n"
+"§1, you get two goals, one with §2 replaced by §3 and one with §4 replaced by\n"
+"§5. In each, everything is concrete again.\n"
 "\n"
-"You could write the two cases out with focus dots §8. It is shorter to write\n"
-"§9, which means *split into cases, then run §10 on every goal the split\n"
+"You could write the two cases out with focus dots §6. It is shorter to write\n"
+"§7, which means *split into cases, then run §8 on every goal the split\n"
 "produced*.\n"
 "\n"
 "A note on hints: they follow your proof one step at a time, and a step is a line together with\n"
@@ -1646,11 +1629,10 @@ msgid "Here is a claim that is not about one run but about *all* of them: **read
 msgstr ""
 
 #. §0: `parity_two_ones : parityDA.mtr s [true, true] = s`
-#. §1: `1`
 #: Game/Levels/Behavior/L02_EveryStartingState.lean:33
 msgid "§0\n"
 "\n"
-"Reading two §1s returns the parity automaton to whichever state it started in."
+"Reading two 1s returns the parity automaton to whichever state it started in."
 msgstr ""
 
 #. §0: `[true, true]`
@@ -1692,13 +1674,18 @@ msgstr ""
 #.   | [] => false
 #.   | b :: bs => xor b (oddOnes bs)
 #. ```
-#. §1: ```
+#. §1: `[]`
+#. §2: `b :: bs`
+#. §3: `b`
+#. §4: `bs`
+#. §5: `flts`
+#. §6: ```
 #. Cslib.FLTS.mtr_nil_eq : flts.mtr s [] = s
 #. parityDA_mtr_cons     : parityDA.mtr s (b :: xs) = parityDA.mtr (xor s b) xs
 #. ```
-#. §2: `b :: xs`
-#. §3: `induction`
-#. §4: `generalizing s`
+#. §7: `b :: xs`
+#. §8: `induction`
+#. §9: `generalizing s`
 #: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:10
 msgid "Now the infinite case.\n"
 "\n"
@@ -1707,26 +1694,30 @@ msgid "Now the infinite case.\n"
 "\n"
 "§0\n"
 "\n"
+"Here §1 is the empty word, and §2 is the word whose first symbol is §3, followed by\n"
+"the word §4.\n"
+"\n"
 "These are two very different objects. One steps through the word carrying a state; the other\n"
 "recurses on the word's structure. One is how the program runs, the other is what the program\n"
 "means. Your job is to prove they agree — for every word, not for the examples you tried in\n"
 "Level 1.\n"
 "\n"
-"Two facts describe how the machine runs, and they are all you need:\n"
+"Two facts describe how the machine runs, and they are all you need. The first holds for every\n"
+"machine, written §5 here:\n"
 "\n"
-"§1\n"
+"§6\n"
 "\n"
-"Nothing is read from the empty word; reading §2 takes one transition and continues.\n"
-"That shape — a base case and a step — is what §3 consumes.\n"
+"Nothing is read from the empty word; reading §7 takes one transition and continues.\n"
+"That shape — a base case and a step — is what §8 consumes.\n"
 "\n"
 "There is a catch, and it is the real lesson of this level. You cannot prove the statement for\n"
 "the start state alone: after one transition the machine is in a *different* state, so the\n"
 "induction hypothesis you want is not the one you would get. So prove the stronger statement,\n"
-"for **every** starting state at once — which is what §4 is for."
+"for **every** starting state at once — which is what §9 is for."
 msgstr ""
 
 #. §0: `parity_mtr : parityDA.mtr s xs = xor s (oddOnes xs)`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:44
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:48
 msgid "§0\n"
 "\n"
 "The parity automaton, run from any state over any word, lands in the state obtained by\n"
@@ -1737,7 +1728,7 @@ msgstr ""
 #. §1: `s`
 #. §2: `xs`
 #. §3: `xor s (oddOnes xs)`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:52
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:56
 msgid "Running §0 from any state §1 over any word §2 lands in the state\n"
 "§3: the parity you had, combined with the parity of what you read."
 msgstr ""
@@ -1748,7 +1739,7 @@ msgstr ""
 #. §3: `head :: tail`
 #. §4: `tail_ih`
 #. §5: `·`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:56
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:60
 msgid "Induct on the word §0, and write §1, so that the\n"
 "induction hypothesis holds for *every* state, not just §2.\n"
 "\n"
@@ -1757,7 +1748,7 @@ msgid "Induct on the word §0, and write §1, so that the\n"
 msgstr ""
 
 #. §0: `Cslib.FLTS.mtr_nil_eq`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:63
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:67
 msgid "The machine read nothing, so it has not moved. §0 says exactly\n"
 "that."
 msgstr ""
@@ -1768,7 +1759,7 @@ msgstr ""
 #. §3: `false`
 #. §4: `xor «{s}» false`
 #. §5: `«{s}»`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:65
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:69
 msgid "Rewrite with §0, then compute with\n"
 "§1: §2 is §3, and §4 is §5."
 msgstr ""
@@ -1777,14 +1768,14 @@ msgstr ""
 #. §1: `false`
 #. §2: `xor «{s}» false`
 #. §3: `«{s}»`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:68
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:72
 msgid "Now just compute: §0 is §1, and §2 is §3."
 msgstr ""
 
 #. §0: `parityDA_mtr_cons`
 #. §1: `«{b}»`
 #. §2: `«{ih}»`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:71
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:75
 msgid "§0 takes one transition on §1 and leaves you running the rest of\n"
 "the word from the new state — which is exactly where the induction hypothesis §2\n"
 "applies."
@@ -1794,7 +1785,7 @@ msgstr ""
 #. §1: `oddOnes`
 #. §2: `xor`
 #. §3: `rw [oddOnes, Bool.xor_assoc]`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:74
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:78
 msgid "After §0, unfold §1 and rebracket\n"
 "the §2: §3."
 msgstr ""
@@ -1803,25 +1794,24 @@ msgstr ""
 #. §1: `«{b}» :: «{xs}»`
 #. §2: `xor`
 #. §3: `Bool.xor_assoc`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:77
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:81
 msgid "Unfold §0 on §1. What is left is a question about how §2\n"
 "brackets, and §3 answers it."
 msgstr ""
 
 #. §0: `mtr`
-#. §1: `foldl`
-#. §2: `s`
-#. §3: `parityDA.start`
-#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:81
+#. §1: `s`
+#. §2: `parityDA.start`
+#: Game/Levels/Behavior/L03_WhatTheMachineComputes.lean:85
 msgid "You proved an **operational** description (step through the word, carrying a state) and a\n"
 "**denotational** one (recurse on the word's structure) describe the same function — for every\n"
 "input, not for a handful of examples you tried.\n"
 "\n"
-"Notice what carried the proof: you never unfolded §0 into a §1. You used the two\n"
+"Notice what carried the proof: you never unfolded the definition of §0. You used the two\n"
 "equations that describe how a machine runs — nothing on the empty word, one transition on a\n"
-"cons — and the rest was algebra. That is what makes this argument reusable.\n"
+"nonempty word — and the rest was algebra. That is what makes this argument reusable.\n"
 "\n"
-"Specialising §2 to §3 now gives the correctness of the machine itself."
+"Specialising §1 to §2 now gives the correctness of the machine itself."
 msgstr ""
 
 #: Game/Levels/Behavior/L04_CorrectFromTheStart.lean:8
@@ -1908,8 +1898,7 @@ msgstr ""
 #. ```
 #. §5: `parityAcc`
 #. §6: `accept = {true}`
-#. §7: `1`
-#. §8: `parity_correct`
+#. §7: `parity_correct`
 #: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:11
 msgid "So far the machine computes a value. Classically, machines are used to *recognise* words: you\n"
 "mark some states as accepting, and the machine accepts a word when it finishes in one of them.\n"
@@ -1920,16 +1909,17 @@ msgid "So far the machine computes a value. Classically, machines are used to *r
 "§4\n"
 "\n"
 "§5 is our machine with §6, so the words it accepts should be exactly\n"
-"the words with an odd number of §7s. Prove it.\n"
+"the words with an odd number of 1s. Prove it.\n"
 "\n"
-"This is the first statement in the game about an *infinite set* — the language — rather than\n"
-"about a single run. The proof, though, is short, because you already did the work: unfolding\n"
-"the acceptance condition turns the goal into §8."
+"The set of words a machine accepts is its **language**, and this is the first statement in\n"
+"the game about such an *infinite set* rather than about a single run. The proof, though, is\n"
+"short, because you already did the work: unfolding\n"
+"the acceptance condition turns the goal into §7."
 msgstr ""
 
 #. §0: `parity_language : Acceptor.Accepts parityAcc xs ↔ oddOnes xs = true`
 #. §1: `true`
-#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:31
+#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:32
 msgid "§0\n"
 "\n"
 "The language recognised by the parity automaton is exactly the set of words containing an odd\n"
@@ -1938,27 +1928,28 @@ msgstr ""
 
 #. §0: `parityAcc`
 #. §1: `true`
-#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:39
+#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:40
 msgid "Show that §0 accepts exactly the words with an odd number of §1s."
 msgstr ""
 
 #. §0: `simp [Cslib.Automata.Acceptor.Accepts, parityAcc]`
-#. §1: `true`
-#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:42
+#. §1: `{true}`
+#. §2: `simp`
+#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:43
 msgid "Unfold the acceptance condition and the machine:\n"
 "§0. Membership in the one-element set\n"
-"§1 is just an equation, so simp will clear that away too."
+"§1 is just an equation, so §2 will clear that away too."
 msgstr ""
 
 #. §0: `parityDA.mtr parityDA.start «{xs}» = oddOnes «{xs}»`
-#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:46
+#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:47
 msgid "What remains is §0 — the theorem you\n"
 "proved one level ago."
 msgstr ""
 
 #. §0: `Acceptor`
 #. §1: `parity_correct`
-#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:50
+#: Game/Levels/Behavior/L05_TheLanguageOfTheMachine.lean:51
 msgid "You have characterised the machine's language: not *these words are accepted*, but *these and\n"
 "no others*.\n"
 "\n"
@@ -1987,7 +1978,7 @@ msgid "A state is **reachable** when some input word drives the machine into it 
 "check that it works — which, for a concrete word, is a computation.\n"
 "\n"
 "Both states of §1 are reachable. The empty word leaves the machine in §2; the\n"
-"one-letter word §3 flips it to §4. Prove that every state is reachable by handling\n"
+"one-symbol word §3 flips it to §4. Prove that every state is reachable by handling\n"
 "the two states separately."
 msgstr ""
 
@@ -2048,22 +2039,30 @@ msgstr ""
 #.     | .broken => .broken
 #.   start := .green
 #. ```
-#. §3: `broken`
-#. §4: `green`
-#. §5: `broken`
-#. §6: `green`
-#. §7: `broken`
+#. §3: `Unit`
+#. §4: `broken`
+#. §5: `green`
+#. §6: `broken`
+#. §7: `green`
 #. §8: `broken`
-#. §9: `generalizing`
+#. §9: `broken`
+#. §10: `broken`
+#. §11: `suffices key : P by tac`
+#. §12: `tac`
+#. §13: `key : P`
+#. §14: `P`
 #: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:10
 msgid "Here is a traffic-light controller. It cycles §0, one step per\n"
 "tick, and it has a fourth state called §1:\n"
 "\n"
 "§2\n"
 "\n"
+"Its input symbols carry no information: each is a tick, the single value of type §3, so a\n"
+"word is just a number of ticks.\n"
+"\n"
 "![The traffic-light controller: green, yellow and red in a cycle, and nothing leading into broken](images/light-automaton.svg)\n"
 "\n"
-"Nothing leads *into* §3. So the controller, started in §4, never breaks — no matter\n"
+"Nothing leads *into* §4. So the controller, started in §5, never breaks — no matter\n"
 "how long it runs.\n"
 "\n"
 "To prove it you cannot exhibit a witness, and you cannot try all the words. You need the first\n"
@@ -2073,23 +2072,26 @@ msgid "Here is a traffic-light controller. It cycles §0, one step per\n"
 "> Find a property that holds at the start and that one transition cannot destroy. Then no\n"
 "> number of transitions can destroy it either.\n"
 "\n"
-"Here the property is simply *not being §5*. It holds in §6. And one tick maps every\n"
-"non-§7 state to a non-§8 state. The induction turns those two facts into a\n"
+"Here the property is simply *not being §6*. It holds in §7. And one tick maps every\n"
+"non-§8 state to a non-§9 state. The induction turns those two facts into a\n"
 "statement about every run.\n"
 "\n"
-"As in Level 3 you will need the stronger, §9 form: the induction step runs the\n"
-"machine from a state that is not the one you started in."
+"As in Level 3, the statement about the start state is too weak to induct on: the induction\n"
+"step runs the machine from a state that is not the one you started in. So prove the stronger\n"
+"statement, about every state that is not §10. §11 lets you say how\n"
+"that statement gives the goal first: §12 proves the goal using §13, and what remains\n"
+"to prove is §14 itself."
 msgstr ""
 
 #. §0: `light_never_broken : lightDA.mtr lightDA.start xs ≠ Light.broken`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:45
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:51
 msgid "§0\n"
 "\n"
 "However long the traffic-light controller runs, it never enters its failure state."
 msgstr ""
 
 #. §0: `broken`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:52
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:58
 msgid "Show that the traffic-light controller never reaches §0, however many ticks it\n"
 "runs."
 msgstr ""
@@ -2101,7 +2103,7 @@ msgstr ""
 #. §4: `key`
 #. §5: `broken`
 #. §6: `key`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:56
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:62
 msgid "The statement about the start state is not strong enough to induct on: the induction\n"
 "step runs the machine from a state that is not §0. Prove the stronger statement about\n"
 "every state that is not §1, after first saying how it gives the goal:\n"
@@ -2115,7 +2117,7 @@ msgstr ""
 #. §0: `intro s ys`
 #. §1: `induction ys generalizing s`
 #. §2: `·`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:67
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:73
 msgid "Introduce the state and the word with §0, then induct on the word with\n"
 "§1, so that the induction hypothesis covers every state. Take the\n"
 "two cases in turn, each after a focus dot §2."
@@ -2125,14 +2127,14 @@ msgstr ""
 #. §1: `broken`
 #. §2: `intro h`
 #. §3: `rwa [Cslib.FLTS.mtr_nil_eq]`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:73
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:79
 msgid "No ticks have happened, so the machine is still in §0, which is not §1 by\n"
 "assumption. Introduce the assumption with §2, then §3\n"
 "rewrites the run away and finishes with it."
 msgstr ""
 
 #. §0: `intro h`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:79
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:85
 msgid "One tick, then the rest. Start by introducing the assumption with §0."
 msgstr ""
 
@@ -2140,7 +2142,7 @@ msgstr ""
 #. §1: `apply «{ih}»`
 #. §2: `broken`
 #. §3: `cases «{s}» <;> simp_all [lightDA]`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:80
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:86
 msgid "Write the run as one transition followed by the rest:\n"
 "§0. Then §1 leaves the\n"
 "obligation that the state after one tick is not §2, and\n"
@@ -2148,26 +2150,26 @@ msgid "Write the run as one transition followed by the rest:\n"
 msgstr ""
 
 #. §0: `show lightDA.mtr (lightDA.tr «{s}» «{u}») «{us}» ≠ Light.broken`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:85
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:91
 msgid "§0 makes the tick visible,\n"
 "because running a word from the front is a transition followed by the remaining run."
 msgstr ""
 
 #. §0: `broken`
 #. §1: `apply «{ih}»`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:88
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:94
 msgid "Now the induction hypothesis applies, provided the state after one tick is still not\n"
 "§0. §1 leaves exactly that obligation."
 msgstr ""
 
 #. §0: `cases «{s}»`
 #. §1: `cases «{s}» <;> simp_all [lightDA]`
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:91
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:97
 msgid "Check the four states one at a time: §0, and in each the transition is a\n"
 "concrete value. §1 does all four."
 msgstr ""
 
-#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:95
+#: Game/Levels/Behavior/L07_AStateYouNeverReach.lean:101
 msgid "The controller never breaks, and you proved it without examining a single run.\n"
 "\n"
 "What carried the argument was not anything about traffic lights. It was the pattern: a\n"
@@ -2196,7 +2198,6 @@ msgstr ""
 #.   | b :: bs => (if b then 1 else 0) + countOnes bs
 #. ```
 #. §2: `count`
-#. §3: `1`
 #: Game/Levels/Behavior/L08_TheMachineInsideTheProgram.lean:10
 msgid "Nobody writes a parity checker as an automaton. They write a loop:\n"
 "\n"
@@ -2207,7 +2208,7 @@ msgid "Nobody writes a parity checker as an automaton. They write a loop:\n"
 "§1\n"
 "\n"
 "This program has a state too — the variable §2 — but it is a natural number, not a bit.\n"
-"It remembers *how many* §3s it has seen, where the automaton remembers only *whether the\n"
+"It remembers *how many* 1s it has seen, where the automaton remembers only *whether the\n"
 "number is odd*. The automaton is an **abstraction** of the program: it throws away everything\n"
 "the answer does not depend on.\n"
 "\n"
@@ -2342,10 +2343,11 @@ msgstr ""
 #: Game/Levels/Behavior.lean:6
 msgid "Before you can say what a program *should* do, you need a way to say what it *does*.\n"
 "\n"
-"This world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**\n"
-"and **invariants**. We start with a deterministic automaton from CSlib, small enough to hold in\n"
-"your head. First you run it on a single input, then you prove properties that hold for every\n"
-"possible input. A second machine then brings properties that hold for every possible run.\n"
+"This world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**,\n"
+"**invariants** and **abstraction**. You start with a deterministic automaton from CSlib, small\n"
+"enough to hold in your head. First you run it on a single input, then you prove properties that\n"
+"hold for every possible input. Finally, a second machine shows how to prove that something can\n"
+"never happen, however long the machine runs.\n"
 "\n"
 "The first machine reads bits and tracks parity. It is a toy, but the move you make in this\n"
 "world is the one you will make for the rest of the game: replace “I ran it and it looked\n"
@@ -6340,14 +6342,14 @@ msgstr ""
 msgid "Most programmers test. This game is about the other thing you can do: **prove**.\n"
 "\n"
 "You will start by describing what a program *does* — states, transitions, runs — then learn to\n"
-"say what it *should* do, then prove that it does. The examples stay small on purpose; the\n"
-"arguments are the point, and the arguments are the ones that scale.\n"
+"say what it *should* do, then prove that it does. The examples stay small on purpose: the\n"
+"arguments are the point, and they are what carries over to larger programs.\n"
 "\n"
 "Along the way you will use [CSlib](https://github.com/leanprover/cslib), Lean's library of\n"
 "computer-science abstractions. You will work with automata and labelled transition systems,\n"
 "apply theorems to prove invariants, verify algorithm correctness, and explore simulation and\n"
 "refinement. Part of the lesson is *why* a library like that is worth having — twice in the core\n"
-"path you will get a theorem for nothing that would otherwise have cost you an induction.\n"
+"path you will get a theorem for free that would otherwise have cost you an induction.\n"
 "\n"
 "**The core path** is Worlds 1 to 4. **World 5 is optional**: it opens once you have met\n"
 "transition systems in World 3, and asks when one implementation may replace another.\n"
@@ -6380,7 +6382,7 @@ msgid "**Introduction to Program Verification**\n"
 msgstr ""
 
 #: Game.lean:63
-msgid "NNG"
+msgid "[Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)"
 msgstr ""
 
 #: Game.lean:64

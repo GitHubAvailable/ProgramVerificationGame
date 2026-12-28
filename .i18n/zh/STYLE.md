@@ -34,3 +34,13 @@ sentences freely.
   parentheses once, e.g. 字符串（word）.
 - "word" (a finite sequence of input symbols) is 字符串; 比特串 when the symbols are bits;
   the empty word is 空串. Never 词, which means a word of natural language.
+- Splitting a proof into cases is 分类讨论; one of the cases is a 情形.
+- Name the client's buttons as the client's Chinese interface does, e.g. “下一条提示”.
+
+## Numbers
+
+- Worlds are named with a digit after the word: 世界 1, 世界 1 到世界 4. Not 第一世界 or
+  第三世界, which also mean "the First World" and "the Third World".
+- Levels are positions, as in the game's header: 第 3 关.
+- Put a space between a digit and a Chinese character, but not before punctuation:
+  从世界 2 开始, 在世界 3，….

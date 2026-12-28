@@ -33,3 +33,4 @@ inventory,物品栏,the unlocked tactics/theorems/definitions panel
 word,字符串,"polysemous — also ordinary English (""in other words""); 比特串 when the symbols are bits; never 词; see STYLE.md"
 empty word,空串,
 focus dot,聚焦点,"the bullet · that focuses one goal"
+witness,实例,"the value that proves an existence claim, e.g. a word reaching a state"

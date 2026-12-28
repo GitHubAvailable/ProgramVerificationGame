@@ -22,6 +22,9 @@ def lightDA : Automata.DA Light Unit where
   start := .green
 ```
 
+Its input symbols carry no information: each is a tick, the single value of type `Unit`, so a
+word is just a number of ticks.
+
 ![The traffic-light controller: green, yellow and red in a cycle, and nothing leading into broken](images/light-automaton.svg)
 
 Nothing leads *into* `broken`. So the controller, started in `green`, never breaks — no matter
@@ -38,8 +41,11 @@ Here the property is simply *not being `broken`*. It holds in `green`. And one t
 non-`broken` state to a non-`broken` state. The induction turns those two facts into a
 statement about every run.
 
-As in Level 3 you will need the stronger, `generalizing` form: the induction step runs the
-machine from a state that is not the one you started in.
+As in Level 3, the statement about the start state is too weak to induct on: the induction
+step runs the machine from a state that is not the one you started in. So prove the stronger
+statement, about every state that is not `broken`. `suffices key : P by tac` lets you say how
+that statement gives the goal first: `tac` proves the goal using `key : P`, and what remains
+to prove is `P` itself.
 "
 
 /--

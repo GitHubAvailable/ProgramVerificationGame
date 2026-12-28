@@ -7,10 +7,11 @@ Introduction
 "
 Before you can say what a program *should* do, you need a way to say what it *does*.
 
-This world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**
-and **invariants**. We start with a deterministic automaton from CSlib, small enough to hold in
-your head. First you run it on a single input, then you prove properties that hold for every
-possible input. A second machine then brings properties that hold for every possible run.
+This world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**,
+**invariants** and **abstraction**. You start with a deterministic automaton from CSlib, small
+enough to hold in your head. First you run it on a single input, then you prove properties that
+hold for every possible input. Finally, a second machine shows how to prove that something can
+never happen, however long the machine runs.
 
 The first machine reads bits and tracks parity. It is a toy, but the move you make in this
 world is the one you will make for the rest of the game: replace “I ran it and it looked

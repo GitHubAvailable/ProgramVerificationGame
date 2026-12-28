@@ -9,14 +9,14 @@ Title "Every Starting State at Once"
 
 Introduction
 "
-Here is a claim that is not about one run but about *all* of them: **reading `11` always
+Here is a claim that is not about one run but about *all* of them: **reading 11 always
 brings the machine back where it started.**
 
 Two flips cancel. That is obvious from the picture, and it is obvious for each of the two
 states if you check them one at a time. The point of this level is that *checking them one at
 a time is a proof* — as long as there are finitely many of them, and you leave none out.
 
-`cases s` does exactly that: it splits the proof into one goal per constructor of `s`. Since
+`cases s` does exactly that: it splits the proof into one goal per constructor of its type. Since
 `s : Bool`, you get two goals, one with `s` replaced by `false` and one with `s` replaced by
 `true`. In each, everything is concrete again.
 
@@ -33,7 +33,7 @@ the case's tactics as unindented lines.
 /--
 `parity_two_ones : parityDA.mtr s [true, true] = s`
 
-Reading two `1`s returns the parity automaton to whichever state it started in.
+Reading two 1s returns the parity automaton to whichever state it started in.
 -/
 TheoremDoc parity_two_ones as "parity_two_ones" in "States & Transitions"
 

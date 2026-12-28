@@ -21,10 +21,11 @@ Accepts a xs  ↔  a.mtr a.start xs ∈ a.accept
 ```
 
 `parityAcc` is our machine with `accept = {true}`, so the words it accepts should be exactly
-the words with an odd number of `1`s. Prove it.
+the words with an odd number of 1s. Prove it.
 
-This is the first statement in the game about an *infinite set* — the language — rather than
-about a single run. The proof, though, is short, because you already did the work: unfolding
+The set of words a machine accepts is its **language**, and this is the first statement in
+the game about such an *infinite set* rather than about a single run. The proof, though, is
+short, because you already did the work: unfolding
 the acceptance condition turns the goal into `parity_correct`.
 "
 
@@ -41,7 +42,7 @@ Statement parity_language (xs : List Bool) :
     Acceptor.Accepts parityAcc xs ↔ oddOnes xs = true := by
   Hint "Unfold the acceptance condition and the machine:
   `simp [Cslib.Automata.Acceptor.Accepts, parityAcc]`. Membership in the one-element set
-  `{true}` is just an equation, so simp will clear that away too."
+  `\{true}` is just an equation, so `simp` will clear that away too."
   simp [Cslib.Automata.Acceptor.Accepts, parityAcc]
   Hint "What remains is `parityDA.mtr parityDA.start {xs} = oddOnes {xs}` — the theorem you
   proved one level ago."

@@ -27,7 +27,7 @@ def countOnes : List Bool → ℕ
 ```
 
 This program has a state too — the variable `count` — but it is a natural number, not a bit.
-It remembers *how many* `1`s it has seen, where the automaton remembers only *whether the
+It remembers *how many* 1s it has seen, where the automaton remembers only *whether the
 number is odd*. The automaton is an **abstraction** of the program: it throws away everything
 the answer does not depend on.
 
