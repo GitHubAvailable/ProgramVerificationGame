@@ -172,6 +172,9 @@ changed strings in the same commit that changes them.
 Only player-facing text is translated. Code, identifiers, and all repository documentation
 stay in English.
 
+Notes for writing the English text are in `.i18n/en/STYLE.md`, and the Chinese translation
+follows `.i18n/zh/STYLE.md`.
+
 ### Authoring constraints worth knowing
 
 Every tactic and theorem a reference proof types must be declared visibly in the level
