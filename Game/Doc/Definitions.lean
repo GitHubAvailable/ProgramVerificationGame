@@ -239,8 +239,8 @@ DefinitionDoc Max.max as "max" in "Specifications"
 /-! ## World 2: contracts of ordinary functions -/
 
 /--
-`clamp lo hi x` forces `x` into the range `[lo, hi]`: it returns `lo` if `x` is below the
-range, `hi` if above, and `x` otherwise. Its contract only makes sense when `lo ≤ hi`.
+`clamp lo hi x` forces `x` into the range from `lo` to `hi`, both included: it returns `lo`
+if `x` is below the range, `hi` if above, and `x` otherwise. Its contract only makes sense when `lo ≤ hi`.
 -/
 DefinitionDoc clamp as "clamp" in "Specifications"
 

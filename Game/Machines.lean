@@ -92,8 +92,8 @@ both arguments. -/
 def IsUpperBound (f : Int → Int → Int) : Prop :=
   ∀ a b, a ≤ f a b ∧ b ≤ f a b
 
-/-- Force `x` into the range `[lo, hi]`. The contract it is supposed to satisfy only makes
-sense when `lo ≤ hi`, which is World 2's lesson about preconditions. -/
+/-- Force `x` into the range from `lo` to `hi`, both included. The contract it is supposed to
+satisfy only makes sense when `lo ≤ hi`, which is World 2's lesson about preconditions. -/
 def clamp (lo hi x : Int) : Int :=
   if x < lo then lo else if hi < x then hi else x
 

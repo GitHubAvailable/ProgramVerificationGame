@@ -19,7 +19,8 @@ P x → Q x (f x)
 that is: if the input satisfies the **precondition** `P`, then the input and the output
 together satisfy the **postcondition** `Q`. A specification of this shape is a **contract**.
 
-Here is the function. `clamp lo hi x` forces `x` into the range from `lo` to `hi`:
+Here is the function. `clamp lo hi x` forces `x` into the range from `lo` to `hi`, both
+included:
 
 ```
 def clamp (lo hi x : Int) : Int :=
