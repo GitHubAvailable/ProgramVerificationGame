@@ -20,12 +20,16 @@ def oddOnes : List Bool → Bool
   | b :: bs => xor b (oddOnes bs)
 ```
 
+Here `[]` is the empty word, and `b :: bs` is the word whose first symbol is `b`, followed by
+the word `bs`.
+
 These are two very different objects. One steps through the word carrying a state; the other
 recurses on the word's structure. One is how the program runs, the other is what the program
 means. Your job is to prove they agree — for every word, not for the examples you tried in
 Level 1.
 
-Two facts describe how the machine runs, and they are all you need:
+Two facts describe how the machine runs, and they are all you need. The first holds for every
+machine, written `flts` here:
 
 ```
 Cslib.FLTS.mtr_nil_eq : flts.mtr s [] = s
@@ -84,9 +88,9 @@ You proved an **operational** description (step through the word, carrying a sta
 **denotational** one (recurse on the word's structure) describe the same function — for every
 input, not for a handful of examples you tried.
 
-Notice what carried the proof: you never unfolded `mtr` into a `foldl`. You used the two
+Notice what carried the proof: you never unfolded the definition of `mtr`. You used the two
 equations that describe how a machine runs — nothing on the empty word, one transition on a
-cons — and the rest was algebra. That is what makes this argument reusable.
+nonempty word — and the rest was algebra. That is what makes this argument reusable.
 
 Specialising `s` to `parityDA.start` now gives the correctness of the machine itself.
 "

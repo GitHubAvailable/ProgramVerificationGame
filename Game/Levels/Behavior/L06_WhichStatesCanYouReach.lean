@@ -16,7 +16,7 @@ them on paper: by producing the thing. `use xs` supplies the word, and then Lean
 check that it works — which, for a concrete word, is a computation.
 
 Both states of `parityDA` are reachable. The empty word leaves the machine in `false`; the
-one-letter word `[true]` flips it to `true`. Prove that every state is reachable by handling
+one-symbol word `[true]` flips it to `true`. Prove that every state is reachable by handling
 the two states separately.
 "
 
