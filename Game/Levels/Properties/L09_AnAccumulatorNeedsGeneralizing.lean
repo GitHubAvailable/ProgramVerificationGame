@@ -20,9 +20,10 @@ def totalTR : List ℕ → ℕ → ℕ
 
 Prove they agree: `totalTR xs 0 = total xs`.
 
-Try it directly and the induction fails, for exactly the reason World 1's `parity_mtr` failed.
-The recursive call is `totalTR xs (acc + x)`, not `totalTR xs 0`, so an induction hypothesis
-about the accumulator `0` is useless — you need one about *every* accumulator.
+Try it directly and the induction fails, for the same reason World 1 had to prove `parity_mtr`
+for every starting state. The recursive call is `totalTR xs (acc + x)`, not `totalTR xs 0`, so
+an induction hypothesis about the accumulator `0` is useless — you need one about *every*
+accumulator.
 
 So prove the general statement first:
 
@@ -71,9 +72,9 @@ Conclusion
 "
 The loop and the recursion agree, for every list.
 
-This is **functional equivalence**, and it is the first time in the game two different programs
-have been compared rather than one program compared with a specification. It is the question
-World 5 is entirely about, in settings where the two programs do not even have the same type.
+This is **functional equivalence**: two programs that compute the same function. You met a
+version of it in World 1, where a machine agreed with a recursive function. World 5 is entirely
+about this question, in settings where the two programs do not even have the same type.
 
 The technique is worth naming, because you have now used it three times: in World 1 for the
 automaton's starting state, in World 1 again for the traffic light, and here for an

@@ -57,10 +57,10 @@ Conclusion
 "
 The same theorem, a system it was never written for, and no new induction.
 
-This is the first of the game's two demonstrations that a library earns its keep. The saving
-is not the handful of lines you did not type. It is that `mtrInv_of_trInv` is stated for an
-arbitrary `LTS` and an arbitrary predicate, so the next system you model — and the one after
-that — gets its safety proof by the same two steps, forever.
+This is where a library earns its keep. The saving is not the handful of lines you did not type.
+It is that `mtrInv_of_trInv` is stated for an arbitrary `LTS` and an arbitrary predicate, so the
+next system you model — and the one after that — gets its safety proof by the same two steps,
+forever.
 
 Compare that with Level 3, where the induction was yours and would have to be written again
 here. Same result, same difficulty of the interesting part, and a difference that compounds.
