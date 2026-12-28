@@ -3198,9 +3198,9 @@ msgid "Reversing a list does not change its sum. Obvious, and not provable by si
 "so the induction step turns the goal into a statement about a concatenation, and\n"
 "§4 is exactly the tool for those.\n"
 "\n"
-"This is the first time in the game that a previous result is load-bearing rather than\n"
-"decorative. It will not be the last: the rest of this world, and all of World 4, is built this\n"
-"way."
+"In World 1 you specialized a general theorem to the case you wanted. Here an earlier result\n"
+"is used as a step inside a new induction. The rest of this world, and all of World 4, is built\n"
+"this way."
 msgstr ""
 
 #. §0: `total_reverse : total xs.reverse = total xs`
@@ -3289,9 +3289,10 @@ msgstr ""
 #. §6: `refl`
 #. §7: `stepL`
 #. §8: `refl`
+#. §9: `induction`
 #: Game/Levels/Properties/L03_SafetyTheHardWay.lean:10
-msgid "Back to state. Here is the question every safety argument has to answer: *the account never\n"
-"goes overdrawn, no matter which sequence of operations a customer performs.* There are\n"
+msgid "Back to state. Here is the kind of claim every safety argument makes: *the account never goes\n"
+"overdrawn, no matter which sequence of operations a customer performs.* There are\n"
 "infinitely many such sequences, so you cannot check them.\n"
 "\n"
 "The account is modelled as a §0 — a labelled transition system. Unlike World 1's\n"
@@ -3308,18 +3309,19 @@ msgid "Back to state. Here is the question every safety argument has to answer: 
 "\n"
 "Prove the safety property by inducting directly on that execution. This is the honest,\n"
 "from-first-principles version, and it is the same argument you made for the traffic light in\n"
-"World 1 — strengthened statement and all. The next level does it again with a library theorem,\n"
-"and the contrast is the point."
+"World 1. This time §9 states the stronger statement for you: the induction hypothesis\n"
+"is about every starting state with a non-negative balance. The next level does it again with a\n"
+"library theorem, and the contrast is the point."
 msgstr ""
 
 #. §0: `account_safe_by_hand : 0 ≤ s₀ → account.MTr s₀ ops s → 0 ≤ s`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:39
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:40
 msgid "§0\n"
 "\n"
 "The account stays in credit — proved by induction over the execution, with no library help."
 msgstr ""
 
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:46
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:47
 msgid "Prove directly, by induction on the execution, that an account starting in credit never\n"
 "becomes overdrawn."
 msgstr ""
@@ -3329,7 +3331,7 @@ msgstr ""
 #. §2: `refl`
 #. §3: `stepL`
 #. §4: `·`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:50
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:51
 msgid "Induct on the execution itself: §0. Lean will carry §1 along,\n"
 "re-stating it about whichever state the current case begins in.\n"
 "\n"
@@ -3338,7 +3340,7 @@ msgid "Induct on the execution itself: §0. Lean will carry §1 along,\n"
 msgstr ""
 
 #. §0: `«{h₀}»`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:57
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:58
 msgid "No steps were taken, so the final balance is the initial one, and that is §0."
 msgstr ""
 
@@ -3348,7 +3350,7 @@ msgstr ""
 #. §3: `«{ih}»`
 #. §4: `0 ≤ «{s2}»`
 #. §5: `apply «{ih}»`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:60
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:61
 msgid "One transition from §0 to §1, then an execution from §2. The induction\n"
 "hypothesis §3 handles the rest, provided you can show §4. §5 leaves\n"
 "exactly that."
@@ -3357,7 +3359,7 @@ msgstr ""
 #. §0: `apply «{ih}»`
 #. §1: `«{htr}»`
 #. §2: `cases «{μ}» <;> simp [account] at «{htr}» <;> omega`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:63
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:64
 msgid "After §0, split on the operation and turn §1 into an\n"
 "equation: §2."
 msgstr ""
@@ -3365,14 +3367,14 @@ msgstr ""
 #. §0: `«{μ}»`
 #. §1: `«{htr}»`
 #. §2: `cases «{μ}» <;> simp [account] at «{htr}» <;> omega`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:66
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:67
 msgid "Now split on which operation §0 was, turn the abstract transition §1 into a\n"
 "concrete equation, and let arithmetic finish:\n"
 "§2."
 msgstr ""
 
 #. §0: `MTr`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:71
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:72
 msgid "Proved — and notice how little of that proof was about bank accounts.\n"
 "\n"
 "The induction on §0, the base case, the appeal to the induction hypothesis: none of it\n"
@@ -3395,9 +3397,9 @@ msgstr ""
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:10
 msgid "Same theorem as the last level. Different proof.\n"
 "\n"
-"That is the proof you just wrote by hand. You would write it again for the next system, and\n"
-"again for the next property, and it would be the same proof every time. CSlib has already\n"
-"written it, once and for all:\n"
+"The proof you just wrote by hand would have to be written again for the next system, and again\n"
+"for the next property, and it would be the same proof every time. CSlib has already written\n"
+"it, once and for all:\n"
 "\n"
 "§0\n"
 "\n"
@@ -3465,16 +3467,13 @@ msgid "A withdrawal. Here §0 gives you two facts: the withdrawal was\n"
 msgstr ""
 
 #. §0: `LTS.mtrInv_of_trInv`
-#. §1: `LTS`
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:62
 msgid "You proved a property of *every* finite execution of the system, and the only thing you\n"
 "checked by hand was what one deposit and one withdrawal do.\n"
 "\n"
 "This is the first of the game's two clear wins from CSlib. The induction over executions is\n"
 "not hard, but it is the same induction every time, for every system and every invariant. It\n"
-"lives in §0 so that you never write it again — and because it is stated for\n"
-"an arbitrary §1 and an arbitrary predicate, it applies to the next system you model without\n"
-"any changes.\n"
+"lives in §0 so that you never write it again.\n"
 "\n"
 "Keep the shape in mind: **find the invariant, prove it survives one step, inherit the rest.**"
 msgstr ""
@@ -3546,10 +3545,10 @@ msgstr ""
 #: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:56
 msgid "The same theorem, a system it was never written for, and no new induction.\n"
 "\n"
-"This is the first of the game's two demonstrations that a library earns its keep. The saving\n"
-"is not the handful of lines you did not type. It is that §0 is stated for an\n"
-"arbitrary §1 and an arbitrary predicate, so the next system you model — and the one after\n"
-"that — gets its safety proof by the same two steps, forever.\n"
+"This is where a library earns its keep. The saving is not the handful of lines you did not type.\n"
+"It is that §0 is stated for an arbitrary §1 and an arbitrary predicate, so the\n"
+"next system you model — and the one after that — gets its safety proof by the same two steps,\n"
+"forever.\n"
 "\n"
 "Compare that with Level 3, where the induction was yours and would have to be written again\n"
 "here. Same result, same difficulty of the interesting part, and a difference that compounds."
@@ -3669,7 +3668,7 @@ msgid "Now the goal is arithmetic about the components of §0. §1 exposes them 
 msgstr ""
 
 #: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:87
-msgid "The mirror image."
+msgid "The mirror image: the same four steps, with the buckets swapped."
 msgstr ""
 
 #. §0: `p.1 ≤ 5`
@@ -4045,9 +4044,10 @@ msgid "Two programs, one answer. §0 recurses and adds on the way back out; §1 
 "\n"
 "Prove they agree: §3.\n"
 "\n"
-"Try it directly and the induction fails, for exactly the reason World 1's §4 failed.\n"
-"The recursive call is §5, not §6, so an induction hypothesis\n"
-"about the accumulator §7 is useless — you need one about *every* accumulator.\n"
+"Try it directly and the induction fails, for the same reason World 1 had to prove §4\n"
+"for every starting state. The recursive call is §5, not §6, so\n"
+"an induction hypothesis about the accumulator §7 is useless — you need one about *every*\n"
+"accumulator.\n"
 "\n"
 "So prove the general statement first:\n"
 "\n"
@@ -4059,18 +4059,18 @@ msgid "Two programs, one answer. §0 recurses and adds on the way back out; §1 
 msgstr ""
 
 #. §0: `totalTR_eq : totalTR xs 0 = total xs`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:38
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:39
 msgid "§0\n"
 "\n"
 "The accumulator version of the sum computes the same answer as the recursive one."
 msgstr ""
 
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:45
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:46
 msgid "Prove that the accumulator version of the sum agrees with the recursive one."
 msgstr ""
 
 #. §0: `suffices key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys by simpa using key xs 0`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:47
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:48
 msgid "State the general version, for every list and every accumulator, and first say how\n"
 "it gives the case you want:\n"
 "\n"
@@ -4080,7 +4080,7 @@ msgstr ""
 #. §0: `intro ys`
 #. §1: `induction ys`
 #. §2: `·`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:53
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:54
 msgid "Introduce the list, then induct on it. The accumulator must stay quantified, so do\n"
 "not introduce it before the induction: §0, then §1. Take the two cases in\n"
 "turn, each after a focus dot §2."
@@ -4088,7 +4088,7 @@ msgstr ""
 
 #. §0: `intro acc`
 #. §1: `simp [totalTR, total]`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:59
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:60
 msgid "Both sides are the accumulator: §0 and §1."
 msgstr ""
 
@@ -4097,18 +4097,18 @@ msgstr ""
 #. §2: `intro acc`
 #. §3: `simp [totalTR, total, «{ih}»]`
 #. §4: `omega`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:63
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:64
 msgid "Now introduce the accumulator for *this* case, unfold one step of each function,\n"
 "and rewrite with §0 — which applies at the new accumulator §1, not at the old\n"
 "one. §2, then §3, then §4 for the bracketing."
 msgstr ""
 
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:70
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:71
 msgid "The loop and the recursion agree, for every list.\n"
 "\n"
-"This is **functional equivalence**, and it is the first time in the game two different programs\n"
-"have been compared rather than one program compared with a specification. It is the question\n"
-"World 5 is entirely about, in settings where the two programs do not even have the same type.\n"
+"This is **functional equivalence**: two programs that compute the same function. You met a\n"
+"version of it in World 1, where a machine agreed with a recursive function. World 5 is entirely\n"
+"about this question, in settings where the two programs do not even have the same type.\n"
 "\n"
 "The technique is worth naming, because you have now used it three times: in World 1 for the\n"
 "automaton's starting state, in World 1 again for the traffic light, and here for an\n"
@@ -4210,8 +4210,9 @@ msgid "Worlds 1 and 2 gave you one model and one contract at a time. This world 
 "The central idea is the **invariant**: a property that holds at the start and survives every\n"
 "single step, and therefore holds forever. Stated that way it is a theorem about transition\n"
 "systems in general, not about your program — which means somebody can prove it once and\n"
-"everybody can use it. CSlib has, and you will prove the same safety property twice, once by\n"
-"hand and once by appealing to it, so that the difference is visible rather than asserted.\n"
+"everybody can use it. CSlib has done exactly that, and you will prove the same safety\n"
+"property twice, once by hand and once by appealing to it, so that the difference is visible\n"
+"rather than asserted.\n"
 "\n"
 "You will also meet the other kinds of reuse: a helper lemma factored out because the larger\n"
 "argument needs it, an invariant of a data structure rather than of a machine, and an\n"

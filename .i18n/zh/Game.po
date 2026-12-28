@@ -784,8 +784,7 @@ msgstr "§0 表示存在一条从 §1 到 §2 的有限执行，所走的标号�
 #: Game/Doc/Definitions.lean:110
 msgid "§0 says §1 is preserved by *one* transition: whenever §2 holds before a step, it\n"
 "holds after it. This is the only thing you ever have to check by hand."
-msgstr "§0 表示 §1 在*一次*转移下得以保持：只要 §2 在某一步之前成立，\n"
-"在这一步之后它也成立。这是你唯一需要手工验证的东西。"
+msgstr "§0 表示 §1 在一次转移之后仍然成立：只要 §2 在某一步之前成立，这一步之后它也成立。这是你唯一需要手工检查的部分。"
 
 #. §0: `lts.MTrInv p`
 #. §1: `p`
@@ -794,8 +793,7 @@ msgstr "§0 表示 §1 在*一次*转移下得以保持：只要 §2 在某一�
 #: Game/Doc/Definitions.lean:116
 msgid "§0 says §1 is preserved by *entire executions* of any length. §2 implies it,\n"
 "which is the point of §3."
-msgstr "§0 表示 §1 在*任意长度的整条执行*下得以保持。§2 蕴涵它，\n"
-"而这正是 §3 的用意所在。"
+msgstr "§0 表示 §1 在任意长度的整个执行之后都仍然成立。§2 可以推出它，这正是 §3 的作用。"
 
 #. §0: `ℤ`
 #. §1: `Op.deposit n`
@@ -805,14 +803,13 @@ msgstr "§0 表示 §1 在*任意长度的整条执行*下得以保持。§2 蕴
 msgid "The bank-account transition system of World 3. States are balances (§0), labels are\n"
 "operations: §1 always steps, §2 steps only when the balance covers\n"
 "§3."
-msgstr "第 3 世界的银行账户转移系统。状态是余额（§0），标号是操作：\n"
-"§1 总能走一步，而 §2 只有在余额足以支付 §3 时才走得了。"
+msgstr "世界 3 的银行账户转移系统。状态是余额（§0），标号是操作：§1 总能执行一步，§2 只有在余额足以支付 §3 时才能执行。"
 
 #. §0: `Op.deposit n`
 #. §1: `Op.withdraw n`
 #: Game/Doc/Definitions.lean:129
 msgid "The operations a bank account accepts: §0 and §1."
-msgstr "银行账户接受的操作：§0 与 §1。"
+msgstr "银行账户接受的操作：§0 和 §1。"
 
 #. §0: `Cslib.Algorithms.Lean.TimeM T α`
 #. §1: `ret : α`
@@ -1040,9 +1037,7 @@ msgstr "§0 是一个自然数列表的和，从表头开始递归定义。"
 msgid "§0 is the same sum computed the way a loop computes it: carry a running\n"
 "accumulator and return it at the end. Proving it agrees with §1 is World 3's exercise in\n"
 "generalising an induction hypothesis."
-msgstr "§0 用循环的算法算同一个和：带着一个累加器往前走，\n"
-"最后把它返回。证明它与 §1 一致，是第三世界里\n"
-"推广归纳假设的练习。"
+msgstr "§0 用循环的方式计算同样的和：带着一个累加器边走边加，最后返回它。证明它与 §1 一致，是世界 3 中关于推广归纳假设的练习。"
 
 #. §0: `enter`
 #. §1: `leave`
@@ -1050,32 +1045,28 @@ msgstr "§0 用循环的算法算同一个和：带着一个累加器往前走�
 #: Game/Doc/Definitions.lean:280
 msgid "The two operations of World 3's room: §0 and §1. A §2 label records which\n"
 "happened."
-msgstr "第三世界那个房间的两种操作：§0 与 §1。一个 §2 标号记录\n"
-"发生的是哪一种。"
+msgstr "世界 3 中房间的两种操作：§0 和 §1。§2 标号记录发生的是哪一种。"
 
 #. §0: `room`
 #. §1: `LTS.mtrInv_of_trInv`
 #: Game/Doc/Definitions.lean:286
 msgid "§0 is a transition system over a room's occupancy, with a capacity of ten. It exists to\n"
 "show that §1 applies unchanged to a system it was not written for."
-msgstr "§0 是一个以房间人数为状态的转移系统，容量为十。它的作用是\n"
-"表明 §1 可以原封不动地用在一个并非为它而写的系统上。"
+msgstr "§0 是以房间人数为状态的转移系统，容量为十。它用来说明 §1 可以原样用在一个并非为它而写的系统上。"
 
 #. §0: `Move`
 #. §1: `toA`
 #. §2: `toB`
 #: Game/Doc/Definitions.lean:292
 msgid "A §0 takes one token from one bucket and puts it in the other: §1 or §2."
-msgstr "一次 §0 把一枚令牌从一个桶取出放进另一个桶：§1 或 §2。"
+msgstr "一次 §0 从一个桶取出一枚筹码，放进另一个桶：§1 或 §2。"
 
 #. §0: `tokens`
 #: Game/Doc/Definitions.lean:297
 msgid "§0 is a transition system over a pair of bucket contents. Nothing in its transition\n"
 "relation mentions the total, so conservation of the total is something to be proved — and it\n"
 "is the strengthening that makes the bound on one bucket inductive."
-msgstr "§0 是一个以两个桶的存量构成的序对为状态的转移系统。它的转移关系里\n"
-"完全没有提到总量，所以总量守恒是需要被证明的事——而它正是让\n"
-"单个桶的上界变成归纳式的那个加强。"
+msgstr "§0 是以两个桶中筹码数构成的序对为状态的转移系统。它的转移关系没有提到总数，所以总数守恒是需要证明的事实，而这正是让单个桶的上界具有归纳性的加强。"
 
 #. §0: `ins a xs`
 #. §1: `a`
@@ -1084,8 +1075,7 @@ msgstr "§0 是一个以两个桶的存量构成的序对为状态的转移系�
 #: Game/Doc/Definitions.lean:304
 msgid "§0 inserts §1 into §2 in front of the first element it does not exceed. If §3 is\n"
 "sorted then so is the result, which is the data-structure invariant of World 3."
-msgstr "§0 把 §1 插入 §2 中第一个不小于它的元素之前。若 §3 已\n"
-"排好序，结果也排好序，这就是第三世界的数据结构不变式。"
+msgstr "§0 把 §1 插入 §2 中第一个不小于它的元素之前。如果 §3 排好序，结果也排好序，这就是世界 3 的数据结构不变式。"
 
 #. §0: `isort`
 #: Game/Doc/Definitions.lean:310
@@ -1323,9 +1313,7 @@ msgid "§0\n"
 "you the statement about all finite executions, with no induction on your side."
 msgstr "§0\n"
 "\n"
-"**那条可复用的安全性定理。** 如果 §1 能挺过一次转移，它就能挺过任意长度的执行。\n"
-"你只需证明单步的情形——一个有限而具体的义务——CSlib 就把关于一切有限执行的结论\n"
-"交给你，归纳一步也不用你做。"
+"**可复用的安全性定理。**如果 §1 在一次转移之后仍然成立，它在任意长度的执行之后也成立。你只需证明单步的情形，这是一个有限而具体的目标，CSlib 会给出关于所有有限执行的结论，你不用做任何归纳。"
 
 #. §0: `TimeM.isMonadHom_pure_ret : IsMonadHom (TimeM T) Id (fun x => pure x.ret)`
 #: Game/Doc/Theorems.lean:74
@@ -3588,7 +3576,7 @@ msgstr "你已经能描述程序做了什么。本世界讲的是如何说清它
 
 #: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:8
 msgid "A Proof That Covers Every List"
-msgstr "一个覆盖每个列表的证明"
+msgstr "覆盖所有列表的证明"
 
 #. §0: ```
 #. def total : List ℕ → ℕ
@@ -3618,18 +3606,15 @@ msgid "World 2 proved contracts of functions that look at their input once. This
 "\n"
 "Nothing here needs §6: the statement quantifies over §7, but §8 never changes\n"
 "as the recursion proceeds."
-msgstr "第二世界证明的是只看输入一次的函数的契约。本世界讲的是由递归定义的函数，\n"
-"以及顺着它们的形状走的证明。\n"
+msgstr "世界 2 证明的契约，针对的是只看一次输入的函数。本世界讲的是递归定义的函数，以及顺着它们的结构进行的证明。\n"
 "\n"
 "§0\n"
 "\n"
-"这是一个关于它的事实，而任何有限多的例子都确立不了它：**把一次拼接求和，\n"
-"与把各段分别求和再相加，结果相同。**\n"
+"下面这个事实，任何有限多个例子都无法确立：**对拼接后的列表求和，等于分别求和再相加。**\n"
 "\n"
-"证明是对第一个列表做归纳，而它之所以行得通，是因为 §1 递归的方式与 §2 相同。\n"
-"在 §3 上两边都塌缩。在 §4 上两边都剥下一个 §5，剩下的就是归纳假设。\n"
+"证明是对第一个列表做归纳。它之所以可行，是因为 §1 和 §2 的递归方式相同。在 §3 上，两边都直接化简。在 §4 上，两边都剥出一个 §5，剩下的就是归纳假设。\n"
 "\n"
-"这里不需要 §6：陈述对 §7 做了全称量化，但随着递归推进 §8 从不改变。"
+"这里不需要 §6：命题对 §7 是任意的，但在递归过程中 §8 始终不变。"
 
 #. §0: `total_append : total (xs ++ ys) = total xs + total ys`
 #: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:32
@@ -3638,12 +3623,12 @@ msgid "§0\n"
 "The sum of a concatenation is the sum of the parts."
 msgstr "§0\n"
 "\n"
-"一次拼接的和，就是各段的和。"
+"拼接后列表的和，等于各部分的和相加。"
 
 #: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:39
 msgid "Prove that summing a concatenation gives the same answer as summing each part and\n"
 "adding."
-msgstr "证明把一次拼接求和，与把每段分别求和再相加，给出相同的答案。"
+msgstr "证明对拼接后的列表求和，等于分别求和再相加。"
 
 #. §0: `induction «{xs}»`
 #. §1: `head :: tail`
@@ -3660,7 +3645,7 @@ msgstr "对第一个列表做归纳：§0。它会留下两个目标：空列表
 #: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:47
 msgid "Appending to the empty list changes nothing, and §0.\n"
 "§1 does both."
-msgstr "拼到空列表上什么也不改变，而 §0。§1 把两件事一起做了。"
+msgstr "拼接空列表不改变任何东西，而且 §0。§1 会把这两件事一起处理。"
 
 #. §0: `total`
 #. §1: `simp [total, «{ih}»]`
@@ -3670,8 +3655,7 @@ msgstr "拼到空列表上什么也不改变，而 §0。§1 把两件事一起�
 msgid "Unfold §0 on both sides — §1 also rewrites with the induction\n"
 "hypothesis §2 — and then the two sides differ only in how the additions are\n"
 "bracketed, which §3 settles."
-msgstr "把两边的 §0 都展开——§1 同时还用归纳假设 §2 改写——\n"
-"之后两边就只差加法如何加括号了，而 §3 了结它。"
+msgstr "展开两边的 §0（§1 还会用归纳假设 §2 改写），之后两边只差加法的括号位置，由 §3 解决。"
 
 #: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:57
 msgid "One theorem, every pair of lists.\n"
@@ -3682,16 +3666,13 @@ msgid "One theorem, every pair of lists.\n"
 "induction will not close, the usual reason is that it is inducting on the wrong thing, or\n"
 "that the statement is too weak to feed itself — a problem you will meet twice more in this\n"
 "world."
-msgstr "一个定理，覆盖每一对列表。\n"
+msgstr "一个定理，覆盖所有列表对。\n"
 "\n"
-"留意归纳*为什么*行得通：证明顺着函数的递归走。这是普遍的规律。按列表分情形定义的\n"
-"函数，用对列表的归纳来证明正确；按数分情形定义的，就用对数的归纳。当一个归纳证明\n"
-"收不了口时，通常的原因是它归纳错了对象，或者陈述太弱以至于喂不饱自己——\n"
-"这个问题你在本世界还会再遇到两次。"
+"注意归纳为什么可行：证明顺着函数的递归走。这是普遍的规律。按列表分情形定义的函数，用对列表的归纳来证明；按自然数分情形定义的函数，用对自然数的归纳来证明。如果一个归纳证明完成不了，通常是因为归纳的对象选错了，或者命题太弱，归纳假设不够用。这个问题你在本世界还会遇到两次。"
 
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:8
 msgid "A Lemma Worth Factoring Out"
-msgstr "一条值得提取出来的引理"
+msgstr "值得提取的引理"
 
 #. §0: `total`
 #. §1: `reverse`
@@ -3711,20 +3692,18 @@ msgid "Reversing a list does not change its sum. Obvious, and not provable by si
 "so the induction step turns the goal into a statement about a concatenation, and\n"
 "§4 is exactly the tool for those.\n"
 "\n"
-"This is the first time in the game that a previous result is load-bearing rather than\n"
-"decorative. It will not be the last: the rest of this world, and all of World 4, is built this\n"
-"way."
-msgstr "反转一个列表不改变它的和。显然，而且不是靠展开什么就能证明的——\n"
-"§0 从前端递归，而 §1 把前端挪到后面。\n"
+"In World 1 you specialized a general theorem to the case you wanted. Here an earlier result\n"
+"is used as a step inside a new induction. The rest of this world, and all of World 4, is built\n"
+"this way."
+msgstr "反转列表不改变它的和。这很显然，却不能靠简单地展开定义来证明：§0 从前往后递归，而 §1 把前面的元素放到后面。\n"
 "\n"
-"让它行得通的是你刚证过的那个定理。§2 说\n"
+"让证明可行的，是你刚刚证明的定理。§2 说\n"
 "\n"
 "§3\n"
 "\n"
-"于是归纳步骤把目标变成一个关于拼接的陈述，而 §4 正是对付那类陈述的工具。\n"
+"于是归纳步骤把目标变成关于拼接的命题，而 §4 正是处理这类命题的工具。\n"
 "\n"
-"这是游戏里第一次让先前的结果承重而不只是点缀。它不会是最后一次：本世界余下的部分，\n"
-"以及整个第四世界，都是这样搭起来的。"
+"在世界 1，你把一个一般的定理特化到想要的情形。这里则是把先前的结果用作新归纳中的一步。本世界余下的部分，以及整个世界 4，都是这样构建的。"
 
 #. §0: `total_reverse : total xs.reverse = total xs`
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:29
@@ -3738,7 +3717,7 @@ msgstr "§0\n"
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:36
 msgid "Prove that reversing a list does not change its sum, using the concatenation lemma from\n"
 "the previous level."
-msgstr "用上一关的拼接引理，证明反转一个列表不改变它的和。"
+msgstr "利用上一关关于拼接的引理，证明反转列表不改变它的和。"
 
 #. §0: `«{xs}»`
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:39
@@ -3751,7 +3730,7 @@ msgstr "对 §0 做归纳。"
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:42
 msgid "The reverse of the empty list is itself, so both sides are §0. §1 closes\n"
 "it."
-msgstr "空列表的反转就是它自己，所以两边都是 §0。§1 关掉它。"
+msgstr "空列表反转后还是它自己，所以两边都是 §0。§1 即可完成。"
 
 #. §0: `List.reverse_cons`
 #. §1: `total_append`
@@ -3761,8 +3740,7 @@ msgstr "空列表的反转就是它自己，所以两边都是 §0。§1 关掉�
 msgid "§0 turns the reversed list into a concatenation, §1\n"
 "splits the sum over it, and §2 handles the reversed tail:\n"
 "§3."
-msgstr "§0 把反转后的列表变成一次拼接，§1 把和沿着它拆开，\n"
-"而 §2 处理反转后的尾部：§3。"
+msgstr "§0 把反转后的列表变成一次拼接，§1 把和拆到拼接的两部分上，§2 处理反转后的尾部：§3。"
 
 #. §0: `total`
 #. §1: `simp [total]`
@@ -3779,8 +3757,7 @@ msgstr "改写之后，用 §1 在单元素列表上展开 §0，最后用 §2 �
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:52
 msgid "What is left is §0. Unfold §1 on the\n"
 "singleton with §2 and finish with §3."
-msgstr "剩下的是 §0。用 §2 把单元素列表上的 §1 展开，\n"
-"再用 §3 收尾。"
+msgstr "剩下的是 §0。用 §2 展开单元素列表上的 §1，再用 §3 完成。"
 
 #. §0: `total_append`
 #. §1: `total`
@@ -3796,18 +3773,15 @@ msgid "Two levels, two theorems, and the second needed the first.\n"
 "\n"
 "Choosing lemmas by shape rather than by interest is the skill. A good one is stated in terms\n"
 "of the operations your proofs actually produce."
-msgstr "两关，两个定理，而第二个用上了第一个。\n"
+msgstr "两关，两个定理，第二个用到了第一个。\n"
 "\n"
-"这值得停一下，因为大的证明从来只能这样搭起来。§0 本身并不有趣——\n"
-"没人想知道它。它有趣是因为它的*形状*对：它说的是当一个列表由 §2 搭起来时\n"
-"§1 会怎样，于是任何用 §3 搭列表的东西现在都能推理了。\n"
+"这值得停下来想一想，因为大型证明都是这样构建的。§0 本身并不有趣，没有人关心它。它有用是因为它的形状合适：它说明了列表由 §2 构造时 §1 会怎样，于是任何用 §3 构造列表的东西现在都可以推理了。\n"
 "\n"
-"按形状而不是按趣味来挑引理，这是手艺所在。好的引理是用你的证明真正产生的那些运算\n"
-"来陈述的。"
+"按形状而不是按趣味挑选引理，这才是关键。好的引理，是用你的证明实际产生的那些运算来表述的。"
 
 #: Game/Levels/Properties/L03_SafetyTheHardWay.lean:8
 msgid "Safety, the Hard Way"
-msgstr "笨办法做安全性"
+msgstr "用笨办法证明安全性"
 
 #. §0: `Cslib.LTS`
 #. §1: ```
@@ -3823,9 +3797,10 @@ msgstr "笨办法做安全性"
 #. §6: `refl`
 #. §7: `stepL`
 #. §8: `refl`
+#. §9: `induction`
 #: Game/Levels/Properties/L03_SafetyTheHardWay.lean:10
-msgid "Back to state. Here is the question every safety argument has to answer: *the account never\n"
-"goes overdrawn, no matter which sequence of operations a customer performs.* There are\n"
+msgid "Back to state. Here is the kind of claim every safety argument makes: *the account never goes\n"
+"overdrawn, no matter which sequence of operations a customer performs.* There are\n"
 "infinitely many such sequences, so you cannot check them.\n"
 "\n"
 "The account is modelled as a §0 — a labelled transition system. Unlike World 1's\n"
@@ -3842,58 +3817,52 @@ msgid "Back to state. Here is the question every safety argument has to answer: 
 "\n"
 "Prove the safety property by inducting directly on that execution. This is the honest,\n"
 "from-first-principles version, and it is the same argument you made for the traffic light in\n"
-"World 1 — strengthened statement and all. The next level does it again with a library theorem,\n"
-"and the contrast is the point."
-msgstr "回到状态上来。这是每个安全性论证都必须回答的问题：*不论客户执行哪一串操作，\n"
-"账户都不会透支。*这样的操作串有无穷多条，所以你检查不完。\n"
+"World 1. This time §9 states the stronger statement for you: the induction hypothesis\n"
+"is about every starting state with a non-negative balance. The next level does it again with a\n"
+"library theorem, and the contrast is the point."
+msgstr "回到状态。每个安全性论证都在做这样的论断：不论客户执行哪一串操作，账户都不会透支。这样的操作串有无穷多个，所以你无法逐一检查。\n"
 "\n"
-"账户建模为一个 §0——带标号转移系统。与第一世界的自动机不同，这里的转移是一个\n"
-"**关系**而不是函数，因为取款只有在余额够的时候才是一个合法的步骤：\n"
+"账户被建模为一个 §0，即带标号转移系统。与世界 1 的自动机不同，这里的转移是一个**关系**而不是函数，因为只有余额足够时，取款才是合法的一步：\n"
 "\n"
 "§1\n"
 "\n"
-"§2 说存在一段从 §3 到 §4 的有限执行，所执行的操作恰好是 §5。\n"
-"它是一个归纳定义的关系，有两个构造子：§6，零步的执行；以及 §7，一个转移\n"
-"接上一段执行。（§8 同时也是 Mathlib 里一个一般自反性引理的名字；在这里把它写成情形名\n"
-"指的是那个构造子，而物品栏把两者都解锁了。）\n"
+"§2 表示存在一个从 §3 到 §4 的有限执行，执行的操作恰好是 §5。它是一个归纳定义的关系，有两个构造子：§6，不含任何转移的执行；§7，一次转移后接一个执行。（§8 也是 Mathlib 中一个一般的自反性引理的名字；在这里把它写成情形名，指的是构造子。物品栏会把两者都解锁。）\n"
 "\n"
-"直接对那段执行做归纳来证明这条安全性性质。这是诚实的、从第一性原理出发的版本，\n"
-"也正是你在第一世界对交通灯做过的那个论证——连加强陈述这一步都一样。下一关会用一条\n"
-"库里的定理再做一次，而对比正是要点。"
+"直接对这个执行做归纳来证明安全性性质。这是从头开始、不借助任何工具的版本，和你在世界 1 为交通灯做的论证相同。这一次，§9 会替你写出更强的命题：归纳假设针对的是每个余额非负的起始状态。下一关会借助库中的定理再证明一次，两者的对比正是要点。"
 
 #. §0: `account_safe_by_hand : 0 ≤ s₀ → account.MTr s₀ ops s → 0 ≤ s`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:39
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:40
 msgid "§0\n"
 "\n"
 "The account stays in credit — proved by induction over the execution, with no library help."
 msgstr "§0\n"
 "\n"
-"账户始终不透支——对执行做归纳证明，没有借助库。"
+"账户余额始终非负：对执行做归纳证明，不借助库。"
 
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:46
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:47
 msgid "Prove directly, by induction on the execution, that an account starting in credit never\n"
 "becomes overdrawn."
-msgstr "直接对执行做归纳，证明一个从有存款开始的账户永远不会透支。"
+msgstr "直接对执行做归纳，证明余额非负的账户永远不会透支。"
 
 #. §0: `induction «{h}»`
 #. §1: `«{h₀}»`
 #. §2: `refl`
 #. §3: `stepL`
 #. §4: `·`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:50
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:51
 msgid "Induct on the execution itself: §0. Lean will carry §1 along,\n"
 "re-stating it about whichever state the current case begins in.\n"
 "\n"
 "There are two cases: §2, the execution that takes no steps, and §3, one transition\n"
 "followed by an execution. Take them in turn, each after a focus dot §4."
-msgstr "对执行本身做归纳：§0。Lean 会一直带着 §1，并把它重新表述为关于当前情形起始状态的命题。\n"
+msgstr "对执行本身做归纳：§0。Lean 会一直带着 §1，并把它改写成关于当前情形起始状态的命题。\n"
 "\n"
-"一共有两种情形：§2 是不走任何一步的执行，§3 是一个转移接上一段执行。依次处理它们，每种写在一个聚焦点 §4 之后。"
+"一共有两种情形：§2 是不含任何转移的执行，§3 是一次转移后接一个执行。依次处理它们，每种写在一个聚焦点 §4 之后。"
 
 #. §0: `«{h₀}»`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:57
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:58
 msgid "No steps were taken, so the final balance is the initial one, and that is §0."
-msgstr "一步也没走，所以最终余额就是最初的余额，而那正是 §0。"
+msgstr "没有做任何操作，所以最终余额就是初始余额，而这正是 §0。"
 
 #. §0: `«{s1}»`
 #. §1: `«{s2}»`
@@ -3901,34 +3870,31 @@ msgstr "一步也没走，所以最终余额就是最初的余额，而那正是
 #. §3: `«{ih}»`
 #. §4: `0 ≤ «{s2}»`
 #. §5: `apply «{ih}»`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:60
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:61
 msgid "One transition from §0 to §1, then an execution from §2. The induction\n"
 "hypothesis §3 handles the rest, provided you can show §4. §5 leaves\n"
 "exactly that."
-msgstr "一个从 §0 到 §1 的转移，然后是一段从 §2 出发的执行。归纳假设 §3\n"
-"处理其余部分，前提是你能表明 §4。§5 恰好留下这一项。"
+msgstr "从 §0 到 §1 的一次转移，然后是从 §2 出发的执行。只要你能证明 §4，归纳假设 §3 就能处理其余部分。§5 留下的正是这个目标。"
 
 #. §0: `apply «{ih}»`
 #. §1: `«{htr}»`
 #. §2: `cases «{μ}» <;> simp [account] at «{htr}» <;> omega`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:63
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:64
 msgid "After §0, split on the operation and turn §1 into an\n"
 "equation: §2."
-msgstr "做完 §0 之后，按操作分情形，并把 §1 变成一条等式：§2。"
+msgstr "执行 §0 之后，对操作分类讨论，并把 §1 变成一个等式：§2。"
 
 #. §0: `«{μ}»`
 #. §1: `«{htr}»`
 #. §2: `cases «{μ}» <;> simp [account] at «{htr}» <;> omega`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:66
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:67
 msgid "Now split on which operation §0 was, turn the abstract transition §1 into a\n"
 "concrete equation, and let arithmetic finish:\n"
 "§2."
-msgstr "现在对 §0 是哪种操作做分情形，把抽象的转移 §1 变成一个具体的等式，\n"
-"再让算术收尾：\n"
-"§2。"
+msgstr "现在对 §0 是哪种操作分类讨论，把抽象的转移 §1 变成具体的等式，再让算术完成证明：§2。"
 
 #. §0: `MTr`
-#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:71
+#: Game/Levels/Properties/L03_SafetyTheHardWay.lean:72
 msgid "Proved — and notice how little of that proof was about bank accounts.\n"
 "\n"
 "The induction on §0, the base case, the appeal to the induction hypothesis: none of it\n"
@@ -3937,13 +3903,11 @@ msgid "Proved — and notice how little of that proof was about bank accounts.\n
 "for any transition system and any property whatsoever.\n"
 "\n"
 "Which means somebody should write it down once. Somebody has."
-msgstr "证完了——而且请注意那个证明里关于银行账户的部分有多少。\n"
+msgstr "证明完成。请注意，这个证明中真正关于银行账户的部分有多少。\n"
 "\n"
-"对 §0 的归纳、基础情形、对归纳假设的调用：这些没有一处提到存款、取款或者数字零。\n"
-"只有最后一行提到了。它上面的一切，对第一世界的交通灯、对一个队列、对一把锁、\n"
-"对任意转移系统和任意性质，都会是一字不差的同一段。\n"
+"对 §0 的归纳、基础情形、对归纳假设的调用：这些都没有提到存款、取款或数字零，只有最后一行提到了。前面的部分，对世界 1 的交通灯、对一个队列、对一把锁，对任何转移系统和任何性质，都会一字不差。\n"
 "\n"
-"这意味着应该有人把它写下来一次。已经有人写了。"
+"这意味着应该有人把它一次性写下来。已经有人写了。"
 
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:8
 msgid "One Step Is Enough"
@@ -3957,23 +3921,21 @@ msgstr "一步就够了"
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:10
 msgid "Same theorem as the last level. Different proof.\n"
 "\n"
-"That is the proof you just wrote by hand. You would write it again for the next system, and\n"
-"again for the next property, and it would be the same proof every time. CSlib has already\n"
-"written it, once and for all:\n"
+"The proof you just wrote by hand would have to be written again for the next system, and again\n"
+"for the next property, and it would be the same proof every time. CSlib has already written\n"
+"it, once and for all:\n"
 "\n"
 "§0\n"
 "\n"
 "So your obligation shrinks to the single-step case — a finite check over the two kinds of\n"
 "operation — and the general theorem does the induction."
-msgstr "和上一关同一个定理。不同的证明。\n"
+msgstr "和上一关是同一个定理，换一种证明。\n"
 "\n"
-"那就是你刚刚手写的那个证明。你会为下一个系统再写一遍，为下一条性质再写一遍，\n"
-"而且每次都是同一个证明。CSlib 已经一劳永逸地写好了它：\n"
+"你刚刚手工写的证明，换一个系统就得再写一遍，换一条性质又得再写一遍，而每次都是同样的证明。CSlib 已经一劳永逸地写好了：\n"
 "\n"
 "§0\n"
 "\n"
-"于是你的义务缩成了单步的情形——对两类操作做一次有限的检查——\n"
-"而一般的定理把归纳做掉。"
+"于是你要证明的只剩下单步的情形，也就是对两种操作做一次有限的检查，归纳由这条一般定理完成。"
 
 #. §0: `account_never_overdrawn : 0 ≤ s₀ → account.MTr s₀ ops s → 0 ≤ s`
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:28
@@ -3983,12 +3945,12 @@ msgid "§0\n"
 "withdrawals is performed."
 msgstr "§0\n"
 "\n"
-"一个从不欠款开始的账户，无论执行怎样有限的一串存取操作，都始终不欠款。"
+"余额非负的账户，无论执行怎样的有限存取操作序列，余额都始终非负。"
 
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:36
 msgid "Starting from a balance that is not negative, no finite sequence of deposits and\n"
 "withdrawals can leave the account overdrawn."
-msgstr "从一个非负的余额出发，任何有限的存取操作序列都不可能让账户透支。"
+msgstr "从非负余额出发，任何有限的存取操作序列都不会让账户透支。"
 
 #. §0: `«{h}»`
 #. §1: `Cslib.LTS.mtrInv_of_trInv`
@@ -4001,7 +3963,7 @@ msgid "Do not induct on §0. One step is enough: §1 upgrades a\n"
 "and leave the single-step fact to prove:\n"
 "\n"
 "§4"
-msgstr "不要对 §0 做归纳。一步就够了：给定 §2 和 §3，§1 会把关于单个转移的事实提升到整个执行上。先把这一点说出来，留下单步的事实待证：\n"
+msgstr "不要对 §0 做归纳。一步就够了：给定 §2 和 §3，§1 会把关于单次转移的事实推广到整个执行。先说明这一点，留下单步的事实待证：\n"
 "\n"
 "§4"
 
@@ -4021,7 +3983,7 @@ msgstr "§0 展开后是：对所有 §1，如果 §2 且 §3，那么 §4。把
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:50
 msgid "Now split on which operation §0 is. §1 gives you the deposit case and the\n"
 "withdrawal case."
-msgstr "现在就操作 §0 究竟是哪一种分情况讨论。§1 会给你存款与取款两种情形。"
+msgstr "现在对操作 §0 分类讨论。§1 会给出存款和取款两种情形。"
 
 #. §0: `simp [account] at «{htr}»`
 #. §1: `«{s2}»`
@@ -4036,30 +3998,23 @@ msgstr "存款。§0 把抽象的转移变成一条关于 §1 的具体等式，
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:57
 msgid "A withdrawal. Here §0 gives you two facts: the withdrawal was\n"
 "affordable, and what the new balance is. §1 combines them."
-msgstr "取款。这里 §0 会给你两条事实：这笔取款付得起，以及新的余额是多少。§1 会把它们结合起来。"
+msgstr "取款。这里 §0 会给出两个事实：余额足够支付这笔取款，以及新的余额是多少。§1 会把它们结合起来。"
 
 #. §0: `LTS.mtrInv_of_trInv`
-#. §1: `LTS`
 #: Game/Levels/Properties/L04_OneStepIsEnough.lean:62
 msgid "You proved a property of *every* finite execution of the system, and the only thing you\n"
 "checked by hand was what one deposit and one withdrawal do.\n"
 "\n"
 "This is the first of the game's two clear wins from CSlib. The induction over executions is\n"
 "not hard, but it is the same induction every time, for every system and every invariant. It\n"
-"lives in §0 so that you never write it again — and because it is stated for\n"
-"an arbitrary §1 and an arbitrary predicate, it applies to the next system you model without\n"
-"any changes.\n"
+"lives in §0 so that you never write it again.\n"
 "\n"
 "Keep the shape in mind: **find the invariant, prove it survives one step, inherit the rest.**"
-msgstr "你证明了该系统*每一条*有限执行都具有的一条性质，而你亲手验证的，\n"
-"只有一次存款和一次取款各自做了什么。\n"
+msgstr "你证明了这个系统的每个有限执行都具有的性质，而你亲手检查的只有一次存款和一次取款各做了什么。\n"
 "\n"
-"这是本游戏中 CSlib 两处明显收益中的第一处。对执行作归纳并不难，\n"
-"但每一次都是同一个归纳，对每一个系统、每一条不变式都如此。它被安放在 §0 里，\n"
-"好让你再也不必重写一遍——而且因为它是针对任意的 §1 和任意的谓词叙述的，\n"
-"它不加改动就能用在你建模的下一个系统上。\n"
+"这是本游戏中 CSlib 带来的两次明显好处中的第一次。对执行做归纳并不难，但每次都是同样的归纳，对每个系统、每个不变式都一样。它放在 §0 里，你就再也不必重写。\n"
 "\n"
-"记住这个套路：**找到不变式，证明它能挺过一步，其余的自然继承下来。**"
+"记住这个模式：**找到不变式，证明它在一步之后仍然成立，其余的自然得到。**"
 
 #: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:8
 msgid "A Different System Entirely"
@@ -4087,18 +4042,15 @@ msgid "The claim was that §0 is general. Here is the test of it.\n"
 "Prove that the room never exceeds its capacity. You should find that your proof from the last\n"
 "level transfers almost unchanged, which is the whole point: you are not reusing an argument,\n"
 "you are reusing a *theorem*, and a theorem does not care what it is applied to."
-msgstr "刚才的说法是 §0 具有一般性。这里就是对它的检验。\n"
+msgstr "前面说 §0 是一般的。这里就来检验这一点。\n"
 "\n"
-"一个容量为十的房间，建模成以人数为状态的转移系统：\n"
+"一个容量为十的房间，建模为以人数为状态的转移系统：\n"
 "\n"
 "§1\n"
 "\n"
-"不同的状态类型——§2 而不是 §3。不同的标号。不同的性质。除了形状之外，\n"
-"与银行账户没有任何共同之处。\n"
+"状态类型不同：§2 而不是 §3。标号不同，性质也不同。除了结构以外，它和银行账户没有任何共同之处。\n"
 "\n"
-"证明这个房间从不超出容量。你应该会发现上一关的证明几乎原封不动就能搬过来，\n"
-"而这正是要点：你复用的不是一段论证，而是一个*定理*，\n"
-"而定理不在乎自己被用在什么上面。"
+"证明这个房间的人数永远不超过容量。你会发现上一关的证明几乎可以原样搬过来，这正是要点：你复用的不是一段论证，而是一个定理，而定理不在乎被用在什么上。"
 
 #. §0: `room_capacity : n₀ ≤ 10 → room.MTr n₀ ops n → n ≤ 10`
 #: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:31
@@ -4107,12 +4059,12 @@ msgid "§0\n"
 "The room's occupancy never exceeds its capacity."
 msgstr "§0\n"
 "\n"
-"房间的人数从不超出它的容量。"
+"房间的人数永远不超过它的容量。"
 
 #: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:38
 msgid "Show that the room never holds more than ten people, whatever sequence of arrivals and\n"
 "departures occurs."
-msgstr "证明不论发生怎样的进出序列，这个房间都不会容纳超过十个人。"
+msgstr "证明不论人员如何进出，房间里都不会超过十个人。"
 
 #. §0: `suffices hstep : room.TrInv (fun k => k ≤ 10) by exact Cslib.LTS.mtrInv_of_trInv hstep n₀ ops n h h₀`
 #: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:42
@@ -4120,7 +4072,7 @@ msgid "Same shape as before. Say how the single-step obligation gives the goal, 
 "to prove:\n"
 "\n"
 "§0"
-msgstr "和之前一样的结构。先说明单步义务如何推出目标，再留下它待证：\n"
+msgstr "和之前的结构一样。先说明单步条件如何推出目标，再留下它待证：\n"
 "\n"
 "§0"
 
@@ -4136,34 +4088,29 @@ msgstr "引入两个状态、操作、转移和假设：§0。"
 msgid "Split on the operation and let §0 turn each abstract transition into an\n"
 "equation, after which it is arithmetic:\n"
 "§1."
-msgstr "对操作做分情形，让 §0 把每个抽象转移变成一个等式，\n"
-"之后就是算术了：\n"
-"§1。"
+msgstr "对操作分类讨论，让 §0 把每个抽象的转移变成等式，之后就是算术：§1。"
 
 #. §0: `mtrInv_of_trInv`
 #. §1: `LTS`
 #: Game/Levels/Properties/L05_ADifferentSystemEntirely.lean:56
 msgid "The same theorem, a system it was never written for, and no new induction.\n"
 "\n"
-"This is the first of the game's two demonstrations that a library earns its keep. The saving\n"
-"is not the handful of lines you did not type. It is that §0 is stated for an\n"
-"arbitrary §1 and an arbitrary predicate, so the next system you model — and the one after\n"
-"that — gets its safety proof by the same two steps, forever.\n"
+"This is where a library earns its keep. The saving is not the handful of lines you did not type.\n"
+"It is that §0 is stated for an arbitrary §1 and an arbitrary predicate, so the\n"
+"next system you model — and the one after that — gets its safety proof by the same two steps,\n"
+"forever.\n"
 "\n"
 "Compare that with Level 3, where the induction was yours and would have to be written again\n"
 "here. Same result, same difficulty of the interesting part, and a difference that compounds."
-msgstr "同一个定理、一个它从未为之而写的系统，以及零次新的归纳。\n"
+msgstr "同一个定理，用在一个它并非为之而写的系统上，没有任何新的归纳。\n"
 "\n"
-"这是游戏里两处「库值回票价」演示中的第一处。省下的不是你没敲的那几行。\n"
-"省下的是：§0 是对任意 §1 和任意谓词陈述的，所以你建模的下一个系统——\n"
-"再下一个也一样——都能用同样的两步拿到它的安全性证明，永远如此。\n"
+"这正是库的价值所在。省下的不是你少敲的那几行，而是：§0 是对任意 §1 和任意谓词表述的，所以你建模的下一个系统，以及再下一个，都能用同样的两步得到安全性证明。\n"
 "\n"
-"拿它和第三关比一比：在那里归纳是你自己做的，而在这里还得再写一遍。\n"
-"同样的结果，有意思的部分同样难，而差别会不断累积。"
+"和第 3 关比较一下：在那里归纳是你自己做的，在这里还得再写一遍。结果相同，有意思的部分难度也相同，但差别会不断累积。"
 
 #: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:8
 msgid "Strong Enough to Be Inductive"
-msgstr "强到足以成为归纳式"
+msgstr "强到具有归纳性"
 
 #. §0: ```
 #. def tokens : LTS (ℕ × ℕ) Move where
@@ -4205,27 +4152,21 @@ msgid "Two buckets hold five tokens between them. A move takes one token from on
 "central difficulty of invariant-based verification, and there is no recipe; the honest advice\n"
 "is that your invariant must explain why the bad states cannot arise, not merely assert they do\n"
 "not."
-msgstr "两个桶一共装着五枚令牌。一次移动把一枚令牌从一个桶取出放进另一个桶：\n"
+msgstr "两个桶里一共有五枚筹码。一次移动从一个桶取出一枚筹码，放进另一个桶：\n"
 "\n"
 "§0\n"
 "\n"
-"你想要的是：*第一个桶里从不超过五枚。*\n"
+"你想证明：第一个桶里永远不超过五枚。\n"
 "\n"
-"照你证明前两关的办法，用性质 §1 去试，它会失败——\n"
-"而这个失败是有教益的，不是技术性的麻烦。从状态 §2 出发，该性质成立，\n"
-"一次 §3 移动是合法的，因为第二个桶非空，而它通向 §4，在那里该性质为假。\n"
-"一步就把它破坏了。这个性质**不是归纳式的**。\n"
+"如果用前两关的办法，以 §1 为性质去证明，就会失败，而且这个失败很有启发性，并不是技术问题。在状态 §2，性质成立；因为第二个桶非空，一次 §3 移动是合法的，它通向 §4，而在那里性质不成立。一步就把它破坏了。这个性质**不具有归纳性**。\n"
 "\n"
-"当然 §5 并不是这个系统真能处于的状态：一共只有五枚令牌。但单步义务不知道这件事。\n"
-"它问的是*每个*满足该性质的状态，包括那些不可达的。\n"
+"当然，§5 并不是系统真正可能处于的状态：一共只有五枚筹码。但单步条件并不知道这一点。它考虑的是每个满足该性质的状态，包括不可达的状态。\n"
 "\n"
-"修补办法是证明更强的东西——那个对每个可达状态都确实成立的东西，也就是总量守恒：\n"
+"补救的办法是证明一个更强的性质，也就是对每个可达状态都真正成立的那个：总数守恒。\n"
 "\n"
 "§6\n"
 "\n"
-"*那个*能挺过一次移动，而且它蕴涵你想要的东西。找到这样的加强是基于不变式的验证的\n"
-"核心难点，而且没有配方；诚实的建议是：你的不变式必须解释为什么坏状态不会出现，\n"
-"而不只是断言它们没出现。"
+"这个性质在移动后仍然成立，而且能推出你想要的结论。找到这样的加强是基于不变式的验证的核心难点，没有固定的方法。可以给出的建议是：你的不变式必须解释坏状态为什么不会出现，而不只是断言它们不会出现。"
 
 #. §0: `tokens_bounded : p.1 + p.2 = 5 → tokens.MTr p ms q → q.1 ≤ 5`
 #: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:46
@@ -4235,12 +4176,12 @@ msgid "§0\n"
 "property that the total is conserved."
 msgstr "§0\n"
 "\n"
-"第一个桶里从不超过五枚令牌——通过「总量守恒」这个更强的、归纳式的性质证明。"
+"第一个桶里永远不超过五枚筹码：通过“总数守恒”这个更强的、具有归纳性的性质证明。"
 
 #: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:54
 msgid "Show that the first bucket never exceeds five tokens, by strengthening the property to\n"
 "the conservation of the total."
-msgstr "把性质加强为总量守恒，以此证明第一个桶里从不超过五枚令牌。"
+msgstr "把性质加强为总数守恒，以此证明第一个桶里永远不超过五枚筹码。"
 
 #. §0: `omega`
 #. §1: ```
@@ -4253,7 +4194,7 @@ msgid "State the *strengthened* invariant, not the one you want, and first say h
 "the goal: inherit it over the whole execution, then weaken it with §0.\n"
 "\n"
 "§1"
-msgstr "陈述加强后的不变式，而不是你想要的那个，并先说明它如何推出目标：把它推广到整个执行上，再用 §0 把它减弱。\n"
+msgstr "写出加强后的不变式，而不是你想要的那个，并先说明它如何推出目标：先把它推广到整个执行，再用 §0 推出想要的结论。\n"
 "\n"
 "§1"
 
@@ -4262,7 +4203,7 @@ msgstr "陈述加强后的不变式，而不是你想要的那个，并先说明
 #: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:69
 msgid "Introduce everything with §0, then split on the move with\n"
 "§1."
-msgstr "用 §0 引入所有变量和假设，然后用 §1 对移动分情形。"
+msgstr "用 §0 引入所有变量和假设，然后用 §1 对移动分类讨论。"
 
 #. §0: `toA`
 #. §1: `simp [tokens] at «{htr}»`
@@ -4273,8 +4214,7 @@ msgstr "用 §0 引入所有变量和假设，然后用 §1 对移动分情形�
 msgid "A §0 move. §1 gives you that the second bucket was\n"
 "non-empty and what the new pair is; §2 names both, and §3\n"
 "replaces §4 by it."
-msgstr "一次 §0 移动。§1 告诉你第二个桶当时非空，以及新的序对是什么；\n"
-"§2 把两者都命名，而 §3 把 §4 换成它。"
+msgstr "一次 §0 移动。§1 会给出第二个桶原本非空，以及新的序对是什么；§2 给两者命名，§3 用新的序对替换 §4。"
 
 #. §0: `subst h2`
 #. §1: `«{r}»`
@@ -4286,7 +4226,7 @@ msgstr "一次 §0 移动。§1 告诉你第二个桶当时非空，以及新的
 msgid "After §0, the goal is arithmetic about the components of\n"
 "§1. §2 exposes them and §3 finishes. It needs §4, because subtraction on §5\n"
 "truncates and the equation is only true when the bucket really was non-empty."
-msgstr "做完 §0 之后，目标就是关于 §1 各分量的算术。§2 会把各分量展开，§3 完成证明。这里需要 §4，因为 §5 上的减法会截断，只有当桶确实非空时，这条等式才成立。"
+msgstr "执行 §0 之后，目标是关于 §1 各分量的算术。§2 会把各分量展开，§3 完成证明。这里需要 §4，因为 §5 上的减法会截断，只有当桶确实非空时，这个等式才成立。"
 
 #. §0: `«{r}»`
 #. §1: `simp`
@@ -4297,13 +4237,11 @@ msgstr "做完 §0 之后，目标就是关于 §1 各分量的算术。§2 会�
 msgid "Now the goal is arithmetic about the components of §0. §1 exposes them and\n"
 "§2 finishes — but note that you need §3, because subtraction on §4 truncates\n"
 "and the equation is only true when the bucket really was non-empty."
-msgstr "现在目标是关于 §0 各分量的算术。§1 把它们暴露出来，\n"
-"§2 收尾——但注意你需要 §3，因为 §4 上的减法是截断的，\n"
-"而那个等式只有在桶确实非空时才成立。"
+msgstr "现在目标是关于 §0 各分量的算术。§1 会把各分量展开，§2 完成证明。注意这里需要 §3，因为 §4 上的减法会截断，只有当桶确实非空时，这个等式才成立。"
 
 #: Game/Levels/Properties/L06_StrongEnoughToBeInductive.lean:87
-msgid "The mirror image."
-msgstr "镜像的一半。"
+msgid "The mirror image: the same four steps, with the buckets swapped."
+msgstr "对称的情形：同样的四步，只是两个桶互换。"
 
 #. §0: `p.1 ≤ 5`
 #. §1: `p.1 + p.2 = 5`
@@ -4327,20 +4265,15 @@ msgid "The bound you wanted, by way of a statement you did not ask for.\n"
 "Notice also that truncated subtraction on §2 is quietly doing work here. §3 when\n"
 "§4 is §5, not §6, so without the guard §7 the total would not be conserved.\n"
 "The transition relation carries that guard, and your proof used it."
-msgstr "你想要的那个上界，经由一个你没要求的陈述得到。\n"
+msgstr "你想要的上界，经由一个你没有直接要求的命题得到了。\n"
 "\n"
-"这是真实的不变式证明的标准形状，而两个可能出错的方向值得点名。不变式太弱，\n"
-"它就挺不过一步，单步义务直接失败——§0 碰到的就是这个。不变式太强，\n"
-"它挺得过去但在起点就不成立，于是失败的变成了初始那一项。你要找的是两者之间的东西，\n"
-"而 §1 就是：起初为真，因为令牌本来就是那样分的；被保持，因为移动一枚令牌保持总量；\n"
-"而且强到足以给你那个上界。\n"
+"这是真实的不变式证明的标准形式，值得说明两种可能出错的方向。不变式太弱，一步之后就不再成立，单步条件直接失败，§0 就是这样。不变式太强，虽然能保持，但在起点就不成立，于是初始条件失败。你要找的是介于两者之间的性质，而 §1 正是：起初成立，因为筹码本来就是这样分配的；能够保持，因为移动一枚筹码不改变总数；而且强到足以推出你想要的上界。\n"
 "\n"
-"另外请注意，§2 上的截断减法在这里悄悄干了活。§4 为 §5 时 §3 是 §6，\n"
-"所以没有 §7 这道守卫，总量就不会守恒。转移关系带着这道守卫，而你的证明用上了它。"
+"还要注意，§2 上的截断减法在这里悄悄起了作用。当 §4 时，§3 等于 §5 而不是 §6，所以如果没有 §7 这个条件，总数就不会守恒。转移关系里带有这个条件，而你的证明用到了它。"
 
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:8
 msgid "Where the New Element Goes"
-msgstr "新元素去了哪里"
+msgstr "新元素插在哪里"
 
 #. §0: ```
 #. def ins (a : ℕ) : List ℕ → List ℕ
@@ -4369,21 +4302,17 @@ msgid "Invariants are not only for state machines. A **data-structure invariant*
 "The proof is induction, with a case split on the comparison. §2 names the\n"
 "comparison explicitly, which is what you want, because the two branches of the §3 are the two\n"
 "cases of the proof."
-msgstr "不变式不只属于状态机。**数据结构不变式**是结构上的每个操作都应当保持的性质，\n"
-"而论证的形状是一样的：检查每个操作，其余的继承下来。\n"
+msgstr "不变式不只属于状态机。**数据结构不变式**是一个结构上的每个操作都应当保持的性质，论证的形式也一样：检查每个操作，其余的自然得到。\n"
 "\n"
-"结构是一个排好序的列表，操作是插入：\n"
+"这里的结构是排好序的列表，操作是插入：\n"
 "\n"
 "§0\n"
 "\n"
-"在证明插入保持排好序——也就是下一关——之前，先证明论证将会需要的那个更小的事实：\n"
-"插入只添上新元素，别的什么也没添。\n"
+"在证明插入后仍然排好序（下一关）之前，先证明论证中需要的一个更小的事实：插入只加入新元素，别的什么也不加。\n"
 "\n"
-"这是你在第二关见过的那一类引理，是按形状挑出来的。排好序的证明会走到这样一步：\n"
-"手里有 §1 的一个元素，而需要知道它是从哪儿来的，正是这个定理给出答案。\n"
+"这正是你在第 2 关见过的那种按形状挑选的引理。证明排好序时会遇到这样一步：手里有 §1 中的一个元素，需要知道它从哪里来，而这个定理正好回答这个问题。\n"
 "\n"
-"证明是归纳，外加对那个比较做分情形。§2 把这个比较显式地命名，这正是你想要的，\n"
-"因为 §3 的两个分支就是证明的两种情形。"
+"证明方法是归纳，再对比较结果分类讨论。§2 会给这个比较命名，这正是你需要的，因为 §3 的两个分支就是证明的两种情形。"
 
 #. §0: `ins_mem : y ∈ ins a xs ↔ y = a ∨ y ∈ xs`
 #. §1: `a`
@@ -4397,21 +4326,21 @@ msgid "§0\n"
 "§4."
 msgstr "§0\n"
 "\n"
-"把 §1 插进 §2 得到的列表，其元素恰好是 §3 连同 §4 的那些元素。"
+"把 §1 插入 §2 得到的列表，其元素恰好是 §3 加上 §4 的元素。"
 
 #. §0: `ins a xs`
 #. §1: `xs`
 #. §2: `a`
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:44
 msgid "Show that §0 contains exactly the elements of §1 together with §2."
-msgstr "证明 §0 恰好含有 §1 的那些元素连同 §2。"
+msgstr "证明 §0 的元素恰好是 §1 的元素加上 §2。"
 
 #. §0: `induction «{xs}»`
 #. §1: `·`
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:46
 msgid "Induct on the list being inserted into: §0. Take the two cases in turn,\n"
 "each after a focus dot §1."
-msgstr "对被插入的列表做归纳：§0。依次处理这两种情形，每种写在一个聚焦点 §1 之后。"
+msgstr "对被插入的列表做归纳：§0。依次处理两种情形，每种写在一个聚焦点 §1 之后。"
 
 #. §0: `[a]`
 #. §1: `a`
@@ -4419,12 +4348,12 @@ msgstr "对被插入的列表做归纳：§0。依次处理这两种情形，每
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:50
 msgid "Inserting into the empty list gives §0, so membership is just equality with §1.\n"
 "§2."
-msgstr "插进空列表得到 §0，所以属于关系不过是与 §1 相等。§2。"
+msgstr "插入空列表得到 §0，所以属于它就等于和 §1 相等。§2。"
 
 #. §0: `by_cases hax : a ≤ «{x}»`
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:54
 msgid "Split on the comparison that decides the branch: §0."
-msgstr "对决定分支的那个比较做分情形：§0。"
+msgstr "对决定分支的比较分类讨论：§0。"
 
 #. §0: `a ≤ «{x}»`
 #. §1: `a`
@@ -4445,7 +4374,7 @@ msgstr "如果 §0，那么 §1 放在最前面，§2 即可完成。否则 §3 
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:59
 msgid "§0 goes at the front, and the rest of the list is untouched, so membership is\n"
 "immediate: §1."
-msgstr "§0 排到最前面，而列表其余部分原封不动，所以属于关系是立刻的：§1。"
+msgstr "§0 放在最前面，列表的其余部分不变，所以属于关系可以直接得出：§1。"
 
 #. §0: `«{x}»`
 #. §1: `a`
@@ -4456,8 +4385,7 @@ msgstr "§0 排到最前面，而列表其余部分原封不动，所以属于�
 msgid "§0 stays at the front and §1 is inserted into the tail, so the induction\n"
 "hypothesis §2 describes the tail. §3 gets you to a goal that is\n"
 "pure propositional rearrangement, which §4 finishes."
-msgstr "§0 留在最前面，而 §1 被插进尾部，所以归纳假设 §2 描述的是尾部。\n"
-"§3 把你带到一个纯粹是命题重排的目标，由 §4 收尾。"
+msgstr "§0 留在最前面，§1 被插入尾部，所以归纳假设 §2 描述的是尾部。§3 会得到一个只需重新排列命题的目标，由 §4 完成。"
 
 #: Game/Levels/Properties/L07_WhereTheNewElementGoes.lean:68
 msgid "Insertion adds one element and loses none.\n"
@@ -4466,15 +4394,13 @@ msgid "Insertion adds one element and loses none.\n"
 "that the *sortedness* argument will need as an ingredient, and keeping the two apart is what\n"
 "lets each be proved cleanly. Separating a structural fact from an ordering fact, proving each\n"
 "once, and combining them, is how the whole of World 4 is going to be organised."
-msgstr "插入添上一个元素，一个也没丢。\n"
+msgstr "插入加入一个元素，并且不丢失任何元素。\n"
 "\n"
-"它本身对顺序只字未提，这是有意的：它是故事里*排好序*那段论证需要当作配料的部分，\n"
-"而把两者分开，正是让每一个都能干净地证明出来的原因。把一个结构性事实与一个顺序性事实\n"
-"分开、各证一次、再合起来，正是整个第四世界的组织方式。"
+"这个结论本身完全不涉及顺序，这是有意的：它是证明排好序时需要的一个组成部分，而把两者分开，才能让每一个都证明得干净利落。把结构上的事实和顺序上的事实分开，各证明一次，再组合起来，这也是世界 4 的整体思路。"
 
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:8
 msgid "Sortedness Survives an Insertion"
-msgstr "排好序挺得过一次插入"
+msgstr "插入后仍然排好序"
 
 #. §0: `List.Pairwise (· ≤ ·)`
 #. §1: `≤`
@@ -4507,18 +4433,15 @@ msgid "Now the data-structure invariant itself: **if the list was sorted, it sti
 "below §7 and below everything after §8 — the second part by transitivity through §9. When\n"
 "§10 the head is still §11, the tail is §12, and to show §13 is below everything in\n"
 "it you need to know what is in it. That is Level 7."
-msgstr "现在轮到数据结构不变式本身了：**如果列表原本排好序，那它仍然排好序。**\n"
+msgstr "现在证明数据结构不变式本身：**如果列表原本排好序，插入后仍然排好序。**\n"
 "\n"
-"Mathlib 里的排好序是 §0——每个元素都 §1 它之后的每个元素。把它拆开又装回去的\n"
-"引理是\n"
+"在 Mathlib 中，排好序写作 §0：每个元素都 §1 它之后的每个元素。用来拆开和重新组装它的引理是\n"
 "\n"
 "§2\n"
 "\n"
-"所以证明一个列表排好序，就是证明它的表头不大于其后的一切，并且它的尾部排好序。\n"
+"所以要证明一个列表排好序，就要证明首元素不大于它后面的所有元素，并且尾部排好序。\n"
 "\n"
-"§3 的两个分支都需要这一点。当 §4 时新的表头是 §5，你必须表明 §6 不大于 §7，\n"
-"也不大于 §8 之后的一切——后半部分靠经由 §9 的传递性。当 §10 时表头仍是 §11，\n"
-"尾部是 §12，而要表明 §13 不大于其中的一切，你得知道其中有什么。那就是第七关。"
+"§3 的两个分支都需要这一点。当 §4 时，新的首元素是 §5，你需要证明 §6 不大于 §7，也不大于 §8 之后的所有元素，后一部分靠经过 §9 的传递性得到。当 §10 时，首元素仍是 §11，尾部是 §12；要证明 §13 不大于其中的所有元素，你需要知道其中有哪些元素。这就是第 7 关的内容。"
 
 #. §0: `ins_sorted : xs.Pairwise (· ≤ ·) → (ins a xs).Pairwise (· ≤ ·)`
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:30
@@ -4532,7 +4455,7 @@ msgstr "§0\n"
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:37
 msgid "Prove that insertion preserves sortedness: inserting into a sorted list yields a sorted\n"
 "list."
-msgstr "证明插入保持排好序：插进一个排好序的列表，得到的仍是排好序的列表。"
+msgstr "证明插入保持排好序：插入一个排好序的列表，得到的列表仍然排好序。"
 
 #. §0: `induction «{xs}»`
 #. §1: `·`
@@ -4557,7 +4480,7 @@ msgstr "单元素列表是排好序的。§0。"
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:48
 msgid "First take the assumption apart: §0 splits §1 into\n"
 "*§2 is below everything in §3* and *§4 is sorted*."
-msgstr "先把假设拆开：§0 把 §1 拆成*§2 不大于 §3 中的一切*与*§4 排好序*。"
+msgstr "先把假设拆开：§0 把 §1 拆成“§2 不大于 §3 中的所有元素”和“§4 排好序”。"
 
 #. §0: `rw [List.pairwise_cons] at «{h}»`
 #. §1: `by_cases hax : a ≤ «{x}»`
@@ -4566,7 +4489,7 @@ msgstr "先把假设拆开：§0 把 §1 拆成*§2 不大于 §3 中的一切*�
 msgid "The plan: §0, then split on\n"
 "§1. In each case, build the sorted list with §2,\n"
 "and then show that the new head is below every element after it."
-msgstr "计划是：先用 §0，再按 §1 分情形。在每种情形中，用 §2 构造出排好序的列表，然后证明新的表头不大于它后面的每个元素。"
+msgstr "计划是：先用 §0，再按 §1 分类讨论。在每种情形中，用 §2 构造排好序的列表，然后证明新的首元素不大于它后面的每个元素。"
 
 #. §0: `a ≤ «{x}»`
 #. §1: `a :: «{x}» :: «{xs}»`
@@ -4603,7 +4526,7 @@ msgstr "如果不是，结果是 §0：先用 §1，再用 §2。剩下的部分
 #. §0: `by_cases hax : a ≤ «{x}»`
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:63
 msgid "Then split on the comparison: §0."
-msgstr "然后对那个比较做分情形：§0。"
+msgstr "然后对比较结果分类讨论：§0。"
 
 #. §0: `a :: «{x}» :: «{xs}»`
 #. §1: `pairwise_cons`
@@ -4626,13 +4549,12 @@ msgstr "结果是 §0。用两次 §1 把它构造出来，里面那一次就是
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:71
 msgid "What remains: every element of §0 is at least §1. Take one with\n"
 "§2, and §3 splits it into *it is §4* or *it is in §5*."
-msgstr "剩下的是：§0 的每个元素都不小于 §1。用 §2 取一个出来，\n"
-"而 §3 把它拆成*它是 §4*或者*它在 §5 里*。"
+msgstr "剩下的是：§0 的每个元素都不小于 §1。用 §2 取一个元素，§3 会把它拆成“它是 §4”或“它在 §5 中”。"
 
 #. §0: `«{hax}»`
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:76
 msgid "It is the head, and that is the branch assumption §0."
-msgstr "它是表头，而这正是这个分支的假设 §0。"
+msgstr "它是首元素，而这正是这个分支的假设 §0。"
 
 #. §0: `«{x}»`
 #. §1: `«{h}»`
@@ -4641,7 +4563,7 @@ msgstr "它是表头，而这正是这个分支的假设 §0。"
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:78
 msgid "It is further along, so it is at least §0 by §1, and §2. Chain them\n"
 "with §3."
-msgstr "它在更后面，所以由 §1 它不小于 §0，而且 §2。用 §3 把它们串起来。"
+msgstr "它在后面，所以由 §1 它不小于 §0，而且 §2。用 §3 把两者连起来。"
 
 #. §0: `«{x}» :: ins a «{xs}»`
 #. §1: `simp only [ins, «{hax}»]`
@@ -4649,7 +4571,7 @@ msgstr "它在更后面，所以由 §1 它不小于 §0，而且 §2。用 §3 
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:81
 msgid "The result is §0. The tail is sorted by the induction hypothesis:\n"
 "§1, then §2."
-msgstr "结果是 §0。尾部由归纳假设排好序：§1，然后 §2。"
+msgstr "结果是 §0。由归纳假设，尾部排好序：先用 §1，再用 §2。"
 
 #. §0: `ins a «{xs}»`
 #. §1: `«{x}»`
@@ -4659,8 +4581,7 @@ msgstr "结果是 §0。尾部由归纳假设排好序：§1，然后 §2。"
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:85
 msgid "What remains: every element of §0 is at least §1. Take one, and use\n"
 "§2 to find out what it is: §3, §4."
-msgstr "剩下的是：§0 的每个元素都不小于 §1。取一个出来，再用 §2 弄清它是什么：\n"
-"§3，§4。"
+msgstr "剩下的是：§0 的每个元素都不小于 §1。取一个元素，再用 §2 弄清它是什么：§3，§4。"
 
 #. §0: `a`
 #. §1: `¬(a ≤ «{x}»)`
@@ -4670,7 +4591,7 @@ msgstr "剩下的是：§0 的每个元素都不小于 §1。取一个出来，�
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:90
 msgid "It is §0, and this branch assumed §1, so §2. §3 extracts\n"
 "that from §4."
-msgstr "它是 §0，而这个分支假设了 §1，所以 §2。§3 从 §4 把它取出来。"
+msgstr "它是 §0，而这个分支假设了 §1，所以 §2。§3 可以从 §4 中得出这一点。"
 
 #. §0: `«{xs}»`
 #. §1: `«{h}»`
@@ -4693,19 +4614,15 @@ msgid "The invariant holds: insertion never breaks sortedness.\n"
 "In World 4 this lemma becomes one of the two halves of a correctness proof for a real sorting\n"
 "algorithm. The other half is the permutation property, and the structure of its proof will\n"
 "look familiar."
-msgstr "不变式成立：插入从不破坏排好序。\n"
+msgstr "不变式成立：插入永远不会破坏排好序。\n"
 "\n"
-"把它的形状和本世界前面那些转移系统的证明比一比。在那里，不变式是状态的性质，\n"
-"被每个转移所保持。在这里，它是数据结构的性质，被每个操作所保持。后者不是前者的比喻——\n"
-"它就是同一个想法，而一个 §0 之所以没有以 §1 的面目出现，只是因为这里只有一个操作，\n"
-"也没有「当前这个列表」在两次调用之间持续存在的概念。\n"
+"把它的形式和本世界前面关于转移系统的证明比较一下。在那里，不变式是状态的性质，由每次转移保持。在这里，它是数据结构的性质，由每个操作保持。后者不是前者的比喻，而是同一个思想。§0 之所以没有写成 §1，只是因为这里只有一个操作，也没有一个在两次调用之间持续存在的“当前列表”。\n"
 "\n"
-"在第四世界，这条引理会成为一个真实排序算法的正确性证明的两半之一。另一半是排列性质，\n"
-"而它那个证明的结构你会觉得眼熟。"
+"在世界 4，这条引理会成为一个真实排序算法正确性证明的两部分之一。另一部分是排列性质，它的证明结构你会觉得眼熟。"
 
 #: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:8
 msgid "An Accumulator Needs Generalizing"
-msgstr "累加器需要被推广"
+msgstr "累加器需要推广"
 
 #. §0: `total`
 #. §1: `totalTR`
@@ -4731,9 +4648,10 @@ msgid "Two programs, one answer. §0 recurses and adds on the way back out; §1 
 "\n"
 "Prove they agree: §3.\n"
 "\n"
-"Try it directly and the induction fails, for exactly the reason World 1's §4 failed.\n"
-"The recursive call is §5, not §6, so an induction hypothesis\n"
-"about the accumulator §7 is useless — you need one about *every* accumulator.\n"
+"Try it directly and the induction fails, for the same reason World 1 had to prove §4\n"
+"for every starting state. The recursive call is §5, not §6, so\n"
+"an induction hypothesis about the accumulator §7 is useless — you need one about *every*\n"
+"accumulator.\n"
 "\n"
 "So prove the general statement first:\n"
 "\n"
@@ -4742,98 +4660,89 @@ msgid "Two programs, one answer. §0 recurses and adds on the way back out; §1 
 "and read the answer off at §9. This is the same manoeuvre as World 1, in a setting with\n"
 "no machine in sight: the accumulator is the state, and a statement about one starting state\n"
 "does not induct."
-msgstr "两个程序，一个答案。§0 一路递归下去再在回来的路上做加法；§1 带着一个\n"
-"运行中的累加器，最后把它返回——这正是循环编译出来的样子：\n"
+msgstr "两个程序，一个答案。§0 递归下去，在返回的路上做加法；§1 带着一个累加器边走边加，最后返回它，这正是循环编译后的样子：\n"
 "\n"
 "§2\n"
 "\n"
 "证明它们一致：§3。\n"
 "\n"
-"直接去试，归纳会失败，原因恰好和第一世界的 §4 失败时一样。\n"
-"递归调用是 §5，不是 §6，所以一个关于累加器 §7 的归纳假设毫无用处——\n"
-"你需要的是关于*每个*累加器的。\n"
+"直接尝试，归纳会失败，原因和世界 1 必须对每个起始状态证明 §4 一样。递归调用是 §5 而不是 §6，所以关于累加器 §7 的归纳假设没有用，你需要的是关于每个累加器的归纳假设。\n"
 "\n"
-"所以先证明一般的陈述：\n"
+"所以先证明一般的命题：\n"
 "\n"
 "§8\n"
 "\n"
-"再在 §9 处把答案读出来。这和第一世界是同一招，只是场景里连机器的影子都没有：\n"
-"累加器就是状态，而一个关于单个起始状态的陈述归纳不起来。"
+"再在 §9 时得出答案。这和世界 1 用的是同一个方法，只是这里完全没有机器：累加器就是状态，而只关于一个起始状态的命题无法进行归纳。"
 
 #. §0: `totalTR_eq : totalTR xs 0 = total xs`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:38
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:39
 msgid "§0\n"
 "\n"
 "The accumulator version of the sum computes the same answer as the recursive one."
 msgstr "§0\n"
 "\n"
-"带累加器的求和版本算出的答案，与递归版本相同。"
+"带累加器的求和与递归的求和结果相同。"
 
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:45
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:46
 msgid "Prove that the accumulator version of the sum agrees with the recursive one."
-msgstr "证明带累加器的求和版本与递归版本一致。"
+msgstr "证明带累加器的求和与递归的求和结果相同。"
 
 #. §0: `suffices key : ∀ (ys : List ℕ) (acc : ℕ), totalTR ys acc = acc + total ys by simpa using key xs 0`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:47
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:48
 msgid "State the general version, for every list and every accumulator, and first say how\n"
 "it gives the case you want:\n"
 "\n"
 "§0"
-msgstr "陈述一般形式，对每个列表和每个累加器都成立，并先说明它如何推出你想要的情形：\n"
+msgstr "写出一般的形式，对每个列表和每个累加器都成立，并先说明它如何推出你想要的情形：\n"
 "\n"
 "§0"
 
 #. §0: `intro ys`
 #. §1: `induction ys`
 #. §2: `·`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:53
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:54
 msgid "Introduce the list, then induct on it. The accumulator must stay quantified, so do\n"
 "not introduce it before the induction: §0, then §1. Take the two cases in\n"
 "turn, each after a focus dot §2."
-msgstr "引入列表，然后对它做归纳。累加器必须保持全称量化，所以不要在归纳之前引入它：先用 §0，再用 §1。依次处理这两种情形，每种写在一个聚焦点 §2 之后。"
+msgstr "引入列表，然后对它做归纳。累加器必须保持任意，所以不要在归纳之前引入它：先用 §0，再用 §1。依次处理两种情形，每种写在一个聚焦点 §2 之后。"
 
 #. §0: `intro acc`
 #. §1: `simp [totalTR, total]`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:59
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:60
 msgid "Both sides are the accumulator: §0 and §1."
-msgstr "两边都是累加器：§0 与 §1。"
+msgstr "两边都等于累加器：§0，然后 §1。"
 
 #. §0: `«{ih}»`
 #. §1: `acc + «{x}»`
 #. §2: `intro acc`
 #. §3: `simp [totalTR, total, «{ih}»]`
 #. §4: `omega`
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:63
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:64
 msgid "Now introduce the accumulator for *this* case, unfold one step of each function,\n"
 "and rewrite with §0 — which applies at the new accumulator §1, not at the old\n"
 "one. §2, then §3, then §4 for the bracketing."
-msgstr "现在为*这一种*情形引入累加器，把两个函数各展开一步，\n"
-"再用 §0 改写——它适用的是新的累加器 §1，而不是旧的那个。\n"
-"先 §2，再 §3，再用 §4 处理括号。"
+msgstr "现在为这个情形引入累加器，把两个函数各展开一步，再用 §0 改写。注意它用在新的累加器 §1 上，而不是原来的累加器。先用 §2，再用 §3，最后用 §4 处理括号。"
 
-#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:70
+#: Game/Levels/Properties/L09_AnAccumulatorNeedsGeneralizing.lean:71
 msgid "The loop and the recursion agree, for every list.\n"
 "\n"
-"This is **functional equivalence**, and it is the first time in the game two different programs\n"
-"have been compared rather than one program compared with a specification. It is the question\n"
-"World 5 is entirely about, in settings where the two programs do not even have the same type.\n"
+"This is **functional equivalence**: two programs that compute the same function. You met a\n"
+"version of it in World 1, where a machine agreed with a recursive function. World 5 is entirely\n"
+"about this question, in settings where the two programs do not even have the same type.\n"
 "\n"
 "The technique is worth naming, because you have now used it three times: in World 1 for the\n"
 "automaton's starting state, in World 1 again for the traffic light, and here for an\n"
 "accumulator. Whenever a recursive call changes something the statement mentions, the statement\n"
 "must quantify over that thing before the induction, not after."
-msgstr "循环与递归一致，对每个列表都如此。\n"
+msgstr "对每个列表，循环和递归的结果都相同。\n"
 "\n"
-"这就是**函数等价**，也是游戏里第一次比较两个不同的程序，而不是拿一个程序去对规约。\n"
-"第五世界整个讲的就是这个问题，而且是在两个程序连类型都不相同的场景里。\n"
+"这就是**函数等价**：两个程序计算同一个函数。你在世界 1 见过它的一种形式，那里一台机器与一个递归函数结果一致。世界 5 专门讨论这个问题，而且那里的两个程序甚至类型都不相同。\n"
 "\n"
-"这个技巧值得点名，因为你现在已经用过三次了：第一世界里为自动机的起始状态，\n"
-"第一世界里又为交通灯，以及这里为一个累加器。只要递归调用改变了陈述所提到的某样东西，\n"
-"陈述就必须在归纳*之前*对那样东西做量化，而不是之后。"
+"这个技巧值得说明一下，因为你已经用过三次了：在世界 1 用于自动机的起始状态，在世界 1 又用于交通灯，在这里用于累加器。只要递归调用改变了命题中提到的某个东西，命题就必须在归纳之前对它保持任意，而不是之后。"
 
 #: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:8
 msgid "The Same Argument Without a Machine"
-msgstr "同一个论证，只是没有机器"
+msgstr "没有机器的同一个论证"
 
 #. §0: `totalTR xs acc`
 #. §1: `acc`
@@ -4855,18 +4764,13 @@ msgid "One last look at the accumulator, because there is an invariant hiding in
 "What there is **not** is an §3, and so there is no §4 to reach for. You do\n"
 "the induction yourself. That is the honest summary of this world: recognise the shape\n"
 "everywhere, and reach for the general theorem when the system really is a transition system."
-msgstr "再看累加器最后一眼，因为里面藏着一个不变式。\n"
+msgstr "最后再看一次累加器，因为其中藏着一个不变式。\n"
 "\n"
-"§0 从 §1 开始，并且从不回头：每次递归调用都往累加器上加点什么，\n"
-"而从来没有什么被减掉。所以它最终返回的值不小于它出发时的值。\n"
+"§0 从 §1 开始，并且从不回头：每次递归调用都给累加器加上一些东西，从不减去任何东西。所以它最终返回的值不小于它开始时的值。\n"
 "\n"
-"这是一条循环的安全性性质——*这个变量从不下降*——而论证正是本世界前半段的那个。\n"
-"累加器是状态。每次递归调用是一个转移。性质 §2 在没有步骤可走时平凡地成立，\n"
-"而每一步只会让它更容易成立。\n"
+"这是循环的一条安全性性质，即“这个变量从不减小”，而论证正是本世界前半部分的那个。累加器是状态，每次递归调用是一次转移。性质 §2 在没有剩余步骤时显然成立，而每一步只会让它更容易成立。\n"
 "\n"
-"这里**没有**的是一个 §3，所以也没有 §4 可以去拿。归纳得你自己做。\n"
-"这就是本世界诚实的总结：到处都认出这个形状，而当系统确实是一个转移系统时，\n"
-"就去拿那个一般的定理。"
+"这里**没有**的是 §3，所以也没有 §4 可用，归纳得你自己做。这正是本世界的总结：在各处认出这个模式，而当系统确实是转移系统时，就使用那条一般的定理。"
 
 #. §0: `totalTR_ge_acc : acc ≤ totalTR xs acc`
 #: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:28
@@ -4875,23 +4779,23 @@ msgid "§0\n"
 "The accumulator version of the sum never returns less than it was given."
 msgstr "§0\n"
 "\n"
-"带累加器的求和版本，返回的值从不少于它被给定的那个。"
+"带累加器的求和，返回的值永远不小于给定的初始值。"
 
 #: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:35
 msgid "Show that the accumulating sum never returns a value below its starting accumulator."
-msgstr "证明带累加器的求和从不返回低于它起始累加器的值。"
+msgstr "证明带累加器的求和返回的值永远不小于初始的累加器。"
 
 #. §0: `induction «{xs}» generalizing «{acc}»`
 #. §1: `·`
 #: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:37
 msgid "The accumulator changes as the recursion proceeds, so quantify over it:\n"
 "§0. Take the two cases in turn, each after a focus dot §1."
-msgstr "累加器会随着递归推进而改变，所以要对它做全称量化：§0。依次处理这两种情形，每种写在一个聚焦点 §1 之后。"
+msgstr "累加器会随着递归改变，所以要对它保持任意：§0。依次处理两种情形，每种写在一个聚焦点 §1 之后。"
 
 #. §0: `simp [totalTR]`
 #: Game/Levels/Properties/L10_TheSameArgumentWithoutAMachine.lean:41
 msgid "Nothing left to add; the result is the accumulator itself. §0."
-msgstr "没有什么可加的了；结果就是累加器本身。§0。"
+msgstr "没有要加的了，结果就是累加器本身。§0。"
 
 #. §0: `«{acc}»`
 #. §1: `«{acc}» + «{x}»`
@@ -4902,7 +4806,7 @@ msgid "One step takes the accumulator from §0 to §1, and the induction\n"
 "hypothesis bounds the rest from there. §2 exposes the step, and then\n"
 "§3 chains the two\n"
 "inequalities."
-msgstr "一步把累加器从 §0 变成 §1，而归纳假设从那里开始给出剩余部分的界。§2 把这一步展开，然后 §3 把两个不等式串联起来。"
+msgstr "一步把累加器从 §0 变成 §1，而归纳假设给出剩余部分的界。§2 展开这一步，然后 §3 把两个不等式连起来。"
 
 #. §0: `stepL`
 #. §1: `total_append`
@@ -4925,20 +4829,17 @@ msgid "World 3 is done, and it is worth collecting what it was about.\n"
 "the account, with nothing rewritten. That is what distinguishes a library from a habit.\n"
 "\n"
 "World 4 puts all four to work on one algorithm."
-msgstr "第三世界结束了，值得把它讲的东西收拢一下。\n"
+msgstr "世界 3 结束了，值得总结一下它讲了什么。\n"
 "\n"
-"**归纳顺着递归走。**在列表上定义的函数，用对列表的归纳来证明；由 §0 搭起来的执行，\n"
-"用对执行的归纳来证明。\n"
+"**归纳顺着递归走。**在列表上定义的函数，用对列表的归纳来证明；由 §0 构造的执行，用对执行的归纳来证明。\n"
 "\n"
-"**加强到它成为归纳式为止。**到现在已经三次，你想要的陈述不是你能证明的那个：\n"
-"奇偶自动机的起始状态、两个桶的总量、累加器。每一次的修补都是多证一点，而不是少证一点。\n"
+"**加强到具有归纳性为止。**你想要的命题已经三次不是你能直接证明的命题：奇偶自动机的起始状态、两个桶的总数、累加器。每次的补救办法都是证明更多，而不是更少。\n"
 "\n"
-"**按形状提取，不按趣味提取。**§1 和 §2 是两个乏味的定理，却让两个有趣的变得容易。\n"
+"**按形状提取引理，而不是按趣味。**§1 和 §2 是两个平淡的定理，却让两个有趣的定理变得容易。\n"
 "\n"
-"**复用定理，而不是论证。**§3 为房间做的事，与它为账户做的事一模一样，一个字都没改写。\n"
-"这正是库与习惯的区别。\n"
+"**复用定理，而不是论证。**§3 为房间做的事，和它为账户做的完全一样，什么都不用重写。这正是库和习惯的区别。\n"
 "\n"
-"第四世界把这四条一起用在一个算法上。"
+"世界 4 会把这四条用在同一个算法上。"
 
 #: Game/Levels/Properties.lean:4
 msgid "Prove and Reuse Properties"
@@ -4951,8 +4852,9 @@ msgid "Worlds 1 and 2 gave you one model and one contract at a time. This world 
 "The central idea is the **invariant**: a property that holds at the start and survives every\n"
 "single step, and therefore holds forever. Stated that way it is a theorem about transition\n"
 "systems in general, not about your program — which means somebody can prove it once and\n"
-"everybody can use it. CSlib has, and you will prove the same safety property twice, once by\n"
-"hand and once by appealing to it, so that the difference is visible rather than asserted.\n"
+"everybody can use it. CSlib has done exactly that, and you will prove the same safety\n"
+"property twice, once by hand and once by appealing to it, so that the difference is visible\n"
+"rather than asserted.\n"
 "\n"
 "You will also meet the other kinds of reuse: a helper lemma factored out because the larger\n"
 "argument needs it, an invariant of a data structure rather than of a machine, and an\n"
@@ -4961,19 +4863,13 @@ msgid "Worlds 1 and 2 gave you one model and one contract at a time. This world 
 "\n"
 "And you will meet the thing that makes invariant proofs hard — that the property you want is\n"
 "usually not the property you can prove, and has to be strengthened first."
-msgstr "第一、第二世界每次给你一个模型和一个契约。本世界讲的是不必重做的证明。\n"
+msgstr "世界 1 和世界 2 每次给你一个模型、一个契约。本世界讲的是不必重做的证明。\n"
 "\n"
-"核心想法是**不变式**：一个在起点成立、并且挺得过每一步的性质，因而永远成立。\n"
-"这样一说，它就是一个关于一般转移系统的定理，而不是关于你的程序的——\n"
-"这意味着可以由某个人证明一次，而所有人都能用。CSlib 已经证了，\n"
-"而你会把同一条安全性性质证两遍，一遍手工，一遍靠调用它，好让差别是看得见的而不是被断言的。\n"
+"核心概念是**不变式**：一个在起点成立、每走一步都保持，因而永远成立的性质。这样表述时，它是关于一般转移系统的定理，而不是关于你的程序的，所以只要有人证明一次，所有人都能使用。CSlib 正是这样做的。你会把同一条安全性性质证明两次，一次手工证明，一次借助这条定理，好让两者的差别亲眼可见，而不只是一句断言。\n"
 "\n"
-"你还会遇到另外几种复用：因为更大的论证需要而被提取出来的辅助引理；\n"
-"属于数据结构而不是属于机器的不变式；以及两个函数之间的等价，\n"
-"它让你把关于其中一个所知道的搬运到另一个上。\n"
+"你还会遇到其他几种复用：因为更大的论证需要而提取出来的辅助引理；属于数据结构而不是机器的不变式；以及两个函数之间的等价，它让你把关于其中一个的结论搬到另一个上。\n"
 "\n"
-"你还会遇到让不变式证明变难的那件事——你想要的性质通常不是你能证明的那个，\n"
-"必须先被加强。"
+"你还会遇到让不变式证明变难的原因：你想要的性质通常不是你能直接证明的性质，必须先加强。"
 
 #: Game/Levels/Verification/L01_WhatSortedMeans.lean:8
 msgid "What Sorted Means"
