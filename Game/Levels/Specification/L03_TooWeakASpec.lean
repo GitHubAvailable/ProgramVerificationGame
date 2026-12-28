@@ -9,8 +9,9 @@ Title "A Specification That Is Too Weak"
 
 Introduction
 "
-The last two levels asked whether an implementation meets its contract. This one asks the
-harder question: whether the contract is the one you meant.
+Level 1 checked that an implementation meets its contract, and Level 2 that the contract's
+assumption is needed. This level asks a harder question: whether the contract says what you
+meant.
 
 Suppose someone proposes this specification for a two-argument maximum:
 
@@ -19,9 +20,9 @@ def IsUpperBound (f : Int → Int → Int) : Prop :=
   ∀ a b, a ≤ f a b ∧ b ≤ f a b
 ```
 
-It is true of `max`. It reads plausibly. And it is **too weak**: it pins down an upper bound,
-but says nothing about the result being one of the two arguments, or about it being the
-*least* such bound.
+It is true of `max`. It reads plausibly. And it is **too weak**: it requires the result to be
+an upper bound, but says nothing about the result being one of the two arguments, or about it
+being the *least* such bound.
 
 The way to show a specification is too weak is to exhibit a second implementation that
 satisfies it and is nevertheless wrong. Not an argument in prose — a witness.
@@ -51,8 +52,8 @@ Statement upperBound_too_weak :
     goal is the same with `b` and `le_max_right`."
     intro a b
     constructor
-    · Hint "`show {a} ≤ max {a} {b} + 1` makes the goal readable, then `le_max_left` plus
-      `omega` finishes it."
+    · Hint "`show {a} ≤ max {a} {b} + 1` makes the goal readable. Then
+      `have h := le_max_left {a} {b}` and `omega` finish it."
       show a ≤ max a b + 1
       have h := le_max_left a b
       omega
@@ -60,7 +61,7 @@ Statement upperBound_too_weak :
       have h := le_max_right a b
       omega
   · Hint "Now pick any concrete pair of numbers where the two disagree. `use 0, 0` is as good
-    as any."
+    as any, and `simp` then checks that the two results differ."
     use 0, 0
     show max (0 : Int) 0 + 1 ≠ max 0 0
     simp

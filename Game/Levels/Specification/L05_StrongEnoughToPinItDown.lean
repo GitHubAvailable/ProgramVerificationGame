@@ -60,10 +60,10 @@ a contract that *admits* your implementation is easy and nearly worthless; `IsUp
 that. Writing one that *excludes everything else* is the work, and the way to check you have
 done it is to prove uniqueness, or to go hunting for a second implementation and fail.
 
-In practice you often cannot pin a function down completely, and should not want to — a
-specification that permits several correct implementations is what lets an implementation be
-replaced. World 5 is about exactly that freedom. The skill is knowing which parts of behavior
-you meant to fix and which you meant to leave open.
+In practice you often do not want to pin a function down completely: a specification that
+permits several correct implementations is what lets one implementation replace another.
+World 5 is about exactly that freedom. The skill is knowing which parts of behavior you meant
+to fix and which you meant to leave open.
 "
 
 NewTactic obtain

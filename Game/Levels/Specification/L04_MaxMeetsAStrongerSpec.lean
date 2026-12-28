@@ -47,10 +47,10 @@ Statement max_isMaxSpec : IsMaxSpec (fun a b => max a b) := by
   `rcases le_total {a} {b} with h | h` splits into those two cases."
   rcases le_total a b with h | h
   · Hint "Here `{h} : {a} ≤ {b}`, so the maximum is `{b}` — the right disjunct. `right`
-    selects it, and `max_eq_right` proves it."
+    selects it, and `exact max_eq_right {h}` proves it."
     right
     exact max_eq_right h
-  · Hint "Here `{h} : {b} ≤ {a}`, so the maximum is `{a}`. `left`, then `max_eq_left`."
+  · Hint "Here `{h} : {b} ≤ {a}`, so the maximum is `{a}`. `left`, then `exact max_eq_left {h}`."
     left
     exact max_eq_left h
 

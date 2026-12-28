@@ -15,8 +15,9 @@ hints, conclusions and inventory entries. The Chinese translation has its own no
 ## Code in prose
 
 - Put in backticks everything Lean reads: names, tactics, values and expressions.
-- Write values as Lean writes them, `true` and `false`, not 1 and 0. Where a level reads
-  `true` as a bit, say so once, where its input is introduced.
+- Write a Lean value as Lean writes it, in backticks: `false`, `[true, false, true]`. Where
+  the text means the idea rather than the value, write prose: the word 101, an odd number of
+  1s. Say once how the two correspond, where the input is introduced.
 
 ## Hints
 
