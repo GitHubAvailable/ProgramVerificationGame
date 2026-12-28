@@ -14,7 +14,7 @@
  "§0 works on the first goal, like a focus dot §1. §2 also names that\ngoal's inaccessible variables, the ones shown with a §3.":
  "§0 处理第一个目标，作用和聚焦点 §1 一样。§2 还会给这个目标中不可访问的变量命名，也就是显示时带有 §3 的那些变量。",
  "§0 was too weak because it forgot to say the result is *one of the arguments*. Add\nthat clause and you get a specification worth the name:\n\n§1\n\nBefore asking whether this one is strong enough, check that it is not *too* strong — that the\nfunction you had in mind actually satisfies it. A specification nothing can meet is useless in\na different way, and you will meet one of those shortly.\n\nSo: prove that §2 satisfies §3. The bounds are Mathlib's §4 and\n§5. For the new clause you have to say which of the two arguments the maximum is,\nand that depends on which is bigger — so split on §6, which gives you §7 in\none branch and §8 in the other.":
- "§0 太弱，是因为它忘了说结果是*两个参数之一*。把这一条加上，\n你就得到一个配得上这名字的规约：\n\n§1\n\n在问这个够不够强之前，先检查它不是*太*强——也就是你心里想的那个函数\n确实满足它。一个谁也满足不了的规约是另一种意义上的无用，而你很快\n就会遇到一个。\n\n那么：证明 §2 满足 §3。两个界是 Mathlib 的 §4 和\n§5。对新加的那一条，你得说出最大值是两个参数中的哪一个，\n而这取决于哪个更大——所以对 §6 做分情形，它在一个分支给你 §7，\n在另一个分支给你 §8。",
+ "§0 太弱，是因为它没说结果是两个参数之一。加上这一条，就得到一个名副其实的规约：\n\n§1\n\n在问它够不够强之前，先检查它是不是太强了，也就是你心里想的那个函数确实满足它。一个任何函数都无法满足的规约，是另一种意义上的无用，你很快就会遇到一个。\n\n所以：证明 §2 满足 §3。上界的部分是 Mathlib 的 §4 和 §5。对新加的条件，你需要说明最大值是哪个参数，而这取决于哪个更大。所以对 §6 分类讨论，它在一个分支中给出 §7，在另一个分支中给出 §8。",
  "§0 unfolds §1 and simplifies using only rewrites that hold by definition.\nUnlike §2, it does not rewrite with lemmas, so the goal keeps its shape. §3 works\non a hypothesis.":
  "§0 展开 §1，并且只用按定义成立的改写来化简。与 §2 不同，它不用引理改写，所以目标会保持原来的形状。§3 作用于一个假设。",
  "§0 unfolds to: for all §1, if §2 and §3, then\n§4. Introduce all of them: §5.":
@@ -64,13 +64,13 @@
  "§0 says the two states offer an observer exactly the same\nwords. Bisimilarity implies it; it does not imply bisimilarity, because a trace set forgets\n*when* a choice was made.":
  "§0 说这两个状态提供给观察者的字符串完全相同。\n双模拟蕴涵它；它不蕴涵双模拟，因为迹集合会忘掉\n选择是*何时*做出的。",
  "§0 says that §1 is one of §2 and §3, **and** is at least as large as both.\nUnlike §4 it pins its implementation down completely: every function satisfying\nit is §5.":
- "§0 说 §1 是 §2 与 §3 之一，**并且**不小于两者。\n与 §4 不同，它把自己的实现完全钉死：任何满足它的函数\n都是 §5。",
+ "§0 表示 §1 是 §2 和 §3 之一，并且不小于两者。与 §4 不同，它唯一确定了实现：任何满足它的函数都是 §5。",
  "§0 says that §1 is at least §2 and at least §3, for all §4 and §5. It\nis a *proposed* specification of a maximum function — and one of World 2's lessons is that it\nis too weak to pin one down.":
- "§0 表示对所有 §4 和 §5，§1 既不小于 §2 也不小于 §3。\n它是对取最大值函数*提议*的一份规约——而第 2 世界的一课正是：\n它太弱，钉不死任何一个函数。",
+ "§0 表示对所有 §4 和 §5，§1 既不小于 §2，也不小于 §3。它是为最大值函数提出的一个规约，而世界 2 的一课正是：它太弱，无法唯一确定一个函数。",
  "§0 says *some* bisimulation relates §1 and §2. It is\nthe largest bisimulation, so exhibiting any one of them establishes it.":
  "§0 说*存在某个*双模拟关联 §1 与 §2。它是\n最大的双模拟，所以给出其中任何一个就足以确立它。",
  "§0 satisfies the proposed contract and is not §1. So the contract\ndoes not say what its author meant.\n\nThis is the everyday failure mode of specification: not a *false* statement, but a true one\nthat permits implementations you would reject. The repair is to say more — that the result is\none of the arguments, or that it is below every other upper bound — and the habit is to\nchallenge each contract by asking which wrong program could still satisfy it.\n\nNote what you did *not* need: no transition systems, no automata. A pure function's contract\nis just a proposition about it. State machines are a model for programs that carry state, not\na prerequisite for verifying everything.":
- "§0 满足所提议的契约，却不是 §1。所以这份契约并没有说出它作者的本意。\n\n这是规约最日常的失效方式：不是一条*假*命题，而是一条真命题，\n却放行了你本会拒绝的实现。补救之道是多说一些——结果必须是两个参数之一，\n或者它不大于任何别的上界——而要养成的习惯是：对每一份契约都追问一句，\n还有哪个错误的程序照样能满足它。\n\n也请留意你*不*需要什么：没有转移系统，没有自动机。纯函数的契约\n不过是关于它的一条命题。状态机是给带状态的程序用的模型，\n而不是验证一切东西的前提。",
+ "§0 满足所提出的契约，却不是 §1。所以这个契约没有表达出作者的本意。\n\n这是规约最常见的问题：命题本身不假，却允许了你本该拒绝的实现。补救的办法是多说一些：结果是两个参数之一，或者它不大于其他任何上界。要养成的习惯是：对每个契约都问一问，还有哪个错误的程序也能满足它。\n\n还要注意你没有用到什么：没有转移系统，也没有自动机。纯函数的契约只是关于它的一个命题。状态机是为带状态的程序准备的模型，并不是验证一切的前提。",
  "§0 runs §1, and §2 only if §3 fails. After §4, it handles\neach case with whichever tactic works for it.":
  "§0 先运行 §1，只有当 §3 失败时才运行 §2。在 §4 之后，它会对每种情形使用其中可行的那个策略。",
  "§0 runs §1, and does nothing if it fails. It is useful after §2 or §3,\nwhen a tactic finishes some of the goals but not the others.":
@@ -98,7 +98,7 @@
  "§0 replaces §1 by its definition. Useful when a contract is stated about a defined\nfunction and the proof needs to see the branches inside it.":
  "§0 把 §1 替换成它的定义。当契约是关于一个已定义函数的陈述，\n而证明需要看到它内部的分支时，这很有用。",
  "§0 replaces the pair by its components, so the goal becomes a statement\nabout §1 and §2.":
- "§0 把序对换成它的两个分量，于是目标变成一个关于 §1 与 §2 的陈述。",
+ "§0 把序对换成它的两个分量，于是目标变成关于 §1 和 §2 的命题。",
  "§0 replaces the goal with §1, which must be equal to it by definition, and\n§2 does the same for a hypothesis. It is §3 for hypotheses as well as goals.":
  "§0 把目标换成 §1，两者必须按定义相等；§2 对一个假设做同样的事。可以把它看作既能作用于目标、也能作用于假设的 §3。",
  "§0 replaces the expression §1 in the goal with a new variable §2, and\nrecords §3. Use it when the argument should work for any value in place of §4, for\nexample before an induction.":
@@ -133,9 +133,9 @@
  "§0 performs §1: internal preparation, then the visible output.":
  "§0 执行 §1：先做内部准备，再给出可见的输出。",
  "§0 now says §1 is §2 for some non-negative §3. Name that §4, keep the\nsign fact, and substitute the equation: §5.":
- "§0 现在说 §1 对某个非负的 §3 而言就是 §2。给那个 §4 起名字，\n留下符号那条事实，并把等式代入：§5。",
+ "§0 现在说，对某个非负的 §3，§1 等于 §2。给这个 §4 命名，保留符号条件，并代入等式：§5。",
  "§0 now says some natural number is smaller than §1, which is §2.\n§3 evaluates the length and finds the contradiction.":
- "§0 现在说某个自然数小于 §1，而后者是 §2。\n§3 把长度算出来并找到那个矛盾。",
+ "§0 现在说某个自然数小于 §1，也就是 §2。§3 会算出长度并找到矛盾。",
  "§0 names the most recent inaccessible variables, the ones shown with a §1 such as\n§2, in order. Use it when a tactic like §3 has introduced variables you cannot refer to\notherwise.":
  "§0 按顺序给最近引入的不可访问变量命名，也就是显示时带有 §1 的变量，例如 §2。当 §3 之类的策略引入了你无法直接引用的变量时，就用它。",
  "§0 moves the assumption of an implication, or the bound variable of a §1, into the\ncontext under the name §2. Use it whenever the goal starts with §3 or §4.":
@@ -146,10 +146,10 @@
  "§0 把一个标号 §1 标记为内部的——系统确实迈出、但观察者\n无法察觉的一步。弱双模拟就是忽略这类步骤的双模拟。",
  "§0 makes the tick visible,\nbecause running a word from the front is a transition followed by the remaining run.":
  "§0 会把这次转移显式写出，因为从字符串的开头运行，就是先做一次转移，再运行剩下的部分。",
- "§0 makes the goal readable, then §1 plus\n§2 finishes it.":
- "§0 让目标变得好读，然后用 §1 加上 §2 完成它。",
+ "§0 makes the goal readable. Then\n§1 and §2 finish it.":
+ "§0 让目标更清楚。然后用 §1 和 §2 完成。",
  "§0 keeps the non-negative entries of §1 and doubles them. Its contract has to\nbe assembled from the contracts of §2 and §3, which is the point of it.":
- "§0 保留 §1 中非负的元素并把它们加倍。它的契约必须\n由 §2 和 §3 各自的契约拼装出来，这正是它的用处。",
+ "§0 保留 §1 中的非负元素，并把它们翻倍。它的契约必须由 §2 和 §3 的契约拼成，这正是设计它的目的。",
  "§0 keeps both continuations open until after the §1.": "§0 把两条后续都保留到 §1 之后。",
  "§0 is §1: insertion sort instrumented with the cost\nmodel. §2 is the sorted list, §3 the comparison count.":
  "§0 即 §1：带开销模型插桩的插入排序。\n§2 是排好序的列表，§3 是比较次数。",
@@ -182,7 +182,7 @@
  "§0 is the recognition condition. For a §1 it\nunfolds to §2: run the machine over the word and ask whether it\nfinished in an accepting state. The set of accepted words is the machine's *language*.":
  "§0 是识别条件。对 §1 而言它\n展开为 §2：让机器读完这个字符串，再问它是否\n停在接受状态。被接受的字符串的集合就是这台机器的*语言*。",
  "§0 is the pair §1. It exists so that one contract can talk about the\nquotient and the remainder together, which is the only way either of them is characterised.":
- "§0 是序对 §1。它存在的理由是让一个契约能同时谈论商和余数，\n而这也是刻画它们两者的唯一办法。",
+ "§0 是序对 §1。它的作用是让一个契约能同时描述商和余数，因为只有这样才能刻画它们。",
  "§0 is the larger of §1 and §2. World 2 asks what it takes to characterise it: being\nan upper bound of both is necessary, but — as you will show — not sufficient.":
  "§0 是 §1 与 §2 中较大的那个。第 2 世界要问的是：刻画它需要什么？\n“同时是二者的上界”是必要的，但——正如你将证明的——并不充分。",
  "§0 is the cost-tracking monad: a value §1 paired with an\naccumulated cost §2. Binding two computations adds their costs.\n\nThe costs are *annotations in a declared cost model*, not measured runtime.":
@@ -190,7 +190,7 @@
  "§0 is the *saturated* transition relation: a §1-step with any amount\nof internal work allowed before and after, and §2 itself answerable by standing still.":
  "§0 是*饱和*转移关系：一步 §1，前后允许夹杂任意多的\n内部工作，而 §2 本身可以用原地不动来应答。",
  "§0 is supposed to hold for *every* list. Ask it about the empty one:\n§1.":
- "§0 本该对*每个*列表都成立。拿空列表去问它：\n§1。",
+ "§0 应该对每个列表都成立。把它用在空列表上：§1。",
  "§0 is sorted — equal neighbours are fine, because §1 is reflexive. §2 is not.\n\nThat is one half of the contract. The next two levels show that it is only half, by exhibiting\ntwo programs that each satisfy one half and are plainly not sorting algorithms.":
  "§0 是排好序的——相等的相邻元素没问题，因为 §1 是自反的。§2 不是。\n\n这是契约的一半。接下来两关通过举出两个各满足一半、却显然不是排序算法的程序，\n表明它确实只是一半。",
  "§0 is simulated by §1, so by §2 every behavior of the early\nchooser is a behavior of the late one.\n\nLook at where the two §3-steps went. Both §4 and §5 were answered by the *same* state\n§6, because §7 has kept both options open and can therefore match either commitment. A\nsimulation is allowed to be many-to-one like that.\n\nWhich should make you suspicious about the other direction, where the single state §8 would\nhave to be matched by a single state of §9 — and neither §10 nor §11 can do\neverything §12 can.":
@@ -225,8 +225,8 @@
  "§0 直接排到最前面，所以两个列表相等，没有什么要重排的。先 §1，再 §2。",
  "§0 goes at the front, and the rest of the list is untouched, so membership is\nimmediate: §1.":
  "§0 排到最前面，而列表其余部分原封不动，所以属于关系是立刻的：§1。",
- "§0 forces §1 into the range §2: it returns §3 if §4 is below the\nrange, §5 if above, and §6 otherwise. Its contract only makes sense when §7.":
- "§0 把 §1 压进区间 §2：若 §4 低于区间则返回 §3，\n高于则返回 §5，否则返回 §6。它的契约只有在 §7 时才有意义。",
+ "§0 forces §1 into the range from §2 to §3, both included: it returns §4\nif §5 is below the range, §6 if above, and §7 otherwise. Its contract only makes sense when §8.":
+ "§0 把 §1 限制在 §2 到 §3 之间（包括两端）：如果 §5 小于下界就返回 §4，大于上界就返回 §6，否则返回 §7。它的契约只有在 §8 时才有意义。",
  "§0 exposes the single comparison, and\n§1 charges it and pushes the cost through the bind.":
  "§0 把那一次比较暴露出来，而 §1 给它计费，并把开销推过 bind。",
  "§0 exposes one recursive call followed by one\ninsertion, and §1 shows that their costs\nadd.":
@@ -260,7 +260,7 @@
  "§0 changes the goal to §1. Use it in a case that cannot happen, and then derive a\ncontradiction from the hypotheses.":
  "§0 把目标变成 §1。在不可能发生的情形中使用它，然后从假设中推出矛盾。",
  "§0 carries the assumption §1. It is fair to ask whether that assumption is\ndoing anything, or whether it is there out of habit.\n\nThe way to find out is to try to do without it. If the postcondition held regardless, the\nprecondition would be removable. Show instead that it is **not**: find values of §2, §3\nand §4 for which the conclusion of §5 is false.\n\nThink about what §6 does when the range is empty — when §7. The first branch fires\non §8 and returns §9, which is above §10. So §11, §12, §13 should do it.\n\nAs in World 1, an existence claim is settled by producing the thing, and then checking it.":
- "§0 带着假设 §1。有理由问问这个假设究竟起不起作用，\n还是只是出于习惯摆在那里。\n\n弄清楚的办法是试着不要它。如果后置条件无论如何都成立，那前置条件就可以去掉。\n请反过来表明它**不能**去掉：找出一组 §2、§3\n和 §4 的值，使得 §5 的结论为假。\n\n想一想区间为空时——也就是 §7 时——§6 会做什么。第一个分支在\n§8 时触发并返回 §9，而它高于 §10。所以 §11、§12、§13 应该就行。\n\n和第一世界一样，存在性论断靠把那个东西拿出来、再检查一下来了结。",
+ "§0 带有假设 §1。不妨问一问：这个假设真的有用，还是只是出于习惯写上的？\n\n要弄清楚，就试着去掉它。如果后置条件无论如何都成立，前置条件就可以删掉。请证明恰恰相反：找出 §2、§3 和 §4 的值，使 §5 的结论不成立。\n\n想一想区间为空（即 §7）时 §6 会做什么。第一个分支在 §8 时触发，返回 §9，而它比 §10 大。所以 §11、§12、§13 应该可以。\n\n和世界 1 一样，证明存在性论断的方法是给出一个实例，再检查它。",
  "§0 can do §1 but not §2. The mirror image of the §3 case.":
  "§0 能做 §1 但不能做 §2。§3 那一情形的镜像。",
  "§0 can do §1 but not §2. Ask the simulation to answer §3 and there is\nnowhere for it to go: §4, then\n§5.":
@@ -282,7 +282,7 @@
  "§0\n\n§1 is associative, so it does not matter whether you combine the parity you have already\naccumulated with the next symbol, or the next symbol with the parity of the rest.":
  "§0\n\n§1 满足结合律，所以你是把已累积的奇偶性与下一个符号合并，\n还是把下一个符号与其余部分的奇偶性合并，并无区别。",
  "§0\n\n§1 does not characterise §2: some function satisfies it while disagreeing with\n§3 somewhere.":
- "§0\n\n§1 并不能刻画 §2：有函数满足它，却在某处与 §3 不一致。",
+ "§0\n\n§1 不能刻画 §2：有的函数满足它，却在某处与 §3 不同。",
  "§0\n\n§1 can perform a saturated §2: the invisible step, then the visible one. This is the\ncomposite with which the delayed implementation answers the specification's immediate output.":
  "§0\n\n§1 可以走出一步饱和的 §2：先是那步不可见的，再是可见的。延迟实现\n正是用这个复合步骤来应答规约那一下立即的输出。",
  "§0\n\nWithout §1, the conclusion of §2 fails.": "§0\n\n没有 §1，§2 的结论就不成立。",
@@ -297,7 +297,7 @@
  "§0\n\nThe sum of a concatenation is the sum of the parts.":
  "§0\n\n一次拼接的和，就是各段的和。",
  "§0\n\nThe strengthened specification admits exactly one implementation: any function satisfying it\nis §1.":
- "§0\n\n加强后的规约恰好只容许一个实现：任何满足它的函数都是 §1。",
+ "§0\n\n加强后的规约只容许一个实现：任何满足它的函数都是 §1。",
  "§0\n\nThe room's occupancy never exceeds its capacity.":
  "§0\n\n房间的人数从不超出它的容量。",
  "§0\n\nThe remainder is smaller than the divisor — the second half of the division contract, and the\nhalf that needs the divisor to be positive.":
@@ -354,7 +354,7 @@
  "§0\n\nReading the first symbol of a word performs one transition, and then the rest of the word is\nread from the new state. This is the equation that turns \"running a machine\" into a recursion\nyou can do induction on.":
  "§0\n\n读入一个字符串的首个符号就进行一次转移，余下的部分再从新状态读起。\n正是这条等式把“运行一台机器”变成了一个你可以对之做归纳的递归。",
  "§0\n\nQuotient and remainder satisfy the two-part division contract whenever the divisor is\npositive.":
- "§0\n\n只要除数为正，商与余数就满足两部分的除法契约。",
+ "§0\n\n只要除数为正，商和余数就满足两部分的除法契约。",
  "§0\n\nPutting the same element on the front of two rearrangements leaves them rearrangements.":
  "§0\n\n在两个互为重排的列表前面放上同一个元素，它们仍然互为重排。",
  "§0\n\nPeel one step off an execution, or build one on. Use it to exhibit a concrete behavior one\ntransition at a time.":
@@ -374,7 +374,7 @@
  "§0\n\nNothing is lost by dividing: the quotient times the divisor, plus the remainder, is the\noriginal. The first half of the division contract.":
  "§0\n\n做除法不会丢失任何东西：商乘以除数，加上余数，就是\n原来的数。这是除法契约的前一半。",
  "§0\n\nNo total function can return a valid index into every list, because the empty list has none.":
- "§0\n\n没有全函数能对每个列表都返回一个合法下标，因为空列表一个也没有。",
+ "§0\n\n没有全函数能为每个列表返回一个合法下标，因为空列表没有下标。",
  "§0\n\nNo simulation relates the late chooser to the early one: simulation is genuinely\ndirectional.":
  "§0\n\n没有模拟把晚做选择者与早做选择者关联起来：模拟确实是有方向的。",
  "§0\n\nMathlib's §1 satisfies the strengthened specification.":
@@ -411,13 +411,13 @@
  "§0\n\nEvery list is a rearrangement of itself — which is exactly why the permutation clause alone\ndoes not specify sorting.":
  "§0\n\n每个列表都是它自己的一个重排——这恰恰就是为什么单有排列这一条\n并不能刻画排序。",
  "§0\n\nEvery element of the output is non-negative and even.":
- "§0\n\n输出的每个元素都非负且是偶数。",
+ "§0\n\n输出的每个元素都非负且为偶数。",
  "§0\n\nDiscarding the cost turns the instrumented sort into Mathlib's ordinary insertion sort.":
  "§0\n\n把开销丢掉，就把被插桩的排序变成了 Mathlib 普通的插入排序。",
  "§0\n\nCosts add along a sequence of computations. It is the only thing about §1 a cost proof\nreally needs, and it is why the cost of a sort is the sum of the costs of its insertions.":
  "§0\n\n开销沿着一串计算累加。这是一个开销证明关于 §1 真正需要知道的\n唯一一件事，也是为什么一次排序的开销就是它各次插入开销之和。",
  "§0\n\nClamping into a non-empty range produces a value inside that range.":
- "§0\n\n压进一个非空区间，得到的值落在那个区间里面。",
+ "§0\n\n把值限制到非空区间，得到的值一定在区间内。",
  "§0\n\nChain two rearrangements.": "§0\n\n把两次重排串起来。",
  "§0\n\nChain two inequalities. In the sortedness proof it is what carries *§1 is below the head*\nthrough to *§2 is below everything after the head*.":
  "§0\n\n把两个不等式串起来。在排好序的证明里，正是它把*§1 不大于表头*\n传递成*§2 不大于表头之后的一切*。",
@@ -460,13 +460,13 @@
  "You proved a property of *every* finite execution of the system, and the only thing you\nchecked by hand was what one deposit and one withdrawal do.\n\nThis is the first of the game's two clear wins from CSlib. The induction over executions is\nnot hard, but it is the same induction every time, for every system and every invariant. It\nlives in §0 so that you never write it again — and because it is stated for\nan arbitrary §1 and an arbitrary predicate, it applies to the next system you model without\nany changes.\n\nKeep the shape in mind: **find the invariant, prove it survives one step, inherit the rest.**":
  "你证明了该系统*每一条*有限执行都具有的一条性质，而你亲手验证的，\n只有一次存款和一次取款各自做了什么。\n\n这是本游戏中 CSlib 两处明显收益中的第一处。对执行作归纳并不难，\n但每一次都是同一个归纳，对每一个系统、每一条不变式都如此。它被安放在 §0 里，\n好让你再也不必重写一遍——而且因为它是针对任意的 §1 和任意的谓词叙述的，\n它不加改动就能用在你建模的下一个系统上。\n\n记住这个套路：**找到不变式，证明它能挺过一步，其余的自然继承下来。**",
  "You have to *build* a counterexample function. Anything that overshoots will do — try\n§0.":
- "你得*造*一个反例函数出来。任何“超出一点”的东西都行——试试 §0。",
+ "你需要构造一个反例函数。任何比最大值大一点的函数都可以，试试 §0。",
  "You have the two halves. State the contract from Level 3 and discharge it.\n\n§0\n\nThe proof is the pair of theorems you already have. That is deliberate: a correctness theorem\nshould be a thin statement over results proved elsewhere, because it is the statement users\nread and the statement that must not drift. If this level were hard, the decomposition would\nbe wrong.":
  "两半你都有了。把第三关的契约陈述出来并了结它。\n\n§0\n\n证明就是你已经有的那一对定理。这是有意的：一个正确性定理应当是架在别处证出的结果之上的\n一层薄薄的陈述，因为它是用户会读的那个陈述，也是不能走样的那个陈述。\n如果这一关很难，那说明分解做错了。",
  "You have characterised the machine's language: not *these words are accepted*, but *these and\nno others*.\n\nNotice the division of labour. §0 contributed the definition of acceptance, which is\nthe same for every deterministic automaton anyone will ever write. §1\ncontributed the one fact specific to this machine. The general definition and the specific\ntheorem met, and the result was a statement about an infinite set of words.\n\nThat division is what a library is for, and it is the shape of everything that follows.":
  "你刻画了这台机器的语言：不仅“接受这些字符串”，而且“仅接受这些字符串”。\n\n请注意其中的分工。§0 定义了接受，这个定义对任何人写的任何确定性自动机都一样。§1 提供了这台机器特有的那一个事实。一般的定义和具体的定理结合起来，得到的是一个关于无穷多个字符串的陈述。\n\n这种分工正是库存在的意义，后面的一切也都遵循这个模式。",
- "You can now describe what a program does. This world is about saying what it *should* do.\n\nA specification in Lean is an ordinary proposition: a precondition on the input, a\npostcondition relating input to output, and an arrow between them. No separate program logic,\nno Hoare triples — for a pure function the arrow *is* the contract.\n\nThe work is rarely in proving a contract. It is in noticing that the contract you wrote is not\nthe one you meant. So this world spends its time on the ways a specification goes wrong: too\nweak, and it admits programs you would reject; too strong, and no program can satisfy it; and\nmissing an assumption, so that it is simply false.\n\nBy the end you will have seen the sharpest standard there is — a contract that pins its\nimplementation down completely — and the reason you do not always want it.":
- "你现在能描述一个程序做了什么。本世界讲的是说出它*应当*做什么。\n\nLean 里的规约就是一个普通命题：一个关于输入的前置条件，一个把输入与输出联系起来的\n后置条件，以及它们之间的一个箭头。没有另一套程序逻辑，没有 Hoare 三元组——\n对纯函数而言，那个箭头*就是*契约。\n\n难处很少在于证明一个契约。难处在于察觉你写下的契约并不是你想说的那个。所以本世界\n把时间花在规约会出错的那几种方式上：太弱，它就容纳你会拒绝的程序；太强，就没有程序\n能满足它；还有少了一条假设，于是它干脆就是假的。\n\n到本世界结束时，你会见到最锋利的那个标准——一个把自己的实现完全钉死的契约——\n以及你为什么并不总想要它。",
+ "You can now describe what a program does. This world is about saying what it *should* do.\n\nA specification in Lean is an ordinary proposition: a precondition on the input, a\npostcondition relating input to output, and an arrow between them. For a pure function you\nneed no separate program logic, such as the Hoare triples of other verification tools: the\narrow *is* the contract.\n\nThe work is rarely in proving a contract. It is in noticing that the contract you wrote is not\nthe one you meant. So this world spends its time on the ways a specification goes wrong: too\nweak, and it admits programs you would reject; too strong, and no program can satisfy it; and\nmissing an assumption, so that it is simply false.\n\nBy the end you will have seen the sharpest standard there is — a contract that pins its\nimplementation down completely — and the reason you do not always want it.":
+ "你已经能描述程序做了什么。本世界讲的是如何说清它应当做什么。\n\n在 Lean 中，规约就是一个普通的命题：一个关于输入的前置条件，一个联系输入和输出的后置条件，以及连接两者的箭头。对纯函数来说，不需要另一套程序逻辑（比如其他验证工具使用的 Hoare 三元组）：这个箭头本身就是契约。\n\n难点很少在于证明契约，而在于发现你写下的契约并不是你想要的那个。所以本世界专门讨论规约出错的几种方式：太弱，会放行你本该拒绝的程序；太强，没有任何程序能满足它；漏掉一条假设，它干脆就是假的。\n\n学完本世界，你会见到最高的标准：一个能唯一确定实现的契约。你也会明白为什么并不总是需要它。",
  "Write the run as one transition followed by the rest:\n§0. Then §1 leaves the\nobligation that the state after one tick is not §2, and\n§3 checks it for all four states.":
  "把这次运行写成一个转移接上剩下的运行：§0。然后 §1 会留下一个目标：进行一次转移之后的状态不是 §2。§3 会对全部四个状态检查这一点。",
  "Worlds 1 and 2 gave you one model and one contract at a time. This world is about proofs that\ndo not have to be redone.\n\nThe central idea is the **invariant**: a property that holds at the start and survives every\nsingle step, and therefore holds forever. Stated that way it is a theorem about transition\nsystems in general, not about your program — which means somebody can prove it once and\neverybody can use it. CSlib has, and you will prove the same safety property twice, once by\nhand and once by appealing to it, so that the difference is visible rather than asserted.\n\nYou will also meet the other kinds of reuse: a helper lemma factored out because the larger\nargument needs it, an invariant of a data structure rather than of a machine, and an\nequivalence between two functions that lets you transport what you know about one onto the\nother.\n\nAnd you will meet the thing that makes invariant proofs hard — that the property you want is\nusually not the property you can prove, and has to be strengthened first.":
@@ -480,13 +480,13 @@
  "With §0, §1, §2 and §3 in the context the goal is linear. §4.":
  "上下文里有了 §0、§1、§2 和 §3，目标就是线性的了。§4。",
  "With §0 the right-hand side is §1, so §2 makes the\ngoal §3. Then §4, §5, §6 and §7 together force it, and\n§8 can see that once the disjunction is in the context.":
- "有了 §0，右边就是 §1，所以 §2 把目标变成\n§3。接着 §4、§5、§6 和 §7 合起来就逼出了它，而一旦那个析取\n进了上下文，§8 就能看出来。",
+ "有了 §0，右边就是 §1，所以 §2 把目标变成 §3。接着，§4、§5、§6 和 §7 合在一起就能推出它；析取已经在上下文中，§8 可以直接得出结论。",
  "With an empty range there is nowhere inside it to land, so §0 cannot put anything there.\nThe precondition is load-bearing.\n\nThis is a habit worth keeping. Every assumption in a theorem is a promise the caller has to\nkeep, and an assumption nobody needs is a promise you extracted for nothing. When you write a\ncontract, ask of each hypothesis: what breaks without it? If nothing does, delete it. If\nsomething does, you have just learned what the function actually requires.\n\nThe next three levels ask the mirror question — not *is this assumption needed* but *is this\nconclusion enough*.":
- "区间为空时里面根本没有地方可落，所以 §0 没法把任何东西放进去。\n前置条件是承重的。\n\n这个习惯值得保留。定理里的每个假设都是调用方必须兑现的承诺，而一个没人需要的\n假设，就是你白要来的一份承诺。写契约时，对每条假设都问一句：没有它什么会坏掉？\n如果什么都不坏，就删掉它。如果有东西坏掉，你就刚刚弄清了这个函数真正要求什么。\n\n接下来三关问的是镜像的问题——不是*这条假设是否必要*，而是*这个结论是否够用*。",
+ "区间为空时，里面没有任何位置可以落脚，所以 §0 无法把任何值放进去。前置条件不可或缺。\n\n这是一个值得保持的习惯。定理中的每个假设都是调用者必须遵守的承诺，而一个没人需要的假设，就是平白多要来的承诺。写契约时，对每个假设都问一句：没有它，什么会出问题？如果什么都不会，就删掉它；如果有，你就弄清了这个函数真正需要什么。\n\n接下来三关问的是反过来的问题：不是“这个假设是否必要”，而是“这个结论是否足够”。",
  "Which word you need depends on which state §0 is, so split first: §1.":
  "需要哪个字符串取决于 §0 是哪个状态，所以先分类讨论：§1。",
  "Which argument the maximum equals depends on which is bigger.\n§0 splits into those two cases.":
- "最大值等于哪个参数取决于哪个更大。\n§0 把它拆成那两种情形。",
+ "最大值等于哪个参数，取决于哪个更大。§0 会分出这两种情形。",
  "Which States Can You Reach": "哪些状态可达",
  "Where the New Element Goes": "新元素去了哪里",
  "What the Machine Computes": "机器计算什么",
@@ -511,7 +511,7 @@
  "Unfold §0 on both sides — §1 also rewrites with the induction\nhypothesis §2 — and then the two sides differ only in how the additions are\nbracketed, which §3 settles.":
  "把两边的 §0 都展开——§1 同时还用归纳假设 §2 改写——\n之后两边就只差加法如何加括号了，而 §3 了结它。",
  "Unfold §0 and compute. §1 followed by §2 evaluates the\nbranches and finds the contradiction.":
- "把 §0 展开并计算。§1 接上 §2 会把各分支\n求值出来，并找到那个矛盾。",
+ "展开 §0 并计算。先 §1，再 §2，就会对各分支求值并找出矛盾。",
  "Unfold the definition: §0. What is left is the arithmetic side\ncondition, which §1 discharges from §2.":
  "把定义展开：§0。剩下的是那个算术旁条件，由 §1 从 §2 把它了结。",
  "Unfold the acceptance condition and the machine:\n§0. Membership in the one-element set\n§1 is just an equation, so §2 will clear that away too.":
@@ -522,7 +522,7 @@
  "把两个定义都展开，并用「在范围内」这条假设把取下标求值出来：\n§0。",
  "Understand Program Behavior": "理解程序的行为",
  "Two things left: that your function really is an upper bound, and that it differs from\n§0 somewhere. Split them with §1.":
- "还剩两件事：你的函数确实是个上界，以及它在某处与 §0 不同。用 §1 把它们拆开。",
+ "还剩两件事：你的函数确实是上界，以及它在某处与 §0 不同。用 §1 把它们分开。",
  "Two systems that offer an observer exactly the same words, and differ in when they decide.\n\n§0 does an §1, and *then* either a §2 or a §3:\n\n§4\n\n§5 has two different §6-steps, one of which has already committed to §7 and the\nother to §8:\n\n§9\n\nAn observer sees §10, then §11 or §12, from either. But the systems are not interchangeable,\nand this level and the next show in which direction they fail to be.\n\nStart with the direction that works. Every move §13 makes can be answered by\n§14, because §15 can still do whatever §16 or §17 can. The relation is\n\n§18\n\nProve it is a simulation. Both systems are finite, so splitting on every state, label and\ntarget settles most of it outright; the handful of goals that survive are the real steps, and\neach needs the state §19 answers with.":
  "两个系统提供给观察者完全相同的字符串，区别在于它们何时做决定。\n\n§0 先做一个 §1，*然后*做 §2 或 §3 之一：\n\n§4\n\n§5 有两条不同的 §6 步，其中一条已经承诺 §7，另一条已经承诺 §8：\n\n§9\n\n观察者从任一个系统看到的都是 §10，然后是 §11 或 §12。但这两个系统不可互换，\n而本关和下一关会表明它们在哪个方向上不可互换。\n\n从行得通的那个方向开始。§13 所做的每一步都能被 §14 应答，因为 §15 仍然能做\n§16 或 §17 能做的任何事。关系是\n\n§18\n\n证明它是一个模拟。两个系统都是有限的，所以对每个状态、标号和目标做分情形，大部分就直接了结了；\n活下来的那几个目标是真正的步骤，每一个都需要给出 §19 用来应答的那个状态。",
  "Two steps, chained. §0 moves from §1 to\n§2, and §3 moves from there to §4:\n§5.":
@@ -530,9 +530,9 @@
  "Two programs, one answer. §0 recurses and adds on the way back out; §1 carries a\nrunning accumulator and returns it at the end — which is what a loop compiles to:\n\n§2\n\nProve they agree: §3.\n\nTry it directly and the induction fails, for exactly the reason World 1's §4 failed.\nThe recursive call is §5, not §6, so an induction hypothesis\nabout the accumulator §7 is useless — you need one about *every* accumulator.\n\nSo prove the general statement first:\n\n§8\n\nand read the answer off at §9. This is the same manoeuvre as World 1, in a setting with\nno machine in sight: the accumulator is the state, and a statement about one starting state\ndoes not induct.":
  "两个程序，一个答案。§0 一路递归下去再在回来的路上做加法；§1 带着一个\n运行中的累加器，最后把它返回——这正是循环编译出来的样子：\n\n§2\n\n证明它们一致：§3。\n\n直接去试，归纳会失败，原因恰好和第一世界的 §4 失败时一样。\n递归调用是 §5，不是 §6，所以一个关于累加器 §7 的归纳假设毫无用处——\n你需要的是关于*每个*累加器的。\n\n所以先证明一般的陈述：\n\n§8\n\n再在 §9 处把答案读出来。这和第一世界是同一招，只是场景里连机器的影子都没有：\n累加器就是状态，而一个关于单个起始状态的陈述归纳不起来。",
  "Two of the three clauses are Mathlib lemmas.\n§0 supplies them and leaves you the\ninteresting one.":
- "三个条款中有两个是 Mathlib 的引理。§0 会把它们填上，留给你有意思的那一个。",
- "Two obligations, one implementation, and neither obligation would have been enough alone.\n\nThat is the pattern you will see again in the capstone. Real contracts are conjunctions,\nbecause a single property is almost never specific enough to rule out the degenerate\nimplementations: returning nothing, returning the input unchanged, returning zero. When you\nwrite a specification, the useful question is not *is this true of my program* but *what else\nis this true of*.":
- "两项义务、一个实现，而两项义务单拿出任何一项都不够。\n\n这正是你在压轴部分会再次见到的模式。真实的契约都是合取，因为单个性质几乎从不\n足够具体到排除那些退化的实现：什么也不返回、原样返回输入、返回零。写规约时，\n有用的问题不是*这对我的程序成立吗*，而是*这还对什么成立*。",
+ "三个条件中有两个是 Mathlib 的引理。§0 会填上它们，只留下有意思的那个。",
+ "Two obligations, one implementation, and neither obligation would have been enough alone.\n\nYou will see the pattern again in World 4, where sorting has a two-part contract too. Real\ncontracts are conjunctions, because a single property is almost never specific enough to rule\nout the degenerate implementations: returning nothing, returning the input unchanged,\nreturning zero. When you write a specification, the useful question is not *is this true of\nmy program* but *what else is this true of*.":
+ "两项要求，一个实现，而单靠其中任何一项都不够。\n\n你会在世界 4 再次看到这种模式，那里的排序也有一个由两部分组成的契约。实际的契约通常都是合取，因为单个性质几乎不足以排除那些退化的实现：什么都不返回、原样返回输入、返回零。写规约时，有用的问题不是“这对我的程序成立吗”，而是“这还对什么成立”。",
  "Two levels, two theorems, and the second needed the first.\n\nThat is worth pausing on, because it is the only way large proofs are ever built. §0\nis not interesting in itself — nobody wants to know it. It is interesting because it is the\nright *shape*: it says what happens to §1 when a list is built by §2, and anything that\nbuilds lists with §3 can now be reasoned about.\n\nChoosing lemmas by shape rather than by interest is the skill. A good one is stated in terms\nof the operations your proofs actually produce.":
  "两关，两个定理，而第二个用上了第一个。\n\n这值得停一下，因为大的证明从来只能这样搭起来。§0 本身并不有趣——\n没人想知道它。它有趣是因为它的*形状*对：它说的是当一个列表由 §2 搭起来时\n§1 会怎样，于是任何用 §3 搭列表的东西现在都能推理了。\n\n按形状而不是按趣味来挑引理，这是手艺所在。好的引理是用你的证明真正产生的那些运算\n来陈述的。",
  "Two independent claims. §0 splits them.": "两个互相独立的论断。§0 把它们拆开。",
@@ -566,7 +566,7 @@
  "The traffic-light controller. Each tick advances §0, and nothing\nleads into §1 — which is why, started in §2, it never gets there.":
  "交通灯控制器。每一拍推进 §0，而且没有任何转移\n通向 §1——这正是它从 §2 出发后永远到不了那里的原因。",
  "The strengthened contract is satisfiable, and §0 satisfies it.\n\nThat is only half of what you want to know. A contract can be satisfiable and still be wrong —\n§1 was. The question the next level settles is whether this one is tight: whether\nit leaves room for any implementation other than the one you meant.":
- "加强后的契约是可满足的，而 §0 满足它。\n\n这只是你想知道的一半。一个契约可以既可满足又是错的——§1 就是。\n下一关要了结的问题是，这一个是否紧：它有没有给除了你本来想要的那个之外的\n实现留下余地。",
+ "加强后的契约是可满足的，§0 就满足它。\n\n但这只是你想知道的一半。契约可以是可满足的，却仍然是错的，§1 就是这样。下一关要回答的是：这个契约是否足够精确，也就是除了你想要的那个实现，它是否还容许其他实现。",
  "The step §0 has to be answered. Ask the simulation for the answer:\n§1.":
  "那一步 §0 必须被应答。向模拟索要这个应答：§1。",
  "The statement about the start state is not strong enough to induct on: the induction\nstep runs the machine from a state that is not §0. Prove the stronger statement about\nevery state that is not §1, after first saying how it gives the goal:\n\n§2\n\nThe part after §3 applies §4 to the start state, which is not §5. What remains to\nprove is §6 itself.":
@@ -599,8 +599,8 @@
  "The operations a bank account accepts: §0 and §1.": "银行账户接受的操作：§0 与 §1。",
  "The observable actions of World 5's choice systems: §0, then one of §1 and §2.":
  "第五世界两个选择系统的可观察动作：§0，然后是 §1 与 §2 之一。",
- "The most famous contract in programming is the one for integer division, and it has two parts\nthat only mean something together:\n\n§0\n\nThe first says nothing was lost. The second says the remainder was reduced as far as it goes.\nDrop the first and §1 is fine; drop the second and §2 is fine. Neither\nis division.\n\n§3 returns the pair §4. Prove it satisfies both clauses — under the\nprecondition §5, which you should expect by now to be load-bearing. (It is: Lean defines\n§6, so the second clause fails outright at §7.)\n\nTwo library facts do the work, and the contract is written in the direction they state it:\n§8 is the first clause and\n§9 is the second.":
- "编程里最有名的契约是整数除法的那个，它有两部分，只有合起来才有意义：\n\n§0\n\n第一条说什么也没丢。第二条说余数已经减到不能再减。去掉第一条，§1 也行；\n去掉第二条，§2 也行。两者都不是除法。\n\n§3 返回序对 §4。证明它满足两条——在前置条件 §5 之下，\n到现在你该料到它是承重的了。（它确实是：Lean 定义 §6，所以第二条在\n§7 时直接不成立。）\n\n两条库里的事实完成这件事，而契约就按它们陈述的方向写：\n§8 是第一条，\n§9 是第二条。",
+ "The most famous contract in programming is the one for integer division, and it has two parts\nthat only mean something together:\n\n§0\n\nThe first says nothing was lost. The second says the remainder was reduced as far as it goes.\nDrop the first and §1, §2 is fine; drop the second and §3, §4 is fine. Neither\nis division.\n\n§5 returns the pair §6. Prove it satisfies both clauses — under the\nprecondition §7, which you should expect by now to be load-bearing. (It is: Lean defines\n§8, so the second clause fails outright at §9.)\n\nTwo library facts do the work, and the contract is written in the direction they state it:\n§10 is the first clause and\n§11 is the second.":
+ "编程中最有名的契约是整数除法的契约，它有两部分，只有合在一起才有意义：\n\n§0\n\n第一部分说没有丢失任何东西，第二部分说余数已经减到最小。去掉第一部分，§1、§2 也能满足；去掉第二部分，§3、§4 也能满足。两者都不是除法。\n\n§5 返回序对 §6。证明它满足这两部分，前提是前置条件 §7。到现在你应该能料到，这个前置条件不可或缺。（确实如此：Lean 规定 §8，所以当 §9 时第二部分直接不成立。）\n\n两条库中的事实完成了这项工作，契约也按它们的方向书写：§10 是第一部分，§11 是第二部分。",
  "The mirror image.": "镜像的一半。",
  "The machine starts in §0, so it is already there. The empty word will do:\n§1, and the remaining goal computes.":
  "机器从 §0 出发，所以它本来就在那里。空串就够了：§1，剩下的目标可以直接算出来。",
@@ -612,8 +612,6 @@
  "机器和程序给出一致的结果，尽管它们的状态类型完全不同。\n\n这就是抽象：把程序真正拥有的状态映到一个更小的集合，而这个集合仍然决定答案。选出好的抽象是验证工作中最需要功夫的部分。抽象太粗，你想要的性质就推不出来；太细，又什么也没有简化。\n\n现在你掌握了整套术语：状态、转移、运行、可达性、不变式，以及抽象。世界 2 会换一个话题：从描述程序做了什么，转到说明它应当做什么。",
  "The loop and the recursion agree, for every list.\n\nThis is **functional equivalence**, and it is the first time in the game two different programs\nhave been compared rather than one program compared with a specification. It is the question\nWorld 5 is entirely about, in settings where the two programs do not even have the same type.\n\nThe technique is worth naming, because you have now used it three times: in World 1 for the\nautomaton's starting state, in World 1 again for the traffic light, and here for an\naccumulator. Whenever a recursive call changes something the statement mentions, the statement\nmust quantify over that thing before the induction, not after.":
  "循环与递归一致，对每个列表都如此。\n\n这就是**函数等价**，也是游戏里第一次比较两个不同的程序，而不是拿一个程序去对规约。\n第五世界整个讲的就是这个问题，而且是在两个程序连类型都不相同的场景里。\n\n这个技巧值得点名，因为你现在已经用过三次了：第一世界里为自动机的起始状态，\n第一世界里又为交通灯，以及这里为一个累加器。只要递归调用改变了陈述所提到的某样东西，\n陈述就必须在归纳*之前*对那样东西做量化，而不是之后。",
- "The last two levels asked whether an implementation meets its contract. This one asks the\nharder question: whether the contract is the one you meant.\n\nSuppose someone proposes this specification for a two-argument maximum:\n\n§0\n\nIt is true of §1. It reads plausibly. And it is **too weak**: it pins down an upper bound,\nbut says nothing about the result being one of the two arguments, or about it being the\n*least* such bound.\n\nThe way to show a specification is too weak is to exhibit a second implementation that\nsatisfies it and is nevertheless wrong. Not an argument in prose — a witness.":
- "前两关问的是一个实现是否满足它的契约。这一关问的是更难的问题：\n这个契约是不是你本来想要的那个。\n\n假设有人为二元最大值提出了这个规约：\n\n§0\n\n它对 §1 成立。读起来也像那么回事。而它**太弱**：它钉住了一个上界，\n却完全没说结果是两个参数之一，也没说它是*最小*的这样的界。\n\n表明一个规约太弱的办法，是举出第二个满足它、却仍然是错的实现。\n不是一段散文论证——是一个见证。",
  "The invariant holds: insertion never breaks sortedness.\n\nCompare the shape with the transition-system proofs earlier in this world. There, an invariant\nwas a property of states, preserved by each transition. Here it is a property of a data\nstructure, preserved by each operation. The second is not a metaphor for the first — it is the\nsame idea, and the reason a §0 does not appear as an §1 is only that there is one\noperation and no notion of *the current list* persisting between calls.\n\nIn World 4 this lemma becomes one of the two halves of a correctness proof for a real sorting\nalgorithm. The other half is the permutation property, and the structure of its proof will\nlook familiar.":
  "不变式成立：插入从不破坏排好序。\n\n把它的形状和本世界前面那些转移系统的证明比一比。在那里，不变式是状态的性质，\n被每个转移所保持。在这里，它是数据结构的性质，被每个操作所保持。后者不是前者的比喻——\n它就是同一个想法，而一个 §0 之所以没有以 §1 的面目出现，只是因为这里只有一个操作，\n也没有「当前这个列表」在两次调用之间持续存在的概念。\n\n在第四世界，这条引理会成为一个真实排序算法的正确性证明的两半之一。另一半是排列性质，\n而它那个证明的结构你会觉得眼熟。",
  "The implementation challenges. §0, then split on everything and let\n§1 discard the impossible combinations:\n§2.":
@@ -633,11 +631,11 @@
  "The controller never breaks, and you proved it without examining a single run.\n\nWhat carried the argument was not anything about traffic lights. It was the pattern: a\nproperty true at the start, preserved by one step, and therefore true always. The property has\na name — an **invariant** — and the pattern is the single most useful idea in program\nverification.\n\nYou did the induction by hand here. In World 3 you will meet the same argument again, stated\nonce and for all as a theorem about transition systems in general, and you will not have to\nwrite it again.":
  "控制器永远不会坏，而你没有考察任何一次运行就证明了这一点。\n\n支撑这个论证的并不是交通灯本身的任何性质，而是一个模式：一个性质在起点成立，每走一步都保持，因而永远成立。这样的性质有一个名字，叫**不变式**；而这个模式是程序验证中最有用的一个思想。\n\n这里的归纳是你亲手做的。在世界 3，你会再次遇到同样的论证，它被一次性地陈述成关于一般转移系统的定理，你就不必再写一遍了。",
  "The contract of a composition, assembled from the contracts of its parts.\n\nThat is the only way proofs survive contact with real code. Nobody verifies a thousand-line\nfunction; they verify the twenty functions it calls and compose the results. The composition\nstep is where the reasoning happens, and you have just done one: the §0 gave you the\nprecondition that the §1's postcondition needed.\n\nWorld 2 is done. You can write a contract, check it is satisfiable, check it is tight, check\nits assumptions are needed, and assemble it from smaller ones. World 3 is about making the\nproofs themselves reusable.":
- "一个复合函数的契约，由它各部分的契约拼装而成。\n\n这是证明在与真实代码接触后得以幸存的唯一方式。没有人去验证一个一千行的函数；\n人们验证它调用的那二十个函数，再把结果组合起来。推理发生在组合这一步上，\n而你刚刚做了一次：§0 给了你 §1 的后置条件所需要的前置条件。\n\n第二世界结束了。你会写契约、会检查它可满足、会检查它紧、会检查它的假设是必要的，\n也会用更小的契约把它拼起来。第三世界讲的是如何让证明本身可以复用。",
+ "组合函数的契约，由各部分的契约拼成。\n\n这是让证明适用于真实代码的唯一办法。没有人会直接验证一个一千行的函数；人们验证它调用的二十个函数，再把结果组合起来。推理发生在组合这一步，而你刚刚完成了一次：§0 提供了 §1 的后置条件所需的前置条件。\n\n世界 2 结束了。你已经会写契约，检查它可满足、足够精确、假设都必要，还能用更小的契约把它拼起来。世界 3 讲的是如何让证明本身可以复用。",
  "The contract is settled:\n\n§0\n\nTwo obligations, each ruling out a program the other admits. Everything else in this world is\nthe work of discharging them for a real algorithm — first one you can see all of, then CSlib's\ncost-annotated one.":
  "契约定下来了：\n\n§0\n\n两项义务，各自排除掉对方所容纳的一个程序。本世界其余的一切，都是为一个真实的算法把它们\n了结的工作——先是一个你能从头看到尾的，然后是 CSlib 那个带开销标注的。",
  "The contract is not merely hard to meet — it is impossible, and the empty list is the whole\nreason.\n\nBoth failures you have now seen come from the same place: the contract and the intention came\napart at a case nobody pictured. Too weak, and §0 let through a function that\novershoots. Too strong, and this one lets through nothing at all. Neither mistake is visible\nfrom reading the proposition; both are visible the moment you ask about the boundary.\n\nThe repair here is not to weaken the postcondition but to add a precondition — §1 —\nor to change the return type to §2 so the function can say *no answer*. That second\noption is a real design choice, and World 5 comes back to it.":
- "这个契约不只是难以满足——它是不可能满足的，而空列表就是全部原因。\n\n你现在见过的这两种失败都出自同一处：契约与意图在一个谁也没设想过的情形上\n分了家。太弱，于是 §0 放进来一个会超出的函数。太强，于是这一个什么也放不进来。\n两个错误从读命题本身都看不出来；而一旦你去问边界，两个都看得出来。\n\n这里的修补不是削弱后置条件，而是加一个前置条件——§1——\n或者把返回类型改成 §2，好让函数能说*没有答案*。后一个选项是一个真正的\n设计抉择，第五世界会再回到它。",
+ "这个契约不只是难以满足，而是根本不可能满足，原因完全在于空列表。\n\n你见过的两种失败有同一个根源：契约和意图在一个没人想到的情形上产生了分歧。太弱时，§0 放过了一个偏大的函数；太强时，这个契约什么也放不过。仅仅读命题看不出这两种错误，但只要问一问边界情形，它们就都暴露出来了。\n\n这里的补救办法不是削弱后置条件，而是加上一个前置条件 §1，或者把返回类型改成 §2，让函数可以表示“没有答案”。后一种是一个真正的设计选择，世界 5 会再回到它。",
  "The claim was that §0 is general. Here is the test of it.\n\nA room with a capacity of ten, as a transition system over its occupancy:\n\n§1\n\nDifferent state type — §2 instead of §3. Different labels. Different property. Nothing in\ncommon with the bank account except the shape.\n\nProve that the room never exceeds its capacity. You should find that your proof from the last\nlevel transfers almost unchanged, which is the whole point: you are not reusing an argument,\nyou are reusing a *theorem*, and a theorem does not care what it is applied to.":
  "刚才的说法是 §0 具有一般性。这里就是对它的检验。\n\n一个容量为十的房间，建模成以人数为状态的转移系统：\n\n§1\n\n不同的状态类型——§2 而不是 §3。不同的标号。不同的性质。除了形状之外，\n与银行账户没有任何共同之处。\n\n证明这个房间从不超出容量。你应该会发现上一关的证明几乎原封不动就能搬过来，\n而这正是要点：你复用的不是一段论证，而是一个*定理*，\n而定理不在乎自己被用在什么上面。",
  "The capstone. Prove that sorting a list of §0 elements never costs more than §1\ncomparisons.\n\nNothing you have done so far helps directly. §2 is about §3, and the whole\npoint of the previous level was that it says nothing about §4. There is no theorem in\neither library whose statement is this one. You are going to do an induction, and you need two\ningredients before you can start.\n\n**One insertion is linear.** §5 compares the new element with the elements\nof the list from the front and stops when it finds its place, so it performs at most as many\ncomparisons as the list is long. That is an induction on the list, using\n§6 to expose one step and §7's §8 to see that costs add.\n\n**The sorted list has the same length.** Insertion sort's recursive call produces a list the\nsame length as its input, which is what makes the first ingredient useful at each step. You\ncould prove that by a second induction, but you do not have to — §9 says the\nresult is §10, and §11 says that preserves length.\nA use for the bridge in a proof that is otherwise entirely about cost.\n\nWith both in hand, the induction is arithmetic: sorting §12 costs what sorting §13 cost,\nplus at most §14 for the insertion, and §15.":
@@ -662,16 +660,16 @@
  "The *implementation* of World 5: a stack held as a list. From §0 it can always §1, and it\ncan §2 exactly when §3 is non-empty. Note its state type differs from the specification's.":
  "第 5 世界的*实现*：以列表保存的栈。从 §0 出发它总能 §1，\n而只有当 §3 非空时才能 §2。注意它的状态类型与规约的并不相同。",
  "Take arbitrary §0 and §1 with §2, then prove both halves of the §3.":
- "用 §2 取任意的 §0 和 §1，然后证明 §3 的两半。",
+ "用 §2 取任意的 §0 和 §1，然后分别证明 §3 的两边。",
  "Take arbitrary arguments with §0.": "用 §0 取任意的参数。",
  "Take an arbitrary element of the output together with the evidence that it is one:\n§0.":
- "取输出中的任意一个元素，连同它确实属于输出的证据：§0。",
- "Symmetrically, §0 and then §1.": "对称地，先 §0 再 §1。",
+ "取输出中的任意元素，以及它属于输出的证据：§0。",
+ "Symmetrically, §0 and then §1.": "对称地，先 §0，再 §1。",
  "Supply the three numbers with §0, leaving only the check that they\nreally are a counterexample.":
- "用 §0 把三个数都给出来，只留下检查它们\n确实构成反例这一步。",
+ "用 §0 给出这三个数，只留下检查它们确实是反例这一步。",
  "Supply the function, its sortedness proof, and the offending input in one go:\n§0.":
  "一口气把函数、它的排好序证明，以及那个出问题的输入都给出来：§0。",
- "Strong Enough to Pin It Down": "强到能把它钉死",
+ "Strong Enough to Pin It Down": "强到足以唯一确定",
  "Strong Enough to Be Inductive": "强到足以成为归纳式",
  "States of the system that chooses *during* its §0-step: two different §1-transitions leave\n§2, one already committed to §3 and one to §4.":
  "在 §0 步*之中*就做选择的那个系统的状态：有两条不同的 §1 转移离开\n§2，一条已经承诺 §3，另一条已经承诺 §4。",
@@ -714,16 +712,16 @@
  "Show the list-based stack refines the counter specification: when the list has length §0,\nevery operation sequence the implementation can perform is permitted by the specification.":
  "证明基于列表的栈精化了计数器规约：当列表长度为 §0 时，\n实现能执行的每一个操作序列都为规约所允许。",
  "Show that §0 satisfies §1: it returns one of its arguments, and it is at\nleast as large as both.":
- "证明 §0 满足 §1：它返回自己的参数之一，而且\n不小于两者。",
+ "证明 §0 满足 §1：它返回两个参数之一，并且不小于两者。",
  "Show that §0 pins down §1: every function satisfying it agrees with §2 on\nevery input.":
- "证明 §0 把 §1 钉死：每个满足它的函数在每个输入上都与 §2 一致。",
+ "证明 §0 唯一确定了 §1：每个满足它的函数，在每个输入上都与 §2 相同。",
  "Show that §0 is a weak bisimulation (in CSlib's single-challenge form) between the\nimplementation that does internal work and the specification that does not.":
  "证明 §0 是那个做内部工作的实现与那个不做内部工作的规约之间的一个弱双模拟（用 CSlib 的单挑战形式）。",
  "Show that §0 is a simulation of §1 by §2.": "证明 §0 是 §2 对 §1 的一个模拟。",
  "Show that §0 is a behavior the empty list-based stack can exhibit.":
  "表明 §0 是空的、基于列表的栈能表现出的一条行为。",
  "Show that §0 fails to pin down §1: exhibit a function that satisfies the\nproposed specification and yet disagrees with §2 on some input.":
- "证明 §0 钉不死 §1：给出一个函数，它满足所提议的规约，\n却在某个输入上与 §2 不一致。",
+ "证明 §0 不能唯一确定 §1：给出一个函数，它满足所提出的规约，却在某个输入上与 §2 不同。",
  "Show that §0 contains exactly the elements of §1 together with §2.":
  "证明 §0 恰好含有 §1 的那些元素连同 §2。",
  "Show that §0 accepts exactly the words with an odd number of §1s.":
@@ -733,7 +731,7 @@
  "Show that the room never holds more than ten people, whatever sequence of arrivals and\ndepartures occurs.":
  "证明不论发生怎样的进出序列，这个房间都不会容纳超过十个人。",
  "Show that the precondition of §0 cannot be dropped: exhibit a range and an\ninput for which the clamped value is not inside the range.":
- "表明 §0 的前置条件不能去掉：给出一个区间和一个\n输入，使得被压过的值并不落在区间里面。",
+ "证明 §0 的前置条件不能去掉：给出一个区间和一个输入，使限制后的值不在区间内。",
  "Show that the permutation clause alone is too weak, by exhibiting a function that\nsatisfies it and is not a sorting function.":
  "通过举出一个满足它却不是排序函数的函数，表明单有排列这一条太弱。",
  "Show that the parity automaton abstracts the counting program: it finishes in §0\nexactly when the program's count of §1s is odd.":
@@ -743,7 +741,7 @@
  "Show that the cost-annotated sort charges strictly more for a reverse-sorted list than\nfor an already-sorted list of the same length.":
  "表明对同样长度的列表，带开销标注的排序对逆序的那个收费严格多于对已排好序的那个。",
  "Show that the contract *returns a valid index into its argument* is unsatisfiable, by\nrefuting the existence of any function meeting it.":
- "通过否证任何满足它的函数的存在，表明*返回一个指向其参数的合法下标*\n这个契约是不可满足的。",
+ "证明“返回参数的一个合法下标”这个契约无法满足：不存在满足它的函数。",
  "Show that the checked lookup returns §0 on every out-of-range index.":
  "证明带检查的读取在每个越界下标上都返回 §0。",
  "Show that the accumulating sum never returns a value below its starting accumulator.":
@@ -764,7 +762,7 @@
  "证明*一个列表代表它的长度*是 §0 与 §1 之间的一个双模拟。",
  "Second ingredient: sorting does not change the length. The bridge gives it to you:\n§0":
  "第二样配料：排序不改变长度。那座桥把它给了你：\n§0",
- "Saying What You Meant": "把你想说的说出来",
+ "Saying What You Meant": "说出你的本意",
  "Same theorem as the last level. Different proof.\n\nThat is the proof you just wrote by hand. You would write it again for the next system, and\nagain for the next property, and it would be the same proof every time. CSlib has already\nwritten it, once and for all:\n\n§0\n\nSo your obligation shrinks to the single-step case — a finite check over the two kinds of\noperation — and the general theorem does the induction.":
  "和上一关同一个定理。不同的证明。\n\n那就是你刚刚手写的那个证明。你会为下一个系统再写一遍，为下一条性质再写一遍，\n而且每次都是同一个证明。CSlib 已经一劳永逸地写好了它：\n\n§0\n\n于是你的义务缩成了单步的情形——对两类操作做一次有限的检查——\n而一般的定理把归纳做掉。",
  "Same shape as before. Say how the single-step obligation gives the goal, and leave it\nto prove:\n\n§0":
@@ -791,11 +789,11 @@
  "Prove the cost-annotated insertion sort correct against the two-part contract: the list\nit returns is sorted, **and** it is a permutation of the input.":
  "对照两部分契约证明带开销标注的插入排序正确：它返回的列表排好序，**并且**是输入的一个排列。",
  "Prove the contract of §0: every element of its output is non-negative and\neven.":
- "证明 §0 的契约：它输出的每个元素都非负且是偶数。",
+ "证明 §0 的契约：它输出的每个元素都非负且为偶数。",
  "Prove that §0 meets the two-part division contract: nothing is lost, and the\nremainder is smaller than the divisor.":
- "证明 §0 满足两部分的除法契约：什么也没丢，而且余数小于除数。",
+ "证明 §0 满足两部分的除法契约：没有丢失任何东西，并且余数小于除数。",
  "Prove that §0 meets its contract: when the range is non-empty, the clamped value\nlies inside it.":
- "证明 §0 满足它的契约：当区间非空时，被压过的值\n落在区间里面。",
+ "证明 §0 满足它的契约：当区间非空时，限制后的值落在区间内。",
  "Prove that §0 always returns a sorted list.": "证明 §0 总是返回一个排好序的列表。",
  "Prove that §0 always returns a permutation of its input.":
  "证明 §0 总是返回其输入的一个排列。",
@@ -816,8 +814,8 @@
  "Prove and Reuse Properties": "证明并复用性质",
  "Prove a quadratic bound on the number of comparisons the cost-annotated insertion sort\nperforms.":
  "证明带开销标注的插入排序所做比较次数的一个平方上界。",
- "Programs are built by composing functions, and so are their contracts.\n\n§0\n\nTwo steps: discard the negatives, then double what is left. What can you promise about the\noutput? That every element of it is non-negative and even.\n\nNeither half of the program establishes that on its own. §1 contributes the sign;\n§2 contributes the doubling. The proof has to take an arbitrary element of the result,\ntrace it back through §3 to the element of the filtered list it came from, and trace that\nback through §4 to learn it was non-negative.\n\n§5 knows how membership in a §6 and a §7 unfolds, so the tracing-back is one\nsimp call. What it leaves you is the element §8 it came from, the fact that §9, and the\nknowledge that your element is §10.":
- "程序是把函数组合起来搭的，它们的契约也是。\n\n§0\n\n两步：丢掉负的，再把剩下的加倍。关于输出你能承诺什么？它的每个元素都非负且是偶数。\n\n程序的哪一半都没法单独确立这一点。§1 贡献了符号；§2 贡献了加倍。\n证明必须取结果中的任意一个元素，经由 §3 回溯到它所来自的、已过滤列表中的那个元素，\n再经由 §4 回溯过去，得知它当初非负。\n\n§5 知道属于 §6 和属于 §7 该如何展开，所以这一路回溯只需一次 simp 调用。\n它留给你的是它所来自的元素 §8、事实 §9，以及你那个元素就是 §10 这件事。",
+ "Programs are built by composing functions, and so are their contracts.\n\n§0\n\nTwo steps: discard the negatives, then double what is left. What can you promise about the\noutput? That every element of it is non-negative and even.\n\nNeither half of the program establishes that on its own. §1 contributes the sign;\n§2 contributes the doubling. The proof has to take an arbitrary element of the result,\ntrace it back through §3 to the element of the filtered list it came from, and trace that\nback through §4 to learn it was non-negative.\n\n§5 knows how membership in a §6 and a §7 unfolds, so the tracing-back is one\n§8 call. What it leaves you is the element §9 it came from, the fact that §10, and the\nknowledge that your element is §11.":
+ "程序由函数组合而成，它们的契约也是。\n\n§0\n\n两步：去掉负数，再把剩下的数翻倍。关于输出，你能保证什么？它的每个元素都非负，并且是偶数。\n\n程序的任何一半都不能单独保证这一点。§1 保证了符号，§2 保证了翻倍。证明需要取结果中的任意元素，经由 §3 追溯到它在过滤后列表中的来源，再经由 §4 追溯回去，得知它是非负的。\n\n§5 知道如何展开属于 §6 和属于 §7 的条件，所以这一路追溯只需要一次 §8 调用。它会留给你：来源元素 §9、事实 §10，以及你的元素等于 §11。",
  "One §0 flips the machine out of its start state. §1.":
  "读入一个 §0，机器就离开了起始状态。§1。",
  "One transition from §0 to §1, then an execution from §2. The induction\nhypothesis §3 handles the rest, provided you can show §4. §5 leaves\nexactly that.":
@@ -841,11 +839,11 @@
  "Now unfold §0 everywhere — in the goal and in §1 — and induct on\n§2: §3, then §4. Take the two cases in turn, each\nafter a focus dot §5.":
  "现在把 §0 全部展开，包括目标中和 §1 中的，然后对 §2 做归纳：先用 §3，再用 §4。依次处理这两种情形，每种写在一个聚焦点 §5 之后。",
  "Now unfold what membership in the output means: §0. This\npushes through both §1 and §2 at once.":
- "现在把属于输出意味着什么展开：§0。这一下\n同时穿过 §1 与 §2。",
+ "现在展开“属于输出”的含义：§0。这一步会同时处理 §1 和 §2。",
  "Now two systems with state. The specification is an abstract counter — it only remembers how\nmany items are stored:\n\n§0\n\nThe implementation keeps the items in a list:\n\n§1\n\nTheir states are not the same type, so there is nothing to compare directly. What *can* be\ncompared is what an outsider sees: the sequences of operations each system is able to perform.\nThat set is §2, and §3 is the notation this game uses for the\nimplementation's traces from state §4.\n\nA word is a trace exactly when some execution performs it — so proving membership means\nexhibiting the execution. §5 lets you give it one step at a time:\n\n§6\n\nShow that pushing twice and popping once is something the empty stack can do.":
  "现在是两个带状态的系统。规约是一个抽象的计数器——它只记住存了多少件东西：\n\n§0\n\n实现把这些东西放在一个列表里：\n\n§1\n\n它们的状态不是同一个类型，所以没有什么可以直接比较。*可以*比较的是外部看到的东西：\n每个系统有能力执行的操作序列。那个集合是 §2，而 §3 是本游戏用来表示实现从状态 §4\n出发的迹的记号。\n\n一个字符串是迹，当且仅当某段执行把它走完——所以证明它属于迹集合，意味着把那段执行拿出来。\n§5 让你一步一步地给出它：\n\n§6\n\n表明「压入两次、弹出一次」是空栈做得到的事。",
  "Now there is a nested §0. §1 gives you one goal per branch, each with the\ncomparison that chose it available as a hypothesis — and every one of them is then linear\narithmetic, which §2 settles. Write §3.":
- "现在有一个嵌套的 §0。§1 给你每个分支一个目标，每个都带着\n选中该分支的那个比较作为假设——而它们每一个随后都是线性算术，\n由 §2 了结。写 §3。",
+ "现在有一个嵌套的 §0。§1 会为每个分支生成一个目标，并把选中该分支的比较作为假设。之后每个目标都是线性算术，由 §2 解决。写 §3。",
  "Now the specification challenges, and the implementation must answer.\n§0, then split on everything again:\n§1.":
  "现在轮到规约发起挑战，实现必须应答。先用 §0，再对所有变量重新分情形：§1。",
  "Now the other half, and the other degenerate program:\n\n§0\n\nIts output is always a permutation of its input — the identity permutation. So *the output is\na rearrangement of the input* is too weak as well.\n\nNeither clause is redundant and neither is sufficient. **Sorted** rules out §1; **permutation**\nrules out §2. Only the conjunction says sorting, and that is why the capstone of\nthis world proves two things rather than one.\n\n§3 gives the permutation half. For the counterexample, §4 is unsorted, and\n§5 can see that.":
@@ -866,13 +864,13 @@
  "现在对 §0 是哪种操作做分情形，把抽象的转移 §1 变成一个具体的等式，\n再让算术收尾：\n§2。",
  "Now split on which operation §0 is. §1 gives you the deposit case and the\nwithdrawal case.":
  "现在就操作 §0 究竟是哪一种分情况讨论。§1 会给你存款与取款两种情形。",
- "Now split on which of §0 and §1 is larger: §2.": "现在对 §0 与 §1 哪个更大做分情形：§2。",
+ "Now split on which of §0 and §1 is larger: §2.": "现在对 §0 和 §1 哪个更大分类讨论：§2。",
  "Now spend the bridge. The contract is the one from Level 3, applied to CSlib's cost-annotated\nsort:\n\n§0\n\n§1 rewrites both halves into statements about §2, and Mathlib\nhas already proved those:\n\n§3\n\nSo the whole of Levels 4 to 7 — the insertion lemmas, the two inductions, the composition —\nis replaced by a rewrite and two names. That is not a trick; it is what reuse looks like when\nit works. You did the long version first so that you would recognise what was saved.":
  "现在把这座桥花掉。契约就是第三关那个，用在 CSlib 带开销标注的排序上：\n\n§0\n\n§1 把两半都改写成关于 §2 的陈述，而 Mathlib 已经把那些证明过了：\n\n§3\n\n于是第四到第七关的全部内容——那些插入引理、两次归纳、那次组合——都被一次改写和两个名字\n取代了。这不是什么把戏；这就是复用奏效时的样子。你先做了长的那个版本，\n好让你认得出省下的是什么。",
  "Now show that there is **no** simulation the other way.\n\n§0 says *some* simulation relates §1 to §2. Refuting\nit means refuting all of them at once, so you do not get to pick the relation — you are handed\none and must find its contradiction.\n\nThe argument is the one the last level's conclusion anticipated. Suppose some simulation §3\nrelates §4 to §5. Then §6 must be answered, so §7 relates §8 to one of §9 or\n§10. But §11 can do §12 **and** §13, while §14 can only do §15 and §16 can only do §17. In\neither case §18 is obliged to answer a step that its partner cannot take.\n\n§19 takes the supposed simulation apart. Applying §20 to a step produces\nthe answering state, which you then split on.":
  "现在表明反方向上**没有**模拟。\n\n§0 说*存在某个*模拟把 §1 与 §2 关联起来。要否证它，就得一次否证所有的模拟，\n所以你没得挑那个关系——别人把一个交给你，而你必须找出它的矛盾。\n\n论证就是上一关结语所预告的那个。假设某个模拟 §3 把 §4 与 §5 关联起来。那么 §6 必须被应答，\n所以 §7 把 §8 与 §9 或 §10 之一关联起来。但 §11 既能做 §12 **又**能做 §13，\n而 §14 只能做 §15，§16 只能做 §17。两种情形下 §18 都被迫去应答一步，\n而它的伙伴迈不出那一步。\n\n§19 把那个假想的模拟拆开。把 §20 用到一步上会产出那个应答的状态，接着你对它做分情形。",
- "Now pick any concrete pair of numbers where the two disagree. §0 is as good\nas any.":
- "现在随便挑一对让两者不一致的具体数字。§0 和别的一样好使。",
+ "Now pick any concrete pair of numbers where the two disagree. §0 is as good\nas any, and §1 then checks that the two results differ.":
+ "现在任选一对让两者不同的具体数。§0 就可以，然后 §1 会验证两个结果确实不同。",
  "Now peel off the steps. §0 asks for the state after the\nfirst push, which is §1: §2.":
  "现在把那些步骤一步步剥下来。§0 问的是第一次压入之后的状态，也就是 §1：§2。",
  "Now just compute: §0 is §1, and §2 is §3.": "现在只需计算：§0 就是 §1，而 §2 就是 §3。",
@@ -896,6 +894,8 @@
  "属于 §0 意味着某段执行把这个字符串走完。§1 把目标变成那个存在陈述，\n而它停在的状态是一个单元素的栈：§2。",
  "Level 1 said the checked lookup behaves like the raw one **where the raw one is meaningful**.\nIt said nothing at all about the other indices — and the other indices are the reason anyone\nwould make the change.\n\nSo here is the second claim, and it is independent of the first: out of range, the checked\nlookup returns §0. It does not invent a value, and it does not return something a caller\ncould mistake for data.\n\nTwo separate properties, and it is worth being precise about why they cannot be merged.\n*Behavior preservation under a precondition* is about agreeing with the thing you replaced.\n*Safety* is about what you do where the thing you replaced had nothing sensible to do. A\nreplacement can have the first without the second, and the second without the first.\n\nA caution, since this example is a model of a real situation. In C, reading past the end of an\narray is **undefined behavior**: the program may return a value, may crash, may do something\nthe compiler inferred could never happen. It is not an error return that can be compared with\n§1, and §2 is not a model of it. §3 is a total Lean function with a\ndocumented default, and the theorems here are about that.":
  "第一关说的是带检查的读取在**不带检查那个有意义的地方**与它表现一致。\n它对其他那些下标什么也没说——而其他那些下标正是有人要做这次更改的原因。\n\n所以这是第二个论断，它独立于第一个：越界时，带检查的读取返回 §0。\n它不编造一个值，也不返回某种调用方可能误当成数据的东西。\n\n两条分开的性质，而它们为什么不能合并，值得说准确。*前置条件之下的行为保持*讲的是与你所替换掉的\n那个东西保持一致。*安全性*讲的是在你所替换掉的那个东西本来就无事可做的地方你做什么。\n一个替换者可以有前者而无后者，也可以有后者而无前者。\n\n一句提醒，因为这个例子是对一个真实情形的建模。在 C 里，读到数组末尾之外是**未定义行为**：\n程序可能返回一个值，可能崩溃，也可能做出编译器推断永远不会发生的事。它不是一个可以拿来与\n§1 作比较的错误返回，而 §2 也不是它的模型。§3 是一个带有明确默认值的全 Lean 函数，\n而这里的定理讲的是那个。",
+ "Level 1 checked that an implementation meets its contract, and Level 2 that the contract's\nassumption is needed. This level asks a harder question: whether the contract says what you\nmeant.\n\nSuppose someone proposes this specification for a two-argument maximum:\n\n§0\n\nIt is true of §1. It reads plausibly. And it is **too weak**: it requires the result to be\nan upper bound, but says nothing about the result being one of the two arguments, or about it\nbeing the *least* such bound.\n\nThe way to show a specification is too weak is to exhibit a second implementation that\nsatisfies it and is nevertheless wrong. Not an argument in prose — a witness.":
+ "第 1 关检查了一个实现满足它的契约，第 2 关检查了契约的假设是必要的。这一关问一个更难的问题：这个契约说的是不是你想说的。\n\n假设有人为二元最大值函数提出了这样的规约：\n\n§0\n\n它对 §1 成立，读起来也很合理。但它**太弱**了：它要求结果是一个上界，却没说结果必须是两个参数之一，也没说它是最小的上界。\n\n要证明一个规约太弱，就要举出第二个实现，它满足这个规约，却是错的。不是用文字论证，而是给出一个实例。",
  "Learn program verification with CSlib abstractions: explore state-based models,\nwrite specifications that describe intended behavior, prove invariants that hold across executions,\nand verify a complete sorting implementation. An optional branch covers refinement, simulation and\nbisimulation.":
  "借助 CSlib 抽象学习程序验证：用状态建模程序，以规约描述预期行为，证明不变式在所有执行中成立，并验证一个完整的排序算法。一条可选支线涵盖精化、模拟与双模拟。",
  "Labels with an internal action: §0, which is §1, and the observable §2.":
@@ -931,7 +931,7 @@
  "Introduce everything with §0, then split on the move with\n§1.":
  "用 §0 引入所有变量和假设，然后用 §1 对移动分情形。",
  "Instantiate the specification at these particular arguments and name its three\ncomponents: §0.":
- "把规约实例化到这两个具体的参数上，并给它的三个分量命名：\n§0。",
+ "把规约用在这两个具体参数上，并给它的三个部分命名：§0。",
  "Instantiate the general theorem with the homomorphism that throws the cost away:\n§0":
  "用那个把开销丢掉的同态把一般定理实例化：\n§0",
  "Insertion sort is insertion, repeated:\n\n§0\n\nSort the tail, then insert the head into the result. Prove the whole thing returns a sorted\nlist.\n\nThis is where the preparation pays. The induction hypothesis says the sorted tail is sorted;\n§1 says inserting into a sorted list keeps it sorted; and that is the entire\nargument. There is no new reasoning about order anywhere in this level — it was all done once,\nfor one insertion, in World 3.\n\nThat is what *compositional* means, and it is the only reason verifying real programs is\npossible at all.":
@@ -969,11 +969,11 @@
  "如果 §0，结果是 §1：先用 §2，再用 §3。剩下的部分，用 §4 取一个元素，先用 §5，再用 §6 拆分，最后用 §7 和 §8 完成。",
  "If not, the result is §0: §1,\nthen §2. For the rest, take an element with\n§3, find out what it is with §4, split with\n§5, and finish with §6 and §7.":
  "如果不是，结果是 §0：先用 §1，再用 §2。剩下的部分，用 §3 取一个元素，用 §4 弄清它是什么，用 §5 拆分，最后用 §6 和 §7 完成。",
- "Here §0, so the maximum is §1. §2, then §3.": "这里 §0，所以最大值是 §1。先 §2，再 §3。",
+ "Here §0, so the maximum is §1. §2, then §3.": "这里 §0，所以最大值是 §1。先用 §2，再用 §3。",
  "Here §0, so the maximum is §1 — the right disjunct. §2\nselects it, and §3 proves it.":
- "这里有 §0，所以最大值是 §1，也就是右边的析取支。§2 选中它，§3 证明它。",
+ "这里 §0，所以最大值是 §1，即右边的析取项。§2 选择它，§3 证明它。",
  "Here is the sharpest thing you can say about a specification: **it determines the\nimplementation.** Not *§0 satisfies it*, but *anything satisfying it is §1*.\n\nThat is a much stronger claim, and it is the one that tells you the contract is finished. If\ntwo different functions could both satisfy it, the contract has not decided something it ought\nto have decided — which is exactly the defect §2 had, and exactly what your\ncounterexample in Level 3 exhibited.\n\nSo let §3 be *any* function satisfying §4, and prove it agrees with §5\neverywhere.\n\nThe proof has the shape you would use on paper. The specification tells you §6 is §7 or\n§8, and that it is at least both. Those three facts, plus knowing which of §9 and §10 is\nlarger, leave only one possibility.":
- "关于一个规约，你能说出的最锋利的话是：**它决定了实现。**\n不是*§0 满足它*，而是*任何满足它的都是 §1*。\n\n这是强得多的论断，也正是它告诉你这个契约写完了。如果两个不同的函数都能\n满足它，那这个契约就有件本该决定的事没决定——而这恰恰是 §2 的毛病，\n也恰恰是你在第三关里举出的反例所展示的。\n\n那么，设 §3 是*任何*满足 §4 的函数，证明它处处与 §5 一致。\n\n这个证明的形状和你在纸上会用的一样。规约告诉你 §6 是 §7 或\n§8，而且它不小于两者。这三个事实，加上知道 §9 与 §10 哪个更大，\n就只剩一种可能。",
+ "关于一个规约，你能说出的最强的话是：它唯一确定了实现。不只是“§0 满足它”，而是“任何满足它的函数都是 §1”。\n\n这个论断强得多，它说明契约已经写完整了。如果两个不同的函数都能满足它，契约就有一件该决定的事没有决定。这正是 §2 的缺陷，也正是你在第 3 关举出的反例所揭示的。\n\n所以，设 §3 是任意一个满足 §4 的函数，证明它处处与 §5 相同。\n\n这个证明和纸上的证明思路一样。规约告诉你 §6 是 §7 或 §8，而且不小于两者。这三个事实，加上 §9 与 §10 哪个更大，就只剩一种可能。",
  "Here is the obstacle. §0 is §1 at §2, and Mathlib's\ntheorems about sorting are about §3, which is an entirely different\ndefinition. Nothing connects them syntactically.\n\nWhat connects them is an idea. Throwing the cost away and keeping the result is a **monad\nhomomorphism**: it commutes with §4, with §5, with everything the §6 notation is made\nof. CSlib states both halves of that:\n\n§7\n\nThe second says a monad homomorphism may be pushed through an entire sort. Apply it to the\nfirst and the instrumented sort collapses to the plain one — which is where Mathlib's theorems\nlive.\n\nProve that bridge. It is the single most useful line in this world, and the next two levels\nboth begin with it.\n\nOne wrinkle: the homomorphism leaves a §8 wrapper on one side and a §9\nwhere the goal wants §10. Simplifying the hypothesis **and** the goal together —\n§11 — clears both. Simplifying only the hypothesis does not.":
  "障碍在这里。§0 是 §2 处的 §1，而 Mathlib 关于排序的定理是关于 §3 的，\n那是一个完全不同的定义。它们在语法上毫无关联。\n\n把它们联系起来的是一个想法。把开销丢掉、只留下结果，这是一个 **monad 同态**：\n它与 §4 交换，与 §5 交换，与 §6 记号所由构成的一切都交换。CSlib 把两半都陈述了出来：\n\n§7\n\n第二条说一个 monad 同态可以被推过整个排序。把它用到第一条上，被插桩的排序就塌缩成\n朴素的那个——而那正是 Mathlib 的定理所在之处。\n\n证明这座桥。它是本世界里最有用的一行，而接下来两关都从它开始。\n\n有一个小别扭：同态在一边留下一个 §8 包装，以及一个 §9，而目标要的是 §10。\n把假设**和**目标一起化简——§11——就能把两者都清掉。只化简假设不行。",
  "Here is a traffic-light controller. It cycles §0, one step per\ntick, and it has a fourth state called §1:\n\n§2\n\nIts input symbols carry no information: each is a tick, the single value of type §3, so a\nword is just a number of ticks.\n\n![The traffic-light controller: green, yellow and red in a cycle, and nothing leading into broken](images/light-automaton.svg)\n\nNothing leads *into* §4. So the controller, started in §5, never breaks — no matter\nhow long it runs.\n\nTo prove it you cannot exhibit a witness, and you cannot try all the words. You need the first\ngenuine **safety argument** in the game, and it has a shape you will use for the rest of your\nlife:\n\n> Find a property that holds at the start and that one transition cannot destroy. Then no\n> number of transitions can destroy it either.\n\nHere the property is simply *not being §6*. It holds in §7. And one tick maps every\nnon-§8 state to a non-§9 state. The induction turns those two facts into a\nstatement about every run.\n\nAs in Level 3, the statement about the start state is too weak to induct on: the induction\nstep runs the machine from a state that is not the one you started in. So prove the stronger\nstatement, about every state that is not §10. §11 lets you say how\nthat statement gives the goal first: §12 proves the goal using §13, and what remains\nto prove is §14 itself.":
@@ -1002,8 +1002,8 @@
  "这里全是具体值，无需推理，只要计算。§0 会对两边求值并检查是否相等。",
  "Every level so far told you which relation to prove. This one does not; it tells you what you\nneed to know about two pairs of systems, and leaves you to notice that the answers come from\ndifferent places.\n\n**First.** A caller of the stack wants to know it cannot tell the stack from the counter —\nthat they are **trace equivalent**, §0. You could try to compute\nboth trace sets and compare them. You should not: you proved a bisimulation in Level 8, and\n§1 says bisimilar states have the same traces. Picking the strong\nrelation first made the weak one free.\n\n**Second.** Someone proposes replacing §2 with §3, on the grounds that\nthey have the same traces — which they do. Show that they are nevertheless **not bisimilar**.\nYou do not need a new argument: a bisimulation is in particular a simulation, via\n§4, and Level 7 showed there is no simulation in that direction.\n\nTogether these are the shape of the whole world. Trace equivalence is what an observer who\nonly watches can detect. Bisimilarity is what an observer who interacts can detect. They are\ndifferent, bisimilarity is strictly stronger, and which one you need is a question about your\nsetting — not about Lean.":
  "到目前为止每一关都告诉你要证明哪个关系。这一关不告诉你；它告诉你关于两对系统你需要知道什么，\n然后留给你自己去注意：答案来自不同的地方。\n\n**第一对。**栈的一个调用方想知道它分辨不出栈和计数器——也就是它们**迹等价**，§0。\n你可以试着把两个迹集合都算出来再比较。你不该这么做：你在第八关证明了一个双模拟，\n而 §1 说双模拟的状态有相同的迹。先挑那个强的关系，弱的就白得了。\n\n**第二对。**有人提议用 §3 替换 §2，理由是它们有相同的迹——它们确实有。\n请表明它们仍然**不是双模拟的**。你不需要新的论证：双模拟特别地也是一个模拟，经由 §4，\n而第七关表明那个方向上没有模拟。\n\n合起来，这两对就是整个世界的形状。迹等价是一个只旁观的观察者能察觉的东西。\n双模拟是一个会交互的观察者能察觉的东西。它们不同，双模拟严格更强，而你需要哪一个，\n是一个关于你所处场景的问题——不是关于 Lean 的问题。",
- "Every implementation of this contract is §0. The specification is tight.\n\nThat is the standard you are aiming at, and it is worth saying plainly what it costs. Writing\na contract that *admits* your implementation is easy and nearly worthless; §1 did\nthat. Writing one that *excludes everything else* is the work, and the way to check you have\ndone it is to prove uniqueness, or to go hunting for a second implementation and fail.\n\nIn practice you often cannot pin a function down completely, and should not want to — a\nspecification that permits several correct implementations is what lets an implementation be\nreplaced. World 5 is about exactly that freedom. The skill is knowing which parts of behavior\nyou meant to fix and which you meant to leave open.":
- "这个契约的每个实现都是 §0。规约是紧的。\n\n这就是你要达到的标准，而它的代价值得明说。写一个*容纳*你的实现的契约既容易\n又几乎毫无价值；§1 干的就是这个。写一个*把其他一切都排除在外*的契约才是\n正经活，而检验你是否做到了的办法，是去证明唯一性，或者去找第二个实现却找不到。\n\n实践中你往往钉不死一个函数，也不该想钉死——一个容许好几个正确实现的规约，\n正是实现可以被替换的前提。第五世界讲的就是这份自由。手艺在于知道行为的哪些部分\n你本来要固定，哪些你本来要留白。",
+ "Every implementation of this contract is §0. The specification is tight.\n\nThat is the standard you are aiming at, and it is worth saying plainly what it costs. Writing\na contract that *admits* your implementation is easy and nearly worthless; §1 did\nthat. Writing one that *excludes everything else* is the work, and the way to check you have\ndone it is to prove uniqueness, or to go hunting for a second implementation and fail.\n\nIn practice you often do not want to pin a function down completely: a specification that\npermits several correct implementations is what lets one implementation replace another.\nWorld 5 is about exactly that freedom. The skill is knowing which parts of behavior you meant\nto fix and which you meant to leave open.":
+ "这个契约的每个实现都是 §0。这个规约足够精确。\n\n这是你追求的标准，也值得说清楚它的代价。写一个容纳你的实现的契约很容易，却几乎没有价值，§1 就是这样。写一个排除其他一切的契约才是真正的工作，检验的办法是证明唯一性，或者努力寻找第二个实现而找不到。\n\n在实践中，你往往并不想完全确定一个函数：一个容许多个正确实现的规约，才能让一个实现替换另一个。世界 5 讲的正是这种自由。关键在于分清行为的哪些部分你想固定，哪些想留有余地。",
  "Every Starting State at Once": "一次覆盖所有起始状态",
  "Establish both halves of the comparison: the stack and the counter are trace equivalent,\nand the two choice systems are not bisimilar even though they are.":
  "把比较的两半都确立起来：栈与计数器迹等价；而那两个选择系统尽管迹等价，却不是双模拟的。",
@@ -1013,7 +1013,7 @@
  "Cross the bridge first: §0 turns both obligations into statements\nabout Mathlib's ordinary insertion sort.":
  "先过桥：§0 把两项义务都变成关于 Mathlib 普通插入排序的陈述。",
  "Correct from the Start": "从一开始就正确",
- "Contracts That Compose": "能组合的契约",
+ "Contracts That Compose": "可组合的契约",
  "Confirm that §0 satisfies the sortedness predicate and §1 does not.":
  "确认 §0 满足排好序这个谓词，而 §1 不满足。",
  "Concrete input, concrete output, so this is a computation: §0.":
@@ -1034,9 +1034,9 @@
  "Both sides are the accumulator: §0 and §1.": "两边都是累加器：§0 与 §1。",
  "Both obligations are now proved for §0, separately.\n\nSeparately is how they should be proved — they are about different things, and mixing them\nwould make both arguments worse. But separately is not how they should be *stated*: a caller\nwants one theorem it can rely on. That is the next level, and it is shorter than this one.":
  "两项义务现在都为 §0 证明了，各自分开地。\n\n分开正是它们该被证明的方式——它们讲的是不同的事情，混在一起会让两个论证都变糟。\n但分开不是它们该被*陈述*的方式：调用方想要一个可以依赖的定理。那就是下一关，\n而且它比这一关更短。",
- "Both halves are now library facts:\n§0.": "两半现在都是库里的事实：\n§0。",
+ "Both halves are now library facts:\n§0.": "现在两部分都是库中的事实：§0。",
  "Both halves are now arithmetic about §0 given §1, which §2\nhandles.":
- "两部分现在都是关于 §0 的算术，已知条件是 §1，§2 可以处理。",
+ "现在两部分都是关于 §0 的算术，已知 §1，§2 可以处理。",
  "Both halves are already theorems. §0.": "两半都已经是定理了。§0。",
  "Both functions on the empty word are immediate: §0.": "两个函数在空串上的值都可以直接算出：§0。",
  "Both costs are concrete numbers, so this is a computation: §0.":
@@ -1067,7 +1067,7 @@
  "After §0, split on the operation and turn §1 into an\nequation: §2.":
  "做完 §0 之后，按操作分情形，并把 §1 变成一条等式：§2。",
  "After §0 and §1, the first goal reads better as\n§2. Then §3 and §4 finish it. The second\ngoal is the same with §5 and §6.":
- "做完 §0 和 §1 之后，第一个目标改写成 §2 会更好读。然后用 §3 和 §4 完成它。第二个目标也一样，只是换成 §5 和 §6。",
+ "执行 §0 和 §1 之后，第一个目标写成 §2 会更清楚。然后用 §3 和 §4 完成。第二个目标同理，换成 §5 和 §6。",
  "After those two steps, collect the facts the arithmetic needs:\n§0, §1, and\n§2.\nThen §3 finishes.":
  "做完这两步之后，收集算术需要的事实：§0、§1 和 §2。然后用 §3 完成。",
  "After the §0, §1 tells you what\n§2 is, and §3 matches the lengths.":
@@ -1086,8 +1086,8 @@
  "一个关于所有起始状态的陈述，靠逐一检查所有起始状态证明了。\n\n这之所以可行，是因为 §0 只有两个值。机器读入的字符串则不同：它们有无穷多个，再怎么分类讨论也列举不完。处理它们要用归纳法，这就是下一关的内容。\n\n方法的关键在于判断你面对的是哪种情况。有限的，就分类讨论；无穷但逐步构造出来的，就用归纳。",
  "A state is **reachable** when some input word drives the machine into it from the start.\n\nThat is an existence claim, and existence claims in Lean are proved the way you would prove\nthem on paper: by producing the thing. §0 supplies the word, and then Lean asks you to\ncheck that it works — which, for a concrete word, is a computation.\n\nBoth states of §1 are reachable. The empty word leaves the machine in §2; the\none-symbol word §3 flips it to §4. Prove that every state is reachable by handling\nthe two states separately.":
  "如果某个输入字符串能把机器从起始状态带到某个状态，这个状态就是**可达**的。\n\n这是一个存在性论断，而在 Lean 里证明存在性论断，和在纸上证明一样：给出该实例。§0 提供这个字符串，然后 Lean 会让你检查它确实满足要求；对具体的字符串来说，这就是一次计算。\n\n§1 的两个状态都可达。空串让机器停在 §2；只含一个符号的字符串 §3 把它翻转到 §4。分别处理这两个状态，证明每个状态都可达。",
- "A specification is a claim about an implementation. In Lean you can write one as an ordinary\nproposition — no special logic required. The pattern that covers almost everything is\n\n§0\n\n*if the input satisfies the precondition §1, then the input and the output together satisfy\nthe postcondition §2.* You do not need Hoare triples for a pure function; the arrow **is** the\ncontract, and §3 is the only connective involved.\n\nHere is the function. §4 forces §5 into the range §6:\n\n§7\n\nIts contract: *given §8, the result lies between §9 and §10.* The precondition is\n§11; the postcondition is the conjunction of the two bounds.\n\nTo prove it, unfold the definition and consider the three branches of the nested §12. That is\nwhat §13 does: it replaces the goal with one goal per branch, each carrying the\ncondition that led there as a hypothesis. After that it is arithmetic, and §14 does\narithmetic.":
- "规约是关于某个实现的论断。在 Lean 里你可以把它写成一个普通的\n命题——不需要什么特别的逻辑。覆盖几乎一切的模式是\n\n§0\n\n*若输入满足前置条件 §1，则输入与输出合起来满足\n后置条件 §2。*对一个纯函数你不需要 Hoare 三元组；那个箭头**就是**\n契约，而 §3 是其中唯一牵涉到的联结词。\n\n这是那个函数。§4 把 §5 压进区间 §6：\n\n§7\n\n它的契约：*给定 §8，结果落在 §9 与 §10 之间。*前置条件是\n§11；后置条件是两个界的合取。\n\n要证明它，先把定义展开，再考虑那个嵌套 §12 的三个分支。这正是\n§13 做的事：它把目标换成每个分支一个目标，每个都带上\n通向该分支的条件作为假设。之后就是算术了，而 §14 会做\n算术。",
+ "A specification is a claim about an implementation. In Lean you can write one as an ordinary\nproposition — no special logic required. The pattern that covers almost everything is\n\n§0\n\nthat is: if the input satisfies the **precondition** §1, then the input and the output\ntogether satisfy the **postcondition** §2. A specification of this shape is a **contract**.\n\nHere is the function. §3 forces §4 into the range from §5 to §6, both\nincluded:\n\n§7\n\nIts contract: *given §8, the result lies between §9 and §10.* The precondition is\n§11; the postcondition is the conjunction of the two bounds.\n\nTo prove it, unfold the definition and consider the three branches of the nested §12. That is\nwhat §13 does: it replaces the goal with one goal per branch, each carrying the\ncondition that led there as a hypothesis. After that it is arithmetic, and §14 does\narithmetic.":
+ "规约是关于某个实现的论断。在 Lean 中，它可以写成一个普通的命题，不需要特别的逻辑。几乎所有规约都符合这个模式：\n\n§0\n\n意思是：如果输入满足**前置条件** §1，那么输入和输出一起满足**后置条件** §2。这种形式的规约叫作**契约**。\n\n下面是要验证的函数。§3 把 §4 限制在 §5 到 §6 之间（包括两端）：\n\n§7\n\n它的契约是：给定 §8，结果落在 §9 和 §10 之间。前置条件是 §11；后置条件是上下两个界的合取。\n\n要证明它，先展开定义，再分别考虑嵌套 §12 的三个分支。§13 做的正是这件事：它为每个分支生成一个目标，并把进入该分支的条件作为假设。剩下的就是算术，而 §14 专门处理算术。",
  "A refinement between two systems with different state representations, and the only thing you\nreasoned about was a single step.\n\nThree distinctions worth keeping straight, because they are easy to blur and the rest of this\nworld takes them apart one at a time:\n\n* **Trace inclusion is one-directional.** The specification here happens to permit exactly the\n  same behaviors, but in general it may permit more.\n* **Simulation implies trace inclusion and is strictly stronger.** It demands a step-by-step\n  correspondence; trace inclusion only compares sets of words. Two systems can have the same\n  traces with no simulation between them, because a trace set forgets *when* a choice was\n  made.\n* **A simulation in one direction says nothing about the other.** Levels 6 and 7 exhibit a\n  pair where one direction holds and the other provably does not.\n\nAnd a caution that applies to everything in this world. These are statements about the Lean\nmodels written here, and about nothing else. A proof that this list-based stack refines this\ncounter is not a proof about any C or Rust program, and a model in which a bad operation\nsimply has no transition says nothing about what a real language does when a program performs\none.":
  "两个状态表示不同的系统之间的一次精化，而你所推理的只有单独一步。\n\n有三个区分值得保持清楚，因为它们很容易被混淆，而本世界余下的部分会一个一个把它们拆开：\n\n* **迹包含是单向的。**这里的规约恰好允许完全相同的行为，但一般而言它可以允许更多。\n* **模拟蕴涵迹包含，而且严格更强。**它要求一步一步的对应；迹包含只比较字符串的集合。\n  两个系统可以有相同的迹而它们之间没有模拟，因为迹集合忘掉了选择是*何时*做出的。\n* **一个方向上的模拟对另一个方向什么也没说。**第六、第七关给出一对系统，\n  一个方向成立而另一个方向可证地不成立。\n\n还有一句适用于本世界一切内容的提醒。这些都是关于写在这里的 Lean 模型的陈述，不关于别的任何东西。\n「这个基于列表的栈精化这个计数器」的证明，不是关于任何 C 或 Rust 程序的证明；\n而一个「坏操作干脆没有转移」的模型，对真实语言在程序执行这种操作时会做什么只字未言。",
  "A push. The specification can always push, so the state it moves to is §0.\nSupply it and the proof that it is a legal step, and leave the relation:\n§1.":
@@ -1095,7 +1095,7 @@
  "A push. The implementation can always push, producing §0:\n§1, and then the lengths match.":
  "一次压入。实现总是可以压入，产出 §0：§1，然后长度就对上了。",
  "A precondition, a postcondition, an arrow between them, and a proof. That is a verified\nfunction.\n\nTwo things to notice. The contract is an ordinary §0, so everything you already know about\nproving propositions applies — there is no separate program logic to learn. And the\nprecondition did real work: it appears in the proof, because without it the statement is\nfalse. The next level makes that concrete.":
- "一个前置条件、一个后置条件、它们之间的一个箭头，再加一个证明。这就是一个\n被验证过的函数。\n\n有两点值得注意。契约是一个普通的 §0，所以你已经知道的关于证明命题的一切\n都适用——没有另一套程序逻辑要学。而且前置条件干了实事：它出现在证明里，\n因为没有它这个陈述就是假的。下一关把这一点落到实处。",
+ "前置条件、后置条件、连接两者的箭头，再加上一个证明：这就是一个经过验证的函数。\n\n有两点值得注意。第一，契约是一个普通的 §0，所以你已经掌握的证明命题的方法全都适用，不需要另学一套程序逻辑。第二，前置条件确实起了作用：它出现在证明里，因为没有它，这个命题就是假的。下一关会具体说明这一点。",
  "A pop. §0 tells you exactly what §1 looked like; then\n§2 replaces it.":
  "出栈。§0 会原原本本告诉你 §1 长什么样；随后 §2 把它替换掉。",
  "A pop. §0 gives you §1 and what the new count is;\n§2 names them.":
@@ -1108,15 +1108,15 @@
  "A cost bound on a library algorithm, proved where the cost actually lives.\n\nThis is the level the whole world was built to reach, and it is worth saying why it could not\nhave been shorter. No existing theorem states it. The bridge that made correctness free is\nuseless for cost by construction, and could only be borrowed here for an incidental fact about\nlengths. Everything else — that one insertion is linear, that the costs of a bind add, that\nthe recursion accumulates them — you established yourself, using exactly the techniques of\nWorlds 1 to 3: follow the recursion, strengthen until the hypothesis is usable, factor the\ningredients out before the induction that needs them.\n\nTwo last cautions about what you have proved. The bound is quadratic and insertion sort really\nis quadratic in the worst case, but §0 is not tight — the true worst case is §1, and\nproving *that* is a different and harder induction. And the number counted is comparisons in a\nmodel you declared, not time on a machine. §2's own documentation is blunt about this:\nthe annotations are trusted, not verified. A cost model is a specification like any other, and\nlike any other it can be wrong about the thing it was meant to describe.\n\nThat is the core path. World 5 is optional, and asks a question none of this has touched: when\nmay one implementation replace another?":
  "一个库算法的开销上界，在开销真正所在的地方证明出来。\n\n这是整个世界为之而建的那一关，而它为什么不可能更短，值得说明。没有现成的定理陈述它。\n那座让正确性变免费的桥，按其构造对开销毫无用处，在这里只能被借来处理一个关于长度的\n附带事实。别的一切——一次插入是线性的、一次 bind 的开销相加、递归把它们累积起来——\n都是你自己确立的，用的恰好是第一到第三世界的技术：顺着递归走、加强到假设可用为止、\n在需要它的那次归纳之前把配料提取出来。\n\n关于你所证明的东西，最后两点提醒。这个界是平方的，而插入排序在最坏情形下确实是平方的，\n但 §0 并不紧——真正的最坏情形是 §1，而证明*那个*是另一次不同且更难的归纳。\n还有，被数出来的是你所声明的模型里的比较次数，不是机器上的时间。§2 自己的文档对此说得很直白：\n那些标注是被信任的，不是被验证的。开销模型和任何别的规约一样是一个规约，\n也和任何别的规约一样，可能对它本来要描述的东西说错话。\n\n这就是核心路线。第五世界是可选的，它问一个这里从未触及的问题：一个实现何时可以替换另一个？",
  "A contract can fail in the other direction too: by demanding more than any program could\ndeliver.\n\nHere is one. *Write a function that, given a list of numbers, returns a valid index into it* —\nin other words, a function §0 with §1 for every §2.\n\nIt sounds reasonable until you think about the empty list. There are no valid indices into\n§3, so no number §4 can be below §5.\n\nProve that no such function exists. The statement is a negation, so assume you were handed one\nand derive a contradiction: §6 names the supposed function and its supposed\nproperty, and then you only have to ask §7 about the empty list.":
- "契约也可能朝另一个方向失败：要求的比任何程序能交付的都多。\n\n这里就有一个。*写一个函数，给定一个数的列表，返回一个指向它的合法下标*——\n换句话说，一个函数 §0，对每个 §2 都有 §1。\n\n听起来还算合理，直到你想起空列表。指向 §3 的合法下标一个也没有，\n所以没有任何数 §4 能低于 §5。\n\n证明这样的函数不存在。这个陈述是一个否定，所以假设有人把一个交给了你，\n然后导出矛盾：§6 给那个假想的函数和它假想的性质起名字，\n接着你只需要拿空列表去问 §7。",
+ "契约也可能在另一个方向上出错：要求超出了任何程序能做到的范围。\n\n这里就有一个：“写一个函数，给定一个数的列表，返回其中一个合法的下标。”换句话说，一个函数 §0，对每个 §2 都有 §1。\n\n这听起来合理，直到你想到空列表。§3 没有合法的下标，所以 §4 不可能小于 §5。\n\n证明这样的函数不存在。这个命题是一个否定，所以假设有人给了你这样一个函数，然后推出矛盾：§6 给这个假想的函数和它的性质命名，然后你只需把 §7 用在空列表上。",
  "A capstone needs a subject. This world's is insertion sort, and before proving anything about\nit the contract has to be written down. That turns out to be the part worth slowing over.\n\n*Sorted* in Mathlib v4.35 is not a definition of its own; it is an instance of a more general\none. §0 says the relation §1 holds between every element and every element\n**after** it:\n\n§2\n\nSo §3 is exactly *ascending order, duplicates allowed*. Note what it\ndoes **not** say: nothing about adjacent pairs only, and nothing about which elements are\npresent.\n\nGet a feel for it by checking two concrete lists — one that is sorted and one that is not.\nBoth sides are decidable, so §4 settles the whole conjunction.":
  "压轴需要一个题材。本世界的题材是插入排序，而在证明任何关于它的事情之前，\n契约得先写下来。这件事恰恰值得放慢速度。\n\nMathlib v4.35 里的*排好序*不是一个独立的定义；它是一个更一般的定义的实例。\n§0 说关系 §1 在每个元素与它**之后**的每个元素之间成立：\n\n§2\n\n所以 §3 恰好就是*按升序排好序，允许重复*。注意它**没有**说什么：\n没有说只管相邻的那一对，也没有说哪些元素在场。\n\n检查两个具体的列表来找找感觉——一个排好序，一个没有。两边都是可判定的，\n所以 §4 把整个合取一并了结。",
  "A bisimulation is a simulation, and Level 7 ruled those out:\n§0.":
  "双模拟是一个模拟，而第七关已经把那些排除掉了：§0。",
  "A Step Nobody Can See": "一个谁也看不见的步骤",
  "A State You Never Reach": "一个永远到不了的状态",
- "A Specification That Is Too Weak": "一份太弱的规约",
- "A Specification Nothing Can Satisfy": "一个什么也满足不了的规约",
+ "A Specification That Is Too Weak": "太弱的规约",
+ "A Specification Nothing Can Satisfy": "无法满足的规约",
  "A Proof That Covers Every List": "一个覆盖每个列表的证明",
  "A Permutation Is Not Enough": "是个排列也还不够",
  "A Lemma Worth Factoring Out": "一条值得提取出来的引理",

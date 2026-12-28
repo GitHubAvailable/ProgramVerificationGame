@@ -16,11 +16,11 @@ proposition — no special logic required. The pattern that covers almost everyt
 P x → Q x (f x)
 ```
 
-*if the input satisfies the precondition `P`, then the input and the output together satisfy
-the postcondition `Q`.* You do not need Hoare triples for a pure function; the arrow **is** the
-contract, and `→` is the only connective involved.
+that is: if the input satisfies the **precondition** `P`, then the input and the output
+together satisfy the **postcondition** `Q`. A specification of this shape is a **contract**.
 
-Here is the function. `clamp lo hi x` forces `x` into the range `[lo, hi]`:
+Here is the function. `clamp lo hi x` forces `x` into the range from `lo` to `hi`, both
+included:
 
 ```
 def clamp (lo hi x : Int) : Int :=

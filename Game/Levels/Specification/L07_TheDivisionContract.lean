@@ -17,7 +17,7 @@ b * q + r = a   and   r < b
 ```
 
 The first says nothing was lost. The second says the remainder was reduced as far as it goes.
-Drop the first and `q = 0, r = 0` is fine; drop the second and `q = 0, r = a` is fine. Neither
+Drop the first and `q = 0`, `r = 0` is fine; drop the second and `q = 0`, `r = a` is fine. Neither
 is division.
 
 `divmod a b` returns the pair `(a / b, a % b)`. Prove it satisfies both clauses — under the
@@ -52,11 +52,11 @@ Conclusion
 "
 Two obligations, one implementation, and neither obligation would have been enough alone.
 
-That is the pattern you will see again in the capstone. Real contracts are conjunctions,
-because a single property is almost never specific enough to rule out the degenerate
-implementations: returning nothing, returning the input unchanged, returning zero. When you
-write a specification, the useful question is not *is this true of my program* but *what else
-is this true of*.
+You will see the pattern again in World 4, where sorting has a two-part contract too. Real
+contracts are conjunctions, because a single property is almost never specific enough to rule
+out the degenerate implementations: returning nothing, returning the input unchanged,
+returning zero. When you write a specification, the useful question is not *is this true of
+my program* but *what else is this true of*.
 "
 
 NewDefinition divmod

@@ -25,7 +25,7 @@ trace it back through `map` to the element of the filtered list it came from, an
 back through `filter` to learn it was non-negative.
 
 `simp` knows how membership in a `map` and a `filter` unfolds, so the tracing-back is one
-simp call. What it leaves you is the element `x` it came from, the fact that `0 ≤ x`, and the
+`simp` call. What it leaves you is the element `x` it came from, the fact that `0 ≤ x`, and the
 knowledge that your element is `x * 2`.
 "
 

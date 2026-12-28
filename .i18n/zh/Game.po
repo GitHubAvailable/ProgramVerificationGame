@@ -754,9 +754,7 @@ msgstr "§0 数出 §2 中 §1 的个数，就像一个带计数器变量的\n"
 msgid "§0 says that §1 is at least §2 and at least §3, for all §4 and §5. It\n"
 "is a *proposed* specification of a maximum function — and one of World 2's lessons is that it\n"
 "is too weak to pin one down."
-msgstr "§0 表示对所有 §4 和 §5，§1 既不小于 §2 也不小于 §3。\n"
-"它是对取最大值函数*提议*的一份规约——而第 2 世界的一课正是：\n"
-"它太弱，钉不死任何一个函数。"
+msgstr "§0 表示对所有 §4 和 §5，§1 既不小于 §2，也不小于 §3。它是为最大值函数提出的一个规约，而世界 2 的一课正是：它太弱，无法唯一确定一个函数。"
 
 #. §0: `Cslib.LTS State Label`
 #. §1: `Tr : State → Label → State → Prop`
@@ -991,17 +989,17 @@ msgstr "§0 是 §1 与 §2 中较大的那个。第 2 世界要问的是：刻�
 
 #. §0: `clamp lo hi x`
 #. §1: `x`
-#. §2: `[lo, hi]`
-#. §3: `lo`
-#. §4: `x`
-#. §5: `hi`
-#. §6: `x`
-#. §7: `lo ≤ hi`
+#. §2: `lo`
+#. §3: `hi`
+#. §4: `lo`
+#. §5: `x`
+#. §6: `hi`
+#. §7: `x`
+#. §8: `lo ≤ hi`
 #: Game/Doc/Definitions.lean:241
-msgid "§0 forces §1 into the range §2: it returns §3 if §4 is below the\n"
-"range, §5 if above, and §6 otherwise. Its contract only makes sense when §7."
-msgstr "§0 把 §1 压进区间 §2：若 §4 低于区间则返回 §3，\n"
-"高于则返回 §5，否则返回 §6。它的契约只有在 §7 时才有意义。"
+msgid "§0 forces §1 into the range from §2 to §3, both included: it returns §4\n"
+"if §5 is below the range, §6 if above, and §7 otherwise. Its contract only makes sense when §8."
+msgstr "§0 把 §1 限制在 §2 到 §3 之间（包括两端）：如果 §5 小于下界就返回 §4，大于上界就返回 §6，否则返回 §7。它的契约只有在 §8 时才有意义。"
 
 #. §0: `IsMaxSpec f`
 #. §1: `f a b`
@@ -1013,17 +1011,14 @@ msgstr "§0 把 §1 压进区间 §2：若 §4 低于区间则返回 §3，\n"
 msgid "§0 says that §1 is one of §2 and §3, **and** is at least as large as both.\n"
 "Unlike §4 it pins its implementation down completely: every function satisfying\n"
 "it is §5."
-msgstr "§0 说 §1 是 §2 与 §3 之一，**并且**不小于两者。\n"
-"与 §4 不同，它把自己的实现完全钉死：任何满足它的函数\n"
-"都是 §5。"
+msgstr "§0 表示 §1 是 §2 和 §3 之一，并且不小于两者。与 §4 不同，它唯一确定了实现：任何满足它的函数都是 §5。"
 
 #. §0: `divmod a b`
 #. §1: `(a / b, a % b)`
 #: Game/Doc/Definitions.lean:254
 msgid "§0 is the pair §1. It exists so that one contract can talk about the\n"
 "quotient and the remainder together, which is the only way either of them is characterised."
-msgstr "§0 是序对 §1。它存在的理由是让一个契约能同时谈论商和余数，\n"
-"而这也是刻画它们两者的唯一办法。"
+msgstr "§0 是序对 §1。它的作用是让一个契约能同时描述商和余数，因为只有这样才能刻画它们。"
 
 #. §0: `scaleNonNeg xs`
 #. §1: `xs`
@@ -1032,8 +1027,7 @@ msgstr "§0 是序对 §1。它存在的理由是让一个契约能同时谈论�
 #: Game/Doc/Definitions.lean:260
 msgid "§0 keeps the non-negative entries of §1 and doubles them. Its contract has to\n"
 "be assembled from the contracts of §2 and §3, which is the point of it."
-msgstr "§0 保留 §1 中非负的元素并把它们加倍。它的契约必须\n"
-"由 §2 和 §3 各自的契约拼装出来，这正是它的用处。"
+msgstr "§0 保留 §1 中的非负元素，并把它们翻倍。它的契约必须由 §2 和 §3 的契约拼成，这正是设计它的目的。"
 
 #. §0: `total xs`
 #: Game/Doc/Definitions.lean:268
@@ -2759,10 +2753,10 @@ msgstr "一个函数的契约"
 #. ```
 #. §1: `P`
 #. §2: `Q`
-#. §3: `→`
-#. §4: `clamp lo hi x`
-#. §5: `x`
-#. §6: `[lo, hi]`
+#. §3: `clamp lo hi x`
+#. §4: `x`
+#. §5: `lo`
+#. §6: `hi`
 #. §7: ```
 #. def clamp (lo hi x : Int) : Int :=
 #.   if x < lo then lo else if hi < x then hi else x
@@ -2780,11 +2774,11 @@ msgid "A specification is a claim about an implementation. In Lean you can write
 "\n"
 "§0\n"
 "\n"
-"*if the input satisfies the precondition §1, then the input and the output together satisfy\n"
-"the postcondition §2.* You do not need Hoare triples for a pure function; the arrow **is** the\n"
-"contract, and §3 is the only connective involved.\n"
+"that is: if the input satisfies the **precondition** §1, then the input and the output\n"
+"together satisfy the **postcondition** §2. A specification of this shape is a **contract**.\n"
 "\n"
-"Here is the function. §4 forces §5 into the range §6:\n"
+"Here is the function. §3 forces §4 into the range from §5 to §6, both\n"
+"included:\n"
 "\n"
 "§7\n"
 "\n"
@@ -2795,26 +2789,19 @@ msgid "A specification is a claim about an implementation. In Lean you can write
 "what §13 does: it replaces the goal with one goal per branch, each carrying the\n"
 "condition that led there as a hypothesis. After that it is arithmetic, and §14 does\n"
 "arithmetic."
-msgstr "规约是关于某个实现的论断。在 Lean 里你可以把它写成一个普通的\n"
-"命题——不需要什么特别的逻辑。覆盖几乎一切的模式是\n"
+msgstr "规约是关于某个实现的论断。在 Lean 中，它可以写成一个普通的命题，不需要特别的逻辑。几乎所有规约都符合这个模式：\n"
 "\n"
 "§0\n"
 "\n"
-"*若输入满足前置条件 §1，则输入与输出合起来满足\n"
-"后置条件 §2。*对一个纯函数你不需要 Hoare 三元组；那个箭头**就是**\n"
-"契约，而 §3 是其中唯一牵涉到的联结词。\n"
+"意思是：如果输入满足**前置条件** §1，那么输入和输出一起满足**后置条件** §2。这种形式的规约叫作**契约**。\n"
 "\n"
-"这是那个函数。§4 把 §5 压进区间 §6：\n"
+"下面是要验证的函数。§3 把 §4 限制在 §5 到 §6 之间（包括两端）：\n"
 "\n"
 "§7\n"
 "\n"
-"它的契约：*给定 §8，结果落在 §9 与 §10 之间。*前置条件是\n"
-"§11；后置条件是两个界的合取。\n"
+"它的契约是：给定 §8，结果落在 §9 和 §10 之间。前置条件是 §11；后置条件是上下两个界的合取。\n"
 "\n"
-"要证明它，先把定义展开，再考虑那个嵌套 §12 的三个分支。这正是\n"
-"§13 做的事：它把目标换成每个分支一个目标，每个都带上\n"
-"通向该分支的条件作为假设。之后就是算术了，而 §14 会做\n"
-"算术。"
+"要证明它，先展开定义，再分别考虑嵌套 §12 的三个分支。§13 做的正是这件事：它为每个分支生成一个目标，并把进入该分支的条件作为假设。剩下的就是算术，而 §14 专门处理算术。"
 
 #. §0: `clamp_in_range : lo ≤ hi → lo ≤ clamp lo hi x ∧ clamp lo hi x ≤ hi`
 #: Game/Levels/Specification/L01_AContractForAFunction.lean:39
@@ -2823,14 +2810,13 @@ msgid "§0\n"
 "Clamping into a non-empty range produces a value inside that range."
 msgstr "§0\n"
 "\n"
-"压进一个非空区间，得到的值落在那个区间里面。"
+"把值限制到非空区间，得到的值一定在区间内。"
 
 #. §0: `clamp`
 #: Game/Levels/Specification/L01_AContractForAFunction.lean:46
 msgid "Prove that §0 meets its contract: when the range is non-empty, the clamped value\n"
 "lies inside it."
-msgstr "证明 §0 满足它的契约：当区间非空时，被压过的值\n"
-"落在区间里面。"
+msgstr "证明 §0 满足它的契约：当区间非空时，限制后的值落在区间内。"
 
 #. §0: `clamp`
 #. §1: `unfold clamp`
@@ -2846,9 +2832,7 @@ msgstr "先把 §0 换成它的定义：§1。"
 msgid "Now there is a nested §0. §1 gives you one goal per branch, each with the\n"
 "comparison that chose it available as a hypothesis — and every one of them is then linear\n"
 "arithmetic, which §2 settles. Write §3."
-msgstr "现在有一个嵌套的 §0。§1 给你每个分支一个目标，每个都带着\n"
-"选中该分支的那个比较作为假设——而它们每一个随后都是线性算术，\n"
-"由 §2 了结。写 §3。"
+msgstr "现在有一个嵌套的 §0。§1 会为每个分支生成一个目标，并把选中该分支的比较作为假设。之后每个目标都是线性算术，由 §2 解决。写 §3。"
 
 #. §0: `Prop`
 #: Game/Levels/Specification/L01_AContractForAFunction.lean:57
@@ -2859,12 +2843,9 @@ msgid "A precondition, a postcondition, an arrow between them, and a proof. That
 "proving propositions applies — there is no separate program logic to learn. And the\n"
 "precondition did real work: it appears in the proof, because without it the statement is\n"
 "false. The next level makes that concrete."
-msgstr "一个前置条件、一个后置条件、它们之间的一个箭头，再加一个证明。这就是一个\n"
-"被验证过的函数。\n"
+msgstr "前置条件、后置条件、连接两者的箭头，再加上一个证明：这就是一个经过验证的函数。\n"
 "\n"
-"有两点值得注意。契约是一个普通的 §0，所以你已经知道的关于证明命题的一切\n"
-"都适用——没有另一套程序逻辑要学。而且前置条件干了实事：它出现在证明里，\n"
-"因为没有它这个陈述就是假的。下一关把这一点落到实处。"
+"有两点值得注意。第一，契约是一个普通的 §0，所以你已经掌握的证明命题的方法全都适用，不需要另学一套程序逻辑。第二，前置条件确实起了作用：它出现在证明里，因为没有它，这个命题就是假的。下一关会具体说明这一点。"
 
 #: Game/Levels/Specification/L02_ThePreconditionIsNotDecoration.lean:8
 msgid "The Precondition Is Not Decoration"
@@ -2896,17 +2877,13 @@ msgid "§0 carries the assumption §1. It is fair to ask whether that assumption
 "on §8 and returns §9, which is above §10. So §11, §12, §13 should do it.\n"
 "\n"
 "As in World 1, an existence claim is settled by producing the thing, and then checking it."
-msgstr "§0 带着假设 §1。有理由问问这个假设究竟起不起作用，\n"
-"还是只是出于习惯摆在那里。\n"
+msgstr "§0 带有假设 §1。不妨问一问：这个假设真的有用，还是只是出于习惯写上的？\n"
 "\n"
-"弄清楚的办法是试着不要它。如果后置条件无论如何都成立，那前置条件就可以去掉。\n"
-"请反过来表明它**不能**去掉：找出一组 §2、§3\n"
-"和 §4 的值，使得 §5 的结论为假。\n"
+"要弄清楚，就试着去掉它。如果后置条件无论如何都成立，前置条件就可以删掉。请证明恰恰相反：找出 §2、§3 和 §4 的值，使 §5 的结论不成立。\n"
 "\n"
-"想一想区间为空时——也就是 §7 时——§6 会做什么。第一个分支在\n"
-"§8 时触发并返回 §9，而它高于 §10。所以 §11、§12、§13 应该就行。\n"
+"想一想区间为空（即 §7）时 §6 会做什么。第一个分支在 §8 时触发，返回 §9，而它比 §10 大。所以 §11、§12、§13 应该可以。\n"
 "\n"
-"和第一世界一样，存在性论断靠把那个东西拿出来、再检查一下来了结。"
+"和世界 1 一样，证明存在性论断的方法是给出一个实例，再检查它。"
 
 #. §0: `clamp_needs_precondition : ∃ lo hi x, ¬(lo ≤ clamp lo hi x ∧ clamp lo hi x ≤ hi)`
 #. §1: `lo ≤ hi`
@@ -2923,15 +2900,13 @@ msgstr "§0\n"
 #: Game/Levels/Specification/L02_ThePreconditionIsNotDecoration.lean:32
 msgid "Show that the precondition of §0 cannot be dropped: exhibit a range and an\n"
 "input for which the clamped value is not inside the range."
-msgstr "表明 §0 的前置条件不能去掉：给出一个区间和一个\n"
-"输入，使得被压过的值并不落在区间里面。"
+msgstr "证明 §0 的前置条件不能去掉：给出一个区间和一个输入，使限制后的值不在区间内。"
 
 #. §0: `refine ⟨1, 0, 0, ?_⟩`
 #: Game/Levels/Specification/L02_ThePreconditionIsNotDecoration.lean:36
 msgid "Supply the three numbers with §0, leaving only the check that they\n"
 "really are a counterexample."
-msgstr "用 §0 把三个数都给出来，只留下检查它们\n"
-"确实构成反例这一步。"
+msgstr "用 §0 给出这三个数，只留下检查它们确实是反例这一步。"
 
 #. §0: `clamp`
 #. §1: `unfold clamp`
@@ -2939,8 +2914,7 @@ msgstr "用 §0 把三个数都给出来，只留下检查它们\n"
 #: Game/Levels/Specification/L02_ThePreconditionIsNotDecoration.lean:39
 msgid "Unfold §0 and compute. §1 followed by §2 evaluates the\n"
 "branches and finds the contradiction."
-msgstr "把 §0 展开并计算。§1 接上 §2 会把各分支\n"
-"求值出来，并找到那个矛盾。"
+msgstr "展开 §0 并计算。先 §1，再 §2，就会对各分支求值并找出矛盾。"
 
 #. §0: `clamp`
 #: Game/Levels/Specification/L02_ThePreconditionIsNotDecoration.lean:44
@@ -2954,18 +2928,15 @@ msgid "With an empty range there is nowhere inside it to land, so §0 cannot put
 "\n"
 "The next three levels ask the mirror question — not *is this assumption needed* but *is this\n"
 "conclusion enough*."
-msgstr "区间为空时里面根本没有地方可落，所以 §0 没法把任何东西放进去。\n"
-"前置条件是承重的。\n"
+msgstr "区间为空时，里面没有任何位置可以落脚，所以 §0 无法把任何值放进去。前置条件不可或缺。\n"
 "\n"
-"这个习惯值得保留。定理里的每个假设都是调用方必须兑现的承诺，而一个没人需要的\n"
-"假设，就是你白要来的一份承诺。写契约时，对每条假设都问一句：没有它什么会坏掉？\n"
-"如果什么都不坏，就删掉它。如果有东西坏掉，你就刚刚弄清了这个函数真正要求什么。\n"
+"这是一个值得保持的习惯。定理中的每个假设都是调用者必须遵守的承诺，而一个没人需要的假设，就是平白多要来的承诺。写契约时，对每个假设都问一句：没有它，什么会出问题？如果什么都不会，就删掉它；如果有，你就弄清了这个函数真正需要什么。\n"
 "\n"
-"接下来三关问的是镜像的问题——不是*这条假设是否必要*，而是*这个结论是否够用*。"
+"接下来三关问的是反过来的问题：不是“这个假设是否必要”，而是“这个结论是否足够”。"
 
 #: Game/Levels/Specification/L03_TooWeakASpec.lean:8
 msgid "A Specification That Is Too Weak"
-msgstr "一份太弱的规约"
+msgstr "太弱的规约"
 
 #. §0: ```
 #. def IsUpperBound (f : Int → Int → Int) : Prop :=
@@ -2973,74 +2944,71 @@ msgstr "一份太弱的规约"
 #. ```
 #. §1: `max`
 #: Game/Levels/Specification/L03_TooWeakASpec.lean:10
-msgid "The last two levels asked whether an implementation meets its contract. This one asks the\n"
-"harder question: whether the contract is the one you meant.\n"
+msgid "Level 1 checked that an implementation meets its contract, and Level 2 that the contract's\n"
+"assumption is needed. This level asks a harder question: whether the contract says what you\n"
+"meant.\n"
 "\n"
 "Suppose someone proposes this specification for a two-argument maximum:\n"
 "\n"
 "§0\n"
 "\n"
-"It is true of §1. It reads plausibly. And it is **too weak**: it pins down an upper bound,\n"
-"but says nothing about the result being one of the two arguments, or about it being the\n"
-"*least* such bound.\n"
+"It is true of §1. It reads plausibly. And it is **too weak**: it requires the result to be\n"
+"an upper bound, but says nothing about the result being one of the two arguments, or about it\n"
+"being the *least* such bound.\n"
 "\n"
 "The way to show a specification is too weak is to exhibit a second implementation that\n"
 "satisfies it and is nevertheless wrong. Not an argument in prose — a witness."
-msgstr "前两关问的是一个实现是否满足它的契约。这一关问的是更难的问题：\n"
-"这个契约是不是你本来想要的那个。\n"
+msgstr "第 1 关检查了一个实现满足它的契约，第 2 关检查了契约的假设是必要的。这一关问一个更难的问题：这个契约说的是不是你想说的。\n"
 "\n"
-"假设有人为二元最大值提出了这个规约：\n"
+"假设有人为二元最大值函数提出了这样的规约：\n"
 "\n"
 "§0\n"
 "\n"
-"它对 §1 成立。读起来也像那么回事。而它**太弱**：它钉住了一个上界，\n"
-"却完全没说结果是两个参数之一，也没说它是*最小*的这样的界。\n"
+"它对 §1 成立，读起来也很合理。但它**太弱**了：它要求结果是一个上界，却没说结果必须是两个参数之一，也没说它是最小的上界。\n"
 "\n"
-"表明一个规约太弱的办法，是举出第二个满足它、却仍然是错的实现。\n"
-"不是一段散文论证——是一个见证。"
+"要证明一个规约太弱，就要举出第二个实现，它满足这个规约，却是错的。不是用文字论证，而是给出一个实例。"
 
 #. §0: `upperBound_too_weak : ∃ f, IsUpperBound f ∧ ∃ a b, f a b ≠ max a b`
 #. §1: `IsUpperBound`
 #. §2: `max`
 #. §3: `max`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:30
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:31
 msgid "§0\n"
 "\n"
 "§1 does not characterise §2: some function satisfies it while disagreeing with\n"
 "§3 somewhere."
 msgstr "§0\n"
 "\n"
-"§1 并不能刻画 §2：有函数满足它，却在某处与 §3 不一致。"
+"§1 不能刻画 §2：有的函数满足它，却在某处与 §3 不同。"
 
 #. §0: `IsUpperBound`
 #. §1: `max`
 #. §2: `max`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:38
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:39
 msgid "Show that §0 fails to pin down §1: exhibit a function that satisfies the\n"
 "proposed specification and yet disagrees with §2 on some input."
-msgstr "证明 §0 钉不死 §1：给出一个函数，它满足所提议的规约，\n"
-"却在某个输入上与 §2 不一致。"
+msgstr "证明 §0 不能唯一确定 §1：给出一个函数，它满足所提出的规约，却在某个输入上与 §2 不同。"
 
 #. §0: `use fun a b => max a b + 1`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:42
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:43
 msgid "You have to *build* a counterexample function. Anything that overshoots will do — try\n"
 "§0."
-msgstr "你得*造*一个反例函数出来。任何“超出一点”的东西都行——试试 §0。"
+msgstr "你需要构造一个反例函数。任何比最大值大一点的函数都可以，试试 §0。"
 
 #. §0: `max`
 #. §1: `constructor`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:45
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:46
 msgid "Two things left: that your function really is an upper bound, and that it differs from\n"
 "§0 somewhere. Split them with §1."
-msgstr "还剩两件事：你的函数确实是个上界，以及它在某处与 §0 不同。用 §1 把它们拆开。"
+msgstr "还剩两件事：你的函数确实是上界，以及它在某处与 §0 不同。用 §1 把它们分开。"
 
 #. §0: `a`
 #. §1: `b`
 #. §2: `intro a b`
 #. §3: `∧`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:48
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:49
 msgid "Take arbitrary §0 and §1 with §2, then prove both halves of the §3."
-msgstr "用 §2 取任意的 §0 和 §1，然后证明 §3 的两半。"
+msgstr "用 §2 取任意的 §0 和 §1，然后分别证明 §3 的两边。"
 
 #. §0: `intro a b`
 #. §1: `constructor`
@@ -3049,29 +3017,30 @@ msgstr "用 §2 取任意的 §0 和 §1，然后证明 §3 的两半。"
 #. §4: `omega`
 #. §5: `b`
 #. §6: `le_max_right`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:49
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:50
 msgid "After §0 and §1, the first goal reads better as\n"
 "§2. Then §3 and §4 finish it. The second\n"
 "goal is the same with §5 and §6."
-msgstr "做完 §0 和 §1 之后，第一个目标改写成 §2 会更好读。然后用 §3 和 §4 完成它。第二个目标也一样，只是换成 §5 和 §6。"
+msgstr "执行 §0 和 §1 之后，第一个目标写成 §2 会更清楚。然后用 §3 和 §4 完成。第二个目标同理，换成 §5 和 §6。"
 
 #. §0: `show «{a}» ≤ max «{a}» «{b}» + 1`
-#. §1: `le_max_left`
+#. §1: `have h := le_max_left «{a}» «{b}»`
 #. §2: `omega`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:54
-msgid "§0 makes the goal readable, then §1 plus\n"
-"§2 finishes it."
-msgstr "§0 让目标变得好读，然后用 §1 加上 §2 完成它。"
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:55
+msgid "§0 makes the goal readable. Then\n"
+"§1 and §2 finish it."
+msgstr "§0 让目标更清楚。然后用 §1 和 §2 完成。"
 
 #. §0: `use 0, 0`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:62
+#. §1: `simp`
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:63
 msgid "Now pick any concrete pair of numbers where the two disagree. §0 is as good\n"
-"as any."
-msgstr "现在随便挑一对让两者不一致的具体数字。§0 和别的一样好使。"
+"as any, and §1 then checks that the two results differ."
+msgstr "现在任选一对让两者不同的具体数。§0 就可以，然后 §1 会验证两个结果确实不同。"
 
 #. §0: `fun a b => max a b + 1`
 #. §1: `max`
-#: Game/Levels/Specification/L03_TooWeakASpec.lean:68
+#: Game/Levels/Specification/L03_TooWeakASpec.lean:69
 msgid "§0 satisfies the proposed contract and is not §1. So the contract\n"
 "does not say what its author meant.\n"
 "\n"
@@ -3083,20 +3052,15 @@ msgid "§0 satisfies the proposed contract and is not §1. So the contract\n"
 "Note what you did *not* need: no transition systems, no automata. A pure function's contract\n"
 "is just a proposition about it. State machines are a model for programs that carry state, not\n"
 "a prerequisite for verifying everything."
-msgstr "§0 满足所提议的契约，却不是 §1。所以这份契约并没有说出它作者的本意。\n"
+msgstr "§0 满足所提出的契约，却不是 §1。所以这个契约没有表达出作者的本意。\n"
 "\n"
-"这是规约最日常的失效方式：不是一条*假*命题，而是一条真命题，\n"
-"却放行了你本会拒绝的实现。补救之道是多说一些——结果必须是两个参数之一，\n"
-"或者它不大于任何别的上界——而要养成的习惯是：对每一份契约都追问一句，\n"
-"还有哪个错误的程序照样能满足它。\n"
+"这是规约最常见的问题：命题本身不假，却允许了你本该拒绝的实现。补救的办法是多说一些：结果是两个参数之一，或者它不大于其他任何上界。要养成的习惯是：对每个契约都问一问，还有哪个错误的程序也能满足它。\n"
 "\n"
-"也请留意你*不*需要什么：没有转移系统，没有自动机。纯函数的契约\n"
-"不过是关于它的一条命题。状态机是给带状态的程序用的模型，\n"
-"而不是验证一切东西的前提。"
+"还要注意你没有用到什么：没有转移系统，也没有自动机。纯函数的契约只是关于它的一个命题。状态机是为带状态的程序准备的模型，并不是验证一切的前提。"
 
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:8
 msgid "Saying What You Meant"
-msgstr "把你想说的说出来"
+msgstr "说出你的本意"
 
 #. §0: `IsUpperBound`
 #. §1: ```
@@ -3124,19 +3088,13 @@ msgid "§0 was too weak because it forgot to say the result is *one of the argum
 "§5. For the new clause you have to say which of the two arguments the maximum is,\n"
 "and that depends on which is bigger — so split on §6, which gives you §7 in\n"
 "one branch and §8 in the other."
-msgstr "§0 太弱，是因为它忘了说结果是*两个参数之一*。把这一条加上，\n"
-"你就得到一个配得上这名字的规约：\n"
+msgstr "§0 太弱，是因为它没说结果是两个参数之一。加上这一条，就得到一个名副其实的规约：\n"
 "\n"
 "§1\n"
 "\n"
-"在问这个够不够强之前，先检查它不是*太*强——也就是你心里想的那个函数\n"
-"确实满足它。一个谁也满足不了的规约是另一种意义上的无用，而你很快\n"
-"就会遇到一个。\n"
+"在问它够不够强之前，先检查它是不是太强了，也就是你心里想的那个函数确实满足它。一个任何函数都无法满足的规约，是另一种意义上的无用，你很快就会遇到一个。\n"
 "\n"
-"那么：证明 §2 满足 §3。两个界是 Mathlib 的 §4 和\n"
-"§5。对新加的那一条，你得说出最大值是两个参数中的哪一个，\n"
-"而这取决于哪个更大——所以对 §6 做分情形，它在一个分支给你 §7，\n"
-"在另一个分支给你 §8。"
+"所以：证明 §2 满足 §3。上界的部分是 Mathlib 的 §4 和 §5。对新加的条件，你需要说明最大值是哪个参数，而这取决于哪个更大。所以对 §6 分类讨论，它在一个分支中给出 §7，在另一个分支中给出 §8。"
 
 #. §0: `max_isMaxSpec : IsMaxSpec (fun a b => max a b)`
 #. §1: `max`
@@ -3153,8 +3111,7 @@ msgstr "§0\n"
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:37
 msgid "Show that §0 satisfies §1: it returns one of its arguments, and it is at\n"
 "least as large as both."
-msgstr "证明 §0 满足 §1：它返回自己的参数之一，而且\n"
-"不小于两者。"
+msgstr "证明 §0 满足 §1：它返回两个参数之一，并且不小于两者。"
 
 #. §0: `intro a b`
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:40
@@ -3166,31 +3123,30 @@ msgstr "用 §0 取任意的参数。"
 msgid "Two of the three clauses are Mathlib lemmas.\n"
 "§0 supplies them and leaves you the\n"
 "interesting one."
-msgstr "三个条款中有两个是 Mathlib 的引理。§0 会把它们填上，留给你有意思的那一个。"
+msgstr "三个条件中有两个是 Mathlib 的引理。§0 会填上它们，只留下有意思的那个。"
 
 #. §0: `rcases le_total «{a}» «{b}» with h | h`
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:46
 msgid "Which argument the maximum equals depends on which is bigger.\n"
 "§0 splits into those two cases."
-msgstr "最大值等于哪个参数取决于哪个更大。\n"
-"§0 把它拆成那两种情形。"
+msgstr "最大值等于哪个参数，取决于哪个更大。§0 会分出这两种情形。"
 
 #. §0: `«{h}» : «{a}» ≤ «{b}»`
 #. §1: `«{b}»`
 #. §2: `right`
-#. §3: `max_eq_right`
+#. §3: `exact max_eq_right «{h}»`
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:49
 msgid "Here §0, so the maximum is §1 — the right disjunct. §2\n"
 "selects it, and §3 proves it."
-msgstr "这里有 §0，所以最大值是 §1，也就是右边的析取支。§2 选中它，§3 证明它。"
+msgstr "这里 §0，所以最大值是 §1，即右边的析取项。§2 选择它，§3 证明它。"
 
 #. §0: `«{h}» : «{b}» ≤ «{a}»`
 #. §1: `«{a}»`
 #. §2: `left`
-#. §3: `max_eq_left`
+#. §3: `exact max_eq_left «{h}»`
 #: Game/Levels/Specification/L04_MaxMeetsAStrongerSpec.lean:53
 msgid "Here §0, so the maximum is §1. §2, then §3."
-msgstr "这里 §0，所以最大值是 §1。先 §2，再 §3。"
+msgstr "这里 §0，所以最大值是 §1。先用 §2，再用 §3。"
 
 #. §0: `max`
 #. §1: `IsUpperBound`
@@ -3200,15 +3156,13 @@ msgid "The strengthened contract is satisfiable, and §0 satisfies it.\n"
 "That is only half of what you want to know. A contract can be satisfiable and still be wrong —\n"
 "§1 was. The question the next level settles is whether this one is tight: whether\n"
 "it leaves room for any implementation other than the one you meant."
-msgstr "加强后的契约是可满足的，而 §0 满足它。\n"
+msgstr "加强后的契约是可满足的，§0 就满足它。\n"
 "\n"
-"这只是你想知道的一半。一个契约可以既可满足又是错的——§1 就是。\n"
-"下一关要了结的问题是，这一个是否紧：它有没有给除了你本来想要的那个之外的\n"
-"实现留下余地。"
+"但这只是你想知道的一半。契约可以是可满足的，却仍然是错的，§1 就是这样。下一关要回答的是：这个契约是否足够精确，也就是除了你想要的那个实现，它是否还容许其他实现。"
 
 #: Game/Levels/Specification/L05_StrongEnoughToPinItDown.lean:8
 msgid "Strong Enough to Pin It Down"
-msgstr "强到能把它钉死"
+msgstr "强到足以唯一确定"
 
 #. §0: `max`
 #. §1: `max`
@@ -3236,18 +3190,13 @@ msgid "Here is the sharpest thing you can say about a specification: **it determ
 "The proof has the shape you would use on paper. The specification tells you §6 is §7 or\n"
 "§8, and that it is at least both. Those three facts, plus knowing which of §9 and §10 is\n"
 "larger, leave only one possibility."
-msgstr "关于一个规约，你能说出的最锋利的话是：**它决定了实现。**\n"
-"不是*§0 满足它*，而是*任何满足它的都是 §1*。\n"
+msgstr "关于一个规约，你能说出的最强的话是：它唯一确定了实现。不只是“§0 满足它”，而是“任何满足它的函数都是 §1”。\n"
 "\n"
-"这是强得多的论断，也正是它告诉你这个契约写完了。如果两个不同的函数都能\n"
-"满足它，那这个契约就有件本该决定的事没决定——而这恰恰是 §2 的毛病，\n"
-"也恰恰是你在第三关里举出的反例所展示的。\n"
+"这个论断强得多，它说明契约已经写完整了。如果两个不同的函数都能满足它，契约就有一件该决定的事没有决定。这正是 §2 的缺陷，也正是你在第 3 关举出的反例所揭示的。\n"
 "\n"
-"那么，设 §3 是*任何*满足 §4 的函数，证明它处处与 §5 一致。\n"
+"所以，设 §3 是任意一个满足 §4 的函数，证明它处处与 §5 相同。\n"
 "\n"
-"这个证明的形状和你在纸上会用的一样。规约告诉你 §6 是 §7 或\n"
-"§8，而且它不小于两者。这三个事实，加上知道 §9 与 §10 哪个更大，\n"
-"就只剩一种可能。"
+"这个证明和纸上的证明思路一样。规约告诉你 §6 是 §7 或 §8，而且不小于两者。这三个事实，加上 §9 与 §10 哪个更大，就只剩一种可能。"
 
 #. §0: `maxSpec_unique : IsMaxSpec f → f a b = max a b`
 #. §1: `max`
@@ -3258,7 +3207,7 @@ msgid "§0\n"
 "is §1."
 msgstr "§0\n"
 "\n"
-"加强后的规约恰好只容许一个实现：任何满足它的函数都是 §1。"
+"加强后的规约只容许一个实现：任何满足它的函数都是 §1。"
 
 #. §0: `IsMaxSpec`
 #. §1: `max`
@@ -3266,21 +3215,20 @@ msgstr "§0\n"
 #: Game/Levels/Specification/L05_StrongEnoughToPinItDown.lean:36
 msgid "Show that §0 pins down §1: every function satisfying it agrees with §2 on\n"
 "every input."
-msgstr "证明 §0 把 §1 钉死：每个满足它的函数在每个输入上都与 §2 一致。"
+msgstr "证明 §0 唯一确定了 §1：每个满足它的函数，在每个输入上都与 §2 相同。"
 
 #. §0: `obtain ⟨hcase, h1, h2⟩ := hf a b`
 #: Game/Levels/Specification/L05_StrongEnoughToPinItDown.lean:40
 msgid "Instantiate the specification at these particular arguments and name its three\n"
 "components: §0."
-msgstr "把规约实例化到这两个具体的参数上，并给它的三个分量命名：\n"
-"§0。"
+msgstr "把规约用在这两个具体参数上，并给它的三个部分命名：§0。"
 
 #. §0: `«{a}»`
 #. §1: `«{b}»`
 #. §2: `rcases le_total a b with h | h`
 #: Game/Levels/Specification/L05_StrongEnoughToPinItDown.lean:43
 msgid "Now split on which of §0 and §1 is larger: §2."
-msgstr "现在对 §0 与 §1 哪个更大做分情形：§2。"
+msgstr "现在对 §0 和 §1 哪个更大分类讨论：§2。"
 
 #. §0: `«{h}» : a ≤ b`
 #. §1: `b`
@@ -3295,15 +3243,13 @@ msgstr "现在对 §0 与 §1 哪个更大做分情形：§2。"
 msgid "With §0 the right-hand side is §1, so §2 makes the\n"
 "goal §3. Then §4, §5, §6 and §7 together force it, and\n"
 "§8 can see that once the disjunction is in the context."
-msgstr "有了 §0，右边就是 §1，所以 §2 把目标变成\n"
-"§3。接着 §4、§5、§6 和 §7 合起来就逼出了它，而一旦那个析取\n"
-"进了上下文，§8 就能看出来。"
+msgstr "有了 §0，右边就是 §1，所以 §2 把目标变成 §3。接着，§4、§5、§6 和 §7 合在一起就能推出它；析取已经在上下文中，§8 可以直接得出结论。"
 
 #. §0: `rw [max_eq_left «{h}»]`
 #. §1: `omega`
 #: Game/Levels/Specification/L05_StrongEnoughToPinItDown.lean:50
 msgid "Symmetrically, §0 and then §1."
-msgstr "对称地，先 §0 再 §1。"
+msgstr "对称地，先 §0，再 §1。"
 
 #. §0: `max`
 #. §1: `IsUpperBound`
@@ -3315,23 +3261,19 @@ msgid "Every implementation of this contract is §0. The specification is tight.
 "that. Writing one that *excludes everything else* is the work, and the way to check you have\n"
 "done it is to prove uniqueness, or to go hunting for a second implementation and fail.\n"
 "\n"
-"In practice you often cannot pin a function down completely, and should not want to — a\n"
-"specification that permits several correct implementations is what lets an implementation be\n"
-"replaced. World 5 is about exactly that freedom. The skill is knowing which parts of behavior\n"
-"you meant to fix and which you meant to leave open."
-msgstr "这个契约的每个实现都是 §0。规约是紧的。\n"
+"In practice you often do not want to pin a function down completely: a specification that\n"
+"permits several correct implementations is what lets one implementation replace another.\n"
+"World 5 is about exactly that freedom. The skill is knowing which parts of behavior you meant\n"
+"to fix and which you meant to leave open."
+msgstr "这个契约的每个实现都是 §0。这个规约足够精确。\n"
 "\n"
-"这就是你要达到的标准，而它的代价值得明说。写一个*容纳*你的实现的契约既容易\n"
-"又几乎毫无价值；§1 干的就是这个。写一个*把其他一切都排除在外*的契约才是\n"
-"正经活，而检验你是否做到了的办法，是去证明唯一性，或者去找第二个实现却找不到。\n"
+"这是你追求的标准，也值得说清楚它的代价。写一个容纳你的实现的契约很容易，却几乎没有价值，§1 就是这样。写一个排除其他一切的契约才是真正的工作，检验的办法是证明唯一性，或者努力寻找第二个实现而找不到。\n"
 "\n"
-"实践中你往往钉不死一个函数，也不该想钉死——一个容许好几个正确实现的规约，\n"
-"正是实现可以被替换的前提。第五世界讲的就是这份自由。手艺在于知道行为的哪些部分\n"
-"你本来要固定，哪些你本来要留白。"
+"在实践中，你往往并不想完全确定一个函数：一个容许多个正确实现的规约，才能让一个实现替换另一个。世界 5 讲的正是这种自由。关键在于分清行为的哪些部分你想固定，哪些想留有余地。"
 
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:8
 msgid "A Specification Nothing Can Satisfy"
-msgstr "一个什么也满足不了的规约"
+msgstr "无法满足的规约"
 
 #. §0: `f : List ℕ → ℕ`
 #. §1: `f xs < xs.length`
@@ -3354,17 +3296,13 @@ msgid "A contract can fail in the other direction too: by demanding more than an
 "Prove that no such function exists. The statement is a negation, so assume you were handed one\n"
 "and derive a contradiction: §6 names the supposed function and its supposed\n"
 "property, and then you only have to ask §7 about the empty list."
-msgstr "契约也可能朝另一个方向失败：要求的比任何程序能交付的都多。\n"
+msgstr "契约也可能在另一个方向上出错：要求超出了任何程序能做到的范围。\n"
 "\n"
-"这里就有一个。*写一个函数，给定一个数的列表，返回一个指向它的合法下标*——\n"
-"换句话说，一个函数 §0，对每个 §2 都有 §1。\n"
+"这里就有一个：“写一个函数，给定一个数的列表，返回其中一个合法的下标。”换句话说，一个函数 §0，对每个 §2 都有 §1。\n"
 "\n"
-"听起来还算合理，直到你想起空列表。指向 §3 的合法下标一个也没有，\n"
-"所以没有任何数 §4 能低于 §5。\n"
+"这听起来合理，直到你想到空列表。§3 没有合法的下标，所以 §4 不可能小于 §5。\n"
 "\n"
-"证明这样的函数不存在。这个陈述是一个否定，所以假设有人把一个交给了你，\n"
-"然后导出矛盾：§6 给那个假想的函数和它假想的性质起名字，\n"
-"接着你只需要拿空列表去问 §7。"
+"证明这样的函数不存在。这个命题是一个否定，所以假设有人给了你这样一个函数，然后推出矛盾：§6 给这个假想的函数和它的性质命名，然后你只需把 §7 用在空列表上。"
 
 #. §0: `no_total_index : ¬∃ f : List ℕ → ℕ, ∀ xs, f xs < xs.length`
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:26
@@ -3373,13 +3311,12 @@ msgid "§0\n"
 "No total function can return a valid index into every list, because the empty list has none."
 msgstr "§0\n"
 "\n"
-"没有全函数能对每个列表都返回一个合法下标，因为空列表一个也没有。"
+"没有全函数能为每个列表返回一个合法下标，因为空列表没有下标。"
 
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:33
 msgid "Show that the contract *returns a valid index into its argument* is unsatisfiable, by\n"
 "refuting the existence of any function meeting it."
-msgstr "通过否证任何满足它的函数的存在，表明*返回一个指向其参数的合法下标*\n"
-"这个契约是不可满足的。"
+msgstr "证明“返回参数的一个合法下标”这个契约无法满足：不存在满足它的函数。"
 
 #. §0: `rintro ⟨f, hf⟩`
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:36
@@ -3391,8 +3328,7 @@ msgstr "假设这样的函数存在，并把它拆开：§0。"
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:38
 msgid "§0 is supposed to hold for *every* list. Ask it about the empty one:\n"
 "§1."
-msgstr "§0 本该对*每个*列表都成立。拿空列表去问它：\n"
-"§1。"
+msgstr "§0 应该对每个列表都成立。把它用在空列表上：§1。"
 
 #. §0: `«{h}»`
 #. §1: `[].length`
@@ -3401,8 +3337,7 @@ msgstr "§0 本该对*每个*列表都成立。拿空列表去问它：\n"
 #: Game/Levels/Specification/L06_ASpecificationNothingCanSatisfy.lean:41
 msgid "§0 now says some natural number is smaller than §1, which is §2.\n"
 "§3 evaluates the length and finds the contradiction."
-msgstr "§0 现在说某个自然数小于 §1，而后者是 §2。\n"
-"§3 把长度算出来并找到那个矛盾。"
+msgstr "§0 现在说某个自然数小于 §1，也就是 §2。§3 会算出长度并找到矛盾。"
 
 #. §0: `IsUpperBound`
 #. §1: `xs ≠ []`
@@ -3419,15 +3354,11 @@ msgid "The contract is not merely hard to meet — it is impossible, and the emp
 "The repair here is not to weaken the postcondition but to add a precondition — §1 —\n"
 "or to change the return type to §2 so the function can say *no answer*. That second\n"
 "option is a real design choice, and World 5 comes back to it."
-msgstr "这个契约不只是难以满足——它是不可能满足的，而空列表就是全部原因。\n"
+msgstr "这个契约不只是难以满足，而是根本不可能满足，原因完全在于空列表。\n"
 "\n"
-"你现在见过的这两种失败都出自同一处：契约与意图在一个谁也没设想过的情形上\n"
-"分了家。太弱，于是 §0 放进来一个会超出的函数。太强，于是这一个什么也放不进来。\n"
-"两个错误从读命题本身都看不出来；而一旦你去问边界，两个都看得出来。\n"
+"你见过的两种失败有同一个根源：契约和意图在一个没人想到的情形上产生了分歧。太弱时，§0 放过了一个偏大的函数；太强时，这个契约什么也放不过。仅仅读命题看不出这两种错误，但只要问一问边界情形，它们就都暴露出来了。\n"
 "\n"
-"这里的修补不是削弱后置条件，而是加一个前置条件——§1——\n"
-"或者把返回类型改成 §2，好让函数能说*没有答案*。后一个选项是一个真正的\n"
-"设计抉择，第五世界会再回到它。"
+"这里的补救办法不是削弱后置条件，而是加上一个前置条件 §1，或者把返回类型改成 §2，让函数可以表示“没有答案”。后一种是一个真正的设计选择，世界 5 会再回到它。"
 
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:8
 msgid "The Division Contract"
@@ -3436,15 +3367,17 @@ msgstr "除法契约"
 #. §0: ```
 #. b * q + r = a   and   r < b
 #. ```
-#. §1: `q = 0, r = 0`
-#. §2: `q = 0, r = a`
-#. §3: `divmod a b`
-#. §4: `(a / b, a % b)`
-#. §5: `0 < b`
-#. §6: `a % 0 = a`
-#. §7: `b = 0`
-#. §8: `Nat.div_add_mod a b : b * (a / b) + a % b = a`
-#. §9: `Nat.mod_lt a : 0 < b → a % b < b`
+#. §1: `q = 0`
+#. §2: `r = 0`
+#. §3: `q = 0`
+#. §4: `r = a`
+#. §5: `divmod a b`
+#. §6: `(a / b, a % b)`
+#. §7: `0 < b`
+#. §8: `a % 0 = a`
+#. §9: `b = 0`
+#. §10: `Nat.div_add_mod a b : b * (a / b) + a % b = a`
+#. §11: `Nat.mod_lt a : 0 < b → a % b < b`
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:10
 msgid "The most famous contract in programming is the one for integer division, and it has two parts\n"
 "that only mean something together:\n"
@@ -3452,30 +3385,25 @@ msgid "The most famous contract in programming is the one for integer division, 
 "§0\n"
 "\n"
 "The first says nothing was lost. The second says the remainder was reduced as far as it goes.\n"
-"Drop the first and §1 is fine; drop the second and §2 is fine. Neither\n"
+"Drop the first and §1, §2 is fine; drop the second and §3, §4 is fine. Neither\n"
 "is division.\n"
 "\n"
-"§3 returns the pair §4. Prove it satisfies both clauses — under the\n"
-"precondition §5, which you should expect by now to be load-bearing. (It is: Lean defines\n"
-"§6, so the second clause fails outright at §7.)\n"
+"§5 returns the pair §6. Prove it satisfies both clauses — under the\n"
+"precondition §7, which you should expect by now to be load-bearing. (It is: Lean defines\n"
+"§8, so the second clause fails outright at §9.)\n"
 "\n"
 "Two library facts do the work, and the contract is written in the direction they state it:\n"
-"§8 is the first clause and\n"
-"§9 is the second."
-msgstr "编程里最有名的契约是整数除法的那个，它有两部分，只有合起来才有意义：\n"
+"§10 is the first clause and\n"
+"§11 is the second."
+msgstr "编程中最有名的契约是整数除法的契约，它有两部分，只有合在一起才有意义：\n"
 "\n"
 "§0\n"
 "\n"
-"第一条说什么也没丢。第二条说余数已经减到不能再减。去掉第一条，§1 也行；\n"
-"去掉第二条，§2 也行。两者都不是除法。\n"
+"第一部分说没有丢失任何东西，第二部分说余数已经减到最小。去掉第一部分，§1、§2 也能满足；去掉第二部分，§3、§4 也能满足。两者都不是除法。\n"
 "\n"
-"§3 返回序对 §4。证明它满足两条——在前置条件 §5 之下，\n"
-"到现在你该料到它是承重的了。（它确实是：Lean 定义 §6，所以第二条在\n"
-"§7 时直接不成立。）\n"
+"§5 返回序对 §6。证明它满足这两部分，前提是前置条件 §7。到现在你应该能料到，这个前置条件不可或缺。（确实如此：Lean 规定 §8，所以当 §9 时第二部分直接不成立。）\n"
 "\n"
-"两条库里的事实完成这件事，而契约就按它们陈述的方向写：\n"
-"§8 是第一条，\n"
-"§9 是第二条。"
+"两条库中的事实完成了这项工作，契约也按它们的方向书写：§10 是第一部分，§11 是第二部分。"
 
 #. §0: `divmod_correct : 0 < b → b * (divmod a b).1 + (divmod a b).2 = a ∧ (divmod a b).2 < b`
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:32
@@ -3485,13 +3413,13 @@ msgid "§0\n"
 "positive."
 msgstr "§0\n"
 "\n"
-"只要除数为正，商与余数就满足两部分的除法契约。"
+"只要除数为正，商和余数就满足两部分的除法契约。"
 
 #. §0: `divmod`
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:40
 msgid "Prove that §0 meets the two-part division contract: nothing is lost, and the\n"
 "remainder is smaller than the divisor."
-msgstr "证明 §0 满足两部分的除法契约：什么也没丢，而且余数小于除数。"
+msgstr "证明 §0 满足两部分的除法契约：没有丢失任何东西，并且余数小于除数。"
 
 #. §0: `unfold divmod`
 #. §1: `a / b`
@@ -3499,32 +3427,29 @@ msgstr "证明 §0 满足两部分的除法契约：什么也没丢，而且余�
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:44
 msgid "§0 replaces the pair by its components, so the goal becomes a statement\n"
 "about §1 and §2."
-msgstr "§0 把序对换成它的两个分量，于是目标变成一个关于 §1 与 §2 的陈述。"
+msgstr "§0 把序对换成它的两个分量，于是目标变成关于 §1 和 §2 的命题。"
 
 #. §0: `exact ⟨Nat.div_add_mod a b, Nat.mod_lt a h⟩`
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:47
 msgid "Both halves are now library facts:\n"
 "§0."
-msgstr "两半现在都是库里的事实：\n"
-"§0。"
+msgstr "现在两部分都是库中的事实：§0。"
 
 #: Game/Levels/Specification/L07_TheDivisionContract.lean:51
 msgid "Two obligations, one implementation, and neither obligation would have been enough alone.\n"
 "\n"
-"That is the pattern you will see again in the capstone. Real contracts are conjunctions,\n"
-"because a single property is almost never specific enough to rule out the degenerate\n"
-"implementations: returning nothing, returning the input unchanged, returning zero. When you\n"
-"write a specification, the useful question is not *is this true of my program* but *what else\n"
-"is this true of*."
-msgstr "两项义务、一个实现，而两项义务单拿出任何一项都不够。\n"
+"You will see the pattern again in World 4, where sorting has a two-part contract too. Real\n"
+"contracts are conjunctions, because a single property is almost never specific enough to rule\n"
+"out the degenerate implementations: returning nothing, returning the input unchanged,\n"
+"returning zero. When you write a specification, the useful question is not *is this true of\n"
+"my program* but *what else is this true of*."
+msgstr "两项要求，一个实现，而单靠其中任何一项都不够。\n"
 "\n"
-"这正是你在压轴部分会再次见到的模式。真实的契约都是合取，因为单个性质几乎从不\n"
-"足够具体到排除那些退化的实现：什么也不返回、原样返回输入、返回零。写规约时，\n"
-"有用的问题不是*这对我的程序成立吗*，而是*这还对什么成立*。"
+"你会在世界 4 再次看到这种模式，那里的排序也有一个由两部分组成的契约。实际的契约通常都是合取，因为单个性质几乎不足以排除那些退化的实现：什么都不返回、原样返回输入、返回零。写规约时，有用的问题不是“这对我的程序成立吗”，而是“这还对什么成立”。"
 
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:8
 msgid "Contracts That Compose"
-msgstr "能组合的契约"
+msgstr "可组合的契约"
 
 #. §0: ```
 #. def scaleNonNeg (xs : List Int) : List Int :=
@@ -3537,9 +3462,10 @@ msgstr "能组合的契约"
 #. §5: `simp`
 #. §6: `map`
 #. §7: `filter`
-#. §8: `x`
-#. §9: `0 ≤ x`
-#. §10: `x * 2`
+#. §8: `simp`
+#. §9: `x`
+#. §10: `0 ≤ x`
+#. §11: `x * 2`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:10
 msgid "Programs are built by composing functions, and so are their contracts.\n"
 "\n"
@@ -3554,20 +3480,17 @@ msgid "Programs are built by composing functions, and so are their contracts.\n"
 "back through §4 to learn it was non-negative.\n"
 "\n"
 "§5 knows how membership in a §6 and a §7 unfolds, so the tracing-back is one\n"
-"simp call. What it leaves you is the element §8 it came from, the fact that §9, and the\n"
-"knowledge that your element is §10."
-msgstr "程序是把函数组合起来搭的，它们的契约也是。\n"
+"§8 call. What it leaves you is the element §9 it came from, the fact that §10, and the\n"
+"knowledge that your element is §11."
+msgstr "程序由函数组合而成，它们的契约也是。\n"
 "\n"
 "§0\n"
 "\n"
-"两步：丢掉负的，再把剩下的加倍。关于输出你能承诺什么？它的每个元素都非负且是偶数。\n"
+"两步：去掉负数，再把剩下的数翻倍。关于输出，你能保证什么？它的每个元素都非负，并且是偶数。\n"
 "\n"
-"程序的哪一半都没法单独确立这一点。§1 贡献了符号；§2 贡献了加倍。\n"
-"证明必须取结果中的任意一个元素，经由 §3 回溯到它所来自的、已过滤列表中的那个元素，\n"
-"再经由 §4 回溯过去，得知它当初非负。\n"
+"程序的任何一半都不能单独保证这一点。§1 保证了符号，§2 保证了翻倍。证明需要取结果中的任意元素，经由 §3 追溯到它在过滤后列表中的来源，再经由 §4 追溯回去，得知它是非负的。\n"
 "\n"
-"§5 知道属于 §6 和属于 §7 该如何展开，所以这一路回溯只需一次 simp 调用。\n"
-"它留给你的是它所来自的元素 §8、事实 §9，以及你那个元素就是 §10 这件事。"
+"§5 知道如何展开属于 §6 和属于 §7 的条件，所以这一路追溯只需要一次 §8 调用。它会留给你：来源元素 §9、事实 §10，以及你的元素等于 §11。"
 
 #. §0: `scaleNonNeg_spec : ∀ y ∈ scaleNonNeg xs, 0 ≤ y ∧ y % 2 = 0`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:32
@@ -3576,19 +3499,19 @@ msgid "§0\n"
 "Every element of the output is non-negative and even."
 msgstr "§0\n"
 "\n"
-"输出的每个元素都非负且是偶数。"
+"输出的每个元素都非负且为偶数。"
 
 #. §0: `scaleNonNeg`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:39
 msgid "Prove the contract of §0: every element of its output is non-negative and\n"
 "even."
-msgstr "证明 §0 的契约：它输出的每个元素都非负且是偶数。"
+msgstr "证明 §0 的契约：它输出的每个元素都非负且为偶数。"
 
 #. §0: `intro y hy`
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:42
 msgid "Take an arbitrary element of the output together with the evidence that it is one:\n"
 "§0."
-msgstr "取输出中的任意一个元素，连同它确实属于输出的证据：§0。"
+msgstr "取输出中的任意元素，以及它属于输出的证据：§0。"
 
 #. §0: `simp [scaleNonNeg] at «{hy}»`
 #. §1: `List.map`
@@ -3596,8 +3519,7 @@ msgstr "取输出中的任意一个元素，连同它确实属于输出的证据
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:45
 msgid "Now unfold what membership in the output means: §0. This\n"
 "pushes through both §1 and §2 at once."
-msgstr "现在把属于输出意味着什么展开：§0。这一下\n"
-"同时穿过 §1 与 §2。"
+msgstr "现在展开“属于输出”的含义：§0。这一步会同时处理 §1 和 §2。"
 
 #. §0: `«{hy}»`
 #. §1: `«{y}»`
@@ -3608,8 +3530,7 @@ msgstr "现在把属于输出意味着什么展开：§0。这一下\n"
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:48
 msgid "§0 now says §1 is §2 for some non-negative §3. Name that §4, keep the\n"
 "sign fact, and substitute the equation: §5."
-msgstr "§0 现在说 §1 对某个非负的 §3 而言就是 §2。给那个 §4 起名字，\n"
-"留下符号那条事实，并把等式代入：§5。"
+msgstr "§0 现在说，对某个非负的 §3，§1 等于 §2。给这个 §4 命名，保留符号条件，并代入等式：§5。"
 
 #. §0: `«{x}» * 2`
 #. §1: `0 ≤ «{x}»`
@@ -3617,7 +3538,7 @@ msgstr "§0 现在说 §1 对某个非负的 §3 而言就是 §2。给那个 §
 #: Game/Levels/Specification/L08_ContractsThatCompose.lean:51
 msgid "Both halves are now arithmetic about §0 given §1, which §2\n"
 "handles."
-msgstr "两部分现在都是关于 §0 的算术，已知条件是 §1，§2 可以处理。"
+msgstr "现在两部分都是关于 §0 的算术，已知 §1，§2 可以处理。"
 
 #. §0: `filter`
 #. §1: `map`
@@ -3632,14 +3553,11 @@ msgid "The contract of a composition, assembled from the contracts of its parts.
 "World 2 is done. You can write a contract, check it is satisfiable, check it is tight, check\n"
 "its assumptions are needed, and assemble it from smaller ones. World 3 is about making the\n"
 "proofs themselves reusable."
-msgstr "一个复合函数的契约，由它各部分的契约拼装而成。\n"
+msgstr "组合函数的契约，由各部分的契约拼成。\n"
 "\n"
-"这是证明在与真实代码接触后得以幸存的唯一方式。没有人去验证一个一千行的函数；\n"
-"人们验证它调用的那二十个函数，再把结果组合起来。推理发生在组合这一步上，\n"
-"而你刚刚做了一次：§0 给了你 §1 的后置条件所需要的前置条件。\n"
+"这是让证明适用于真实代码的唯一办法。没有人会直接验证一个一千行的函数；人们验证它调用的二十个函数，再把结果组合起来。推理发生在组合这一步，而你刚刚完成了一次：§0 提供了 §1 的后置条件所需的前置条件。\n"
 "\n"
-"第二世界结束了。你会写契约、会检查它可满足、会检查它紧、会检查它的假设是必要的，\n"
-"也会用更小的契约把它拼起来。第三世界讲的是如何让证明本身可以复用。"
+"世界 2 结束了。你已经会写契约，检查它可满足、足够精确、假设都必要，还能用更小的契约把它拼起来。世界 3 讲的是如何让证明本身可以复用。"
 
 #: Game/Levels/Specification.lean:4
 msgid "Specify Correct Behavior"
@@ -3649,8 +3567,9 @@ msgstr "规定正确的行为"
 msgid "You can now describe what a program does. This world is about saying what it *should* do.\n"
 "\n"
 "A specification in Lean is an ordinary proposition: a precondition on the input, a\n"
-"postcondition relating input to output, and an arrow between them. No separate program logic,\n"
-"no Hoare triples — for a pure function the arrow *is* the contract.\n"
+"postcondition relating input to output, and an arrow between them. For a pure function you\n"
+"need no separate program logic, such as the Hoare triples of other verification tools: the\n"
+"arrow *is* the contract.\n"
 "\n"
 "The work is rarely in proving a contract. It is in noticing that the contract you wrote is not\n"
 "the one you meant. So this world spends its time on the ways a specification goes wrong: too\n"
@@ -3659,18 +3578,13 @@ msgid "You can now describe what a program does. This world is about saying what
 "\n"
 "By the end you will have seen the sharpest standard there is — a contract that pins its\n"
 "implementation down completely — and the reason you do not always want it."
-msgstr "你现在能描述一个程序做了什么。本世界讲的是说出它*应当*做什么。\n"
+msgstr "你已经能描述程序做了什么。本世界讲的是如何说清它应当做什么。\n"
 "\n"
-"Lean 里的规约就是一个普通命题：一个关于输入的前置条件，一个把输入与输出联系起来的\n"
-"后置条件，以及它们之间的一个箭头。没有另一套程序逻辑，没有 Hoare 三元组——\n"
-"对纯函数而言，那个箭头*就是*契约。\n"
+"在 Lean 中，规约就是一个普通的命题：一个关于输入的前置条件，一个联系输入和输出的后置条件，以及连接两者的箭头。对纯函数来说，不需要另一套程序逻辑（比如其他验证工具使用的 Hoare 三元组）：这个箭头本身就是契约。\n"
 "\n"
-"难处很少在于证明一个契约。难处在于察觉你写下的契约并不是你想说的那个。所以本世界\n"
-"把时间花在规约会出错的那几种方式上：太弱，它就容纳你会拒绝的程序；太强，就没有程序\n"
-"能满足它；还有少了一条假设，于是它干脆就是假的。\n"
+"难点很少在于证明契约，而在于发现你写下的契约并不是你想要的那个。所以本世界专门讨论规约出错的几种方式：太弱，会放行你本该拒绝的程序；太强，没有任何程序能满足它；漏掉一条假设，它干脆就是假的。\n"
 "\n"
-"到本世界结束时，你会见到最锋利的那个标准——一个把自己的实现完全钉死的契约——\n"
-"以及你为什么并不总想要它。"
+"学完本世界，你会见到最高的标准：一个能唯一确定实现的契约。你也会明白为什么并不总是需要它。"
 
 #: Game/Levels/Properties/L01_InductionOnARecursiveFunction.lean:8
 msgid "A Proof That Covers Every List"
