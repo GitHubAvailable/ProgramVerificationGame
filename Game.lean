@@ -60,7 +60,7 @@ Dependency Properties → Refinement
 
 /-! Information to be displayed on the server's landing page. -/
 Languages "en" "zh"
-Prerequisites "NNG"
+Prerequisites "[Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)"
 CaptionShort "Specify, reason about, and verify programs in Lean 4."
 CaptionLong "Learn program verification with CSlib abstractions: explore state-based models,
 write specifications that describe intended behavior, prove invariants that hold across executions,
