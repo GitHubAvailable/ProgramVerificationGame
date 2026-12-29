@@ -99,7 +99,7 @@ Statement delayed_sw_direct : Cslib.LTS.IsSWBisimulation delayed direct matchDN 
 
 Conclusion
 "
-The implementation and the specification are weakly bisimilar: `d0 ≈ n0`, via
+The implementation and the specification are weakly bisimilar: `d0 ≈[delayed, direct] n0`, via
 `IsSWBisimulation.isWeakBisimulation`.
 
 Weak bisimilarity is what you usually want when comparing an implementation with a
@@ -110,8 +110,7 @@ diverges — spinning on `τ` forever and never producing the output — is weak
 that produces it immediately. If termination matters, weak bisimilarity is not the relation
 that establishes it, and CSlib's `Divergence` and `Termination` are where to look instead.
 
-One relation left to discuss, which is the one you have been using all along without being
-asked to choose it.
+One level left, and this time you are not told which relation to prove.
 "
 
 NewDefinition TAct Cslib.HasTau Delayed Direct delayed direct matchDN Cslib.LTS.IsSWBisimulation Cslib.LTS.STr

@@ -30,7 +30,7 @@ def stackImpl : LTS (List Unit) StackOp where
 
 Their states are not the same type, so there is nothing to compare directly. What *can* be
 compared is what an outsider sees: the sequences of operations each system is able to perform.
-That set is `Cslib.LTS.traces`, and `implTraces l` is the notation this game uses for the
+That set is `Cslib.LTS.traces`, and `implTraces l` is this game's shorthand for the
 implementation's traces from state `l`.
 
 A word is a trace exactly when some execution performs it — so proving membership means

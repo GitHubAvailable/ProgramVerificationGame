@@ -13,11 +13,11 @@ Every level so far told you which relation to prove. This one does not; it tells
 need to know about two pairs of systems, and leaves you to notice that the answers come from
 different places.
 
-**First.** A caller of the stack wants to know it cannot tell the stack from the counter —
-that they are **trace equivalent**, `l ~tr[stackImpl, counterSpec] n`. You could try to compute
-both trace sets and compare them. You should not: you proved a bisimulation in Level 8, and
-`IsBisimulation.traceEq` says bisimilar states have the same traces. Picking the strong
-relation first made the weak one free.
+**First.** Someone who only watches a log of the stack's operations wants to know they cannot
+tell the stack from the counter — that they are **trace equivalent**,
+`l ~tr[stackImpl, counterSpec] n`. You could try to compute both trace sets and compare them.
+You should not: you proved a bisimulation in Level 8, and `IsBisimulation.traceEq` says
+bisimilar states have the same traces. Picking the strong relation first made the weak one free.
 
 **Second.** Someone proposes replacing `chooseLate` with `chooseEarly`, on the grounds that
 they have the same traces — which they do. Show that they are nevertheless **not bisimilar**.
@@ -78,10 +78,11 @@ work you did not have to do. If they can interact — hold a handle, make a requ
 on a response — trace equivalence is not enough, and proving it would be proving something true
 that does not mean what you wanted.
 
-And the caveat from Level 5 one last time, because it is the easiest thing in this world to
-overclaim. Everything here is about the Lean models on this page. A relation between two
-models is evidence about two programs only to the extent that the models are faithful, and
-establishing *that* is a different kind of work than anything this game has asked you to do.
+And the caveat from the world's introduction one last time, because it is the easiest thing in
+this world to overclaim. Everything here is about the Lean models written in this world. A
+relation between two models is evidence about two programs only to the extent that the models
+are faithful, and establishing *that* is a different kind of work than anything this game has
+asked you to do.
 "
 
 NewTheorem Cslib.LTS.IsBisimulation.traceEq Cslib.LTS.IsBisimulation.isSimulation stack_bisim_counter late_not_sim_early

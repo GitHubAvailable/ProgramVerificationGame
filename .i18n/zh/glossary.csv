@@ -15,6 +15,7 @@ invariant,不变式,
 safety property,安全性性质,
 simulation,模拟,one-way; see 双模拟 for bisimulation
 bisimulation,双模拟,
+bisimilarity,双模拟等价,"the relation that some bisimulation relates two states; bisimilar is 双模拟等价的, weakly bisimilar is 弱双模拟等价的"
 refinement,精化,not 细化
 trace inclusion,迹包含,
 observation model,观察模型,
