@@ -20,7 +20,7 @@ satisfy it, and so the contract is too weak — in exactly the sense of World 2,
 you break it the same way: by exhibiting the wrong program.
 
 Produce the function, prove its output is always sorted, and point at an input where the
-output is not a rearrangement of it. `List.Perm` is Mathlib's *is a permutation of*; `[]` is
+output is not a rearrangement of it. `List.Perm` means *is a permutation of*; `[]` is
 not a permutation of `[1]`, and `simp` knows it.
 "
 

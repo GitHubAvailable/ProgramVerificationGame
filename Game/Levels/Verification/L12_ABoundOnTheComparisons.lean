@@ -10,8 +10,8 @@ Title "A Bound on the Comparisons"
 
 Introduction
 "
-The capstone. Prove that sorting a list of `n` elements never costs more than `n²`
-comparisons.
+The last level of the core path. Prove that sorting a list of `n` elements never costs more than
+`n²` comparisons.
 
 Nothing you have done so far helps directly. `timedSort_ret` is about `.ret`, and the whole
 point of the previous level was that it says nothing about `.time`. There is no theorem in
@@ -122,7 +122,7 @@ ingredients out before the induction that needs them.
 Two last cautions about what you have proved. The bound is quadratic and insertion sort really
 is quadratic in the worst case, but `n²` is not tight — the true worst case is `n(n-1)/2`, and
 proving *that* is a different and harder induction. And the number counted is comparisons in a
-model you declared, not time on a machine. `TimeM`'s own documentation is blunt about this:
+declared model, not time on a machine. `TimeM`'s own documentation is blunt about this:
 the annotations are trusted, not verified. A cost model is a specification like any other, and
 like any other it can be wrong about the thing it was meant to describe.
 
