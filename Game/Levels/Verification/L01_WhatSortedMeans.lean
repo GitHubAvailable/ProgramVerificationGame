@@ -9,21 +9,20 @@ Title "What Sorted Means"
 
 Introduction
 "
-A capstone needs a subject. This world's is insertion sort, and before proving anything about
-it the contract has to be written down. That turns out to be the part worth slowing over.
+This world's subject is insertion sort, and before proving anything about it the contract has
+to be written down. That turns out to be the part worth slowing over.
 
-*Sorted* in Mathlib v4.35 is not a definition of its own; it is an instance of a more general
-one. `List.Pairwise r` says the relation `r` holds between every element and every element
-**after** it:
+Mathlib has several ways to say *sorted*. This game uses the one its sorting theorems are
+stated with, an instance of a more general definition: `List.Pairwise r` says the relation `r`
+holds between every element and every element **after** it:
 
 ```
 List.Pairwise r []                ↔ True
 List.Pairwise r (x :: xs)         ↔ (∀ y ∈ xs, r x y) ∧ List.Pairwise r xs
 ```
 
-So `List.Pairwise (· ≤ ·) xs` is exactly *ascending order, duplicates allowed*. Note what it
-does **not** say: nothing about adjacent pairs only, and nothing about which elements are
-present.
+So `List.Pairwise (· ≤ ·) xs` is exactly *ascending order, duplicates allowed*. It compares
+every pair, not only neighbours, and it says nothing about which elements are present.
 
 Get a feel for it by checking two concrete lists — one that is sorted and one that is not.
 Both sides are decidable, so `decide` settles the whole conjunction.

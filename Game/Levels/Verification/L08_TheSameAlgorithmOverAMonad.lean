@@ -10,7 +10,7 @@ Title "The Same Algorithm, over a Monad"
 
 Introduction
 "
-CSlib's insertion sort is written once, over an arbitrary monad:
+CSlib's insertion sort is written once, over an arbitrary monad `m`:
 
 ```
 def List.insertionSortM (r : α → α → m Bool) : List α → m (List α)
@@ -18,10 +18,15 @@ def List.insertionSortM (r : α → α → m Bool) : List α → m (List α)
   | b :: l => do List.orderedInsertM r b (← List.insertionSortM r l)
 ```
 
-The comparison `r` is a monadic operation, so *what a comparison costs* is a parameter.
-Instantiate `m` at `Id` and you get an ordinary sort. Instantiate it at
-`Cslib.Algorithms.Lean.TimeM ℕ` — a pair of a result and an accumulated cost — and every
-comparison is charged:
+A **monad** describes computations that return a result and may carry something extra
+alongside it. Every monad has `pure x`, which returns `x` and carries nothing extra, and `>>=`,
+which runs one computation, passes its result to the next and combines what the two carry. The
+`do` notation and the `←` above are written with these two.
+
+The comparison `r` is a computation in `m`, so *what a comparison costs* is a parameter.
+Instantiate `m` at `Id`, the monad that carries nothing extra, and you get an ordinary sort.
+Instantiate it at `Cslib.Algorithms.Lean.TimeM ℕ` — a pair of a result and an accumulated cost —
+and every comparison is charged:
 
 ```
 def cmpCost (a b : ℕ) : TimeM ℕ Bool := do
@@ -36,7 +41,7 @@ it performed.
 
 Be clear about what that number is. It is **not** a measurement. It is the value of an
 annotation in a declared cost model — *a comparison costs 1, everything else is free* — which
-you chose and which the library takes on trust. The theorem you prove about it is a theorem
+this game chose and which the library takes on trust. The theorem you prove about it is a theorem
 about the model.
 
 Start by running it.

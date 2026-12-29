@@ -23,9 +23,8 @@ and the induction hypothesis says `ins a xs` is a rearrangement of `a :: xs` —
 elements swapped.
 
 Three lemmas do it: `List.Perm.cons` puts the same element on the front of both sides,
-`List.Perm.swap` exchanges the first two, and `List.Perm.trans` chains them. Write them out by
-name rather than with dot notation — `h.trans` is shorter, but the game resolves the field of a
-projection as a name in its own right, and `trans` on its own is a different theorem.
+`List.Perm.swap` exchanges the first two, and `List.Perm.trans` chains them. With dot notation
+`List.Perm.trans h₁ h₂` can also be written `h₁.trans h₂`.
 "
 
 /--

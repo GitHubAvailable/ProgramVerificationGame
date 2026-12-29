@@ -15,8 +15,10 @@ theorems about sorting are about `List.insertionSort`, which is an entirely diff
 definition. Nothing connects them syntactically.
 
 What connects them is an idea. Throwing the cost away and keeping the result is a **monad
-homomorphism**: it commutes with `pure`, with `>>=`, with everything the `do` notation is made
-of. CSlib states both halves of that:
+homomorphism**: a map from computations in one monad to computations in another that respects
+`pure` and `>>=`. Mapping `pure x` gives `pure x`, and mapping two computations run in sequence
+gives the two mapped computations run in sequence, so the map commutes with everything the `do`
+notation is made of. CSlib states both halves of that:
 
 ```
 TimeM.isMonadHom_pure_ret

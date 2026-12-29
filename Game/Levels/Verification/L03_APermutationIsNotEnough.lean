@@ -18,9 +18,9 @@ fun xs => xs
 Its output is always a permutation of its input — the identity permutation. So *the output is
 a rearrangement of the input* is too weak as well.
 
-Neither clause is redundant and neither is sufficient. **Sorted** rules out `id`; **permutation**
-rules out `fun _ => []`. Only the conjunction says sorting, and that is why the capstone of
-this world proves two things rather than one.
+Neither clause is redundant and neither is sufficient. **Sorted** rules out `id`;
+**permutation** rules out `fun _ => []`. Only the conjunction says sorting, and that is why this
+world proves two things about each sort rather than one.
 
 `List.Perm.refl` gives the permutation half. For the counterexample, `[2,1]` is unsorted, and
 `decide` can see that.

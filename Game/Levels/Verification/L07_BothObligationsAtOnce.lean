@@ -38,10 +38,10 @@ Conclusion
 "
 A verified sorting algorithm, from scratch, in four levels and a lemma borrowed from World 3.
 
-Now the question this world exists to ask. You wrote `ins` and `isort` yourself, and the proofs
-followed their structure. What happens when the algorithm is not yours — when it comes from a
-library, is written over an arbitrary monad so that it can be instrumented, and does not look
-like anything you can induct on directly?
+Now the question this world exists to ask. `ins` and `isort` were defined in this game, and the
+proofs followed their structure. What happens when the algorithm comes from a library, is
+written over an arbitrary monad so that it can be instrumented, and does not look like anything
+you can induct on directly?
 
 That is CSlib's `List.insertionSortM`, and the rest of this world is about it.
 "
