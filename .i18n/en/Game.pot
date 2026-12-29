@@ -3860,7 +3860,7 @@ msgstr ""
 #. §0: `induction «{xs}»`
 #. §1: `·`
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:41
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:41
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:40
 #: Game/Levels/Verification/L05_TheWholeSortIsSorted.lean:41
 #: Game/Levels/Verification/L06_TheWholeSortIsAPermutation.lean:31
 msgid "Induct on the list: §0. Take the two cases in turn, each after a focus\n"
@@ -4236,25 +4236,24 @@ msgstr ""
 #. §3: `List.Pairwise (· ≤ ·) xs`
 #. §4: `decide`
 #: Game/Levels/Verification/L01_WhatSortedMeans.lean:10
-msgid "A capstone needs a subject. This world's is insertion sort, and before proving anything about\n"
-"it the contract has to be written down. That turns out to be the part worth slowing over.\n"
+msgid "This world's subject is insertion sort, and before proving anything about it the contract has\n"
+"to be written down. That turns out to be the part worth slowing over.\n"
 "\n"
-"*Sorted* in Mathlib v4.35 is not a definition of its own; it is an instance of a more general\n"
-"one. §0 says the relation §1 holds between every element and every element\n"
-"**after** it:\n"
+"Mathlib has several ways to say *sorted*. This game uses the one its sorting theorems are\n"
+"stated with, an instance of a more general definition: §0 says the relation §1\n"
+"holds between every element and every element **after** it:\n"
 "\n"
 "§2\n"
 "\n"
-"So §3 is exactly *ascending order, duplicates allowed*. Note what it\n"
-"does **not** say: nothing about adjacent pairs only, and nothing about which elements are\n"
-"present.\n"
+"So §3 is exactly *ascending order, duplicates allowed*. It compares\n"
+"every pair, not only neighbours, and it says nothing about which elements are present.\n"
 "\n"
 "Get a feel for it by checking two concrete lists — one that is sorted and one that is not.\n"
 "Both sides are decidable, so §4 settles the whole conjunction."
 msgstr ""
 
 #. §0: `sorted_examples : List.Pairwise (· ≤ ·) [1,2,2,5] ∧ ¬List.Pairwise (· ≤ ·) [2,1]`
-#: Game/Levels/Verification/L01_WhatSortedMeans.lean:32
+#: Game/Levels/Verification/L01_WhatSortedMeans.lean:31
 msgid "§0\n"
 "\n"
 "A worked example and a worked non-example of the sortedness predicate."
@@ -4262,19 +4261,19 @@ msgstr ""
 
 #. §0: `[1,2,2,5]`
 #. §1: `[2,1]`
-#: Game/Levels/Verification/L01_WhatSortedMeans.lean:39
+#: Game/Levels/Verification/L01_WhatSortedMeans.lean:38
 msgid "Confirm that §0 satisfies the sortedness predicate and §1 does not."
 msgstr ""
 
 #. §0: `decide`
-#: Game/Levels/Verification/L01_WhatSortedMeans.lean:42
+#: Game/Levels/Verification/L01_WhatSortedMeans.lean:41
 msgid "Everything here is concrete and decidable. §0."
 msgstr ""
 
 #. §0: `[1,2,2,5]`
 #. §1: `≤`
 #. §2: `[2,1]`
-#: Game/Levels/Verification/L01_WhatSortedMeans.lean:45
+#: Game/Levels/Verification/L01_WhatSortedMeans.lean:44
 msgid "§0 is sorted — equal neighbours are fine, because §1 is reflexive. §2 is not.\n"
 "\n"
 "That is one half of the contract. The next two levels show that it is only half, by exhibiting\n"
@@ -4302,7 +4301,7 @@ msgid "Here is a sorting algorithm that always returns a sorted list:\n"
 "you break it the same way: by exhibiting the wrong program.\n"
 "\n"
 "Produce the function, prove its output is always sorted, and point at an input where the\n"
-"output is not a rearrangement of it. §1 is Mathlib's *is a permutation of*; §2 is\n"
+"output is not a rearrangement of it. §1 means *is a permutation of*; §2 is\n"
 "not a permutation of §3, and §4 knows it."
 msgstr ""
 
@@ -4359,9 +4358,9 @@ msgid "Now the other half, and the other degenerate program:\n"
 "Its output is always a permutation of its input — the identity permutation. So *the output is\n"
 "a rearrangement of the input* is too weak as well.\n"
 "\n"
-"Neither clause is redundant and neither is sufficient. **Sorted** rules out §1; **permutation**\n"
-"rules out §2. Only the conjunction says sorting, and that is why the capstone of\n"
-"this world proves two things rather than one.\n"
+"Neither clause is redundant and neither is sufficient. **Sorted** rules out §1;\n"
+"**permutation** rules out §2. Only the conjunction says sorting, and that is why this\n"
+"world proves two things about each sort rather than one.\n"
 "\n"
 "§3 gives the permutation half. For the counterexample, §4 is unsorted, and\n"
 "§5 can see that."
@@ -4426,8 +4425,8 @@ msgstr ""
 #. §15: `List.Perm.cons`
 #. §16: `List.Perm.swap`
 #. §17: `List.Perm.trans`
-#. §18: `h.trans`
-#. §19: `trans`
+#. §18: `List.Perm.trans h₁ h₂`
+#. §19: `h₁.trans h₂`
 #: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:10
 msgid "World 3 proved that §0 preserves sortedness. That is the first obligation. Here is the\n"
 "second, for the same operation: **inserting §1 into §2 produces a rearrangement of\n"
@@ -4443,13 +4442,12 @@ msgid "World 3 proved that §0 preserves sortedness. That is the first obligatio
 "elements swapped.\n"
 "\n"
 "Three lemmas do it: §15 puts the same element on the front of both sides,\n"
-"§16 exchanges the first two, and §17 chains them. Write them out by\n"
-"name rather than with dot notation — §18 is shorter, but the game resolves the field of a\n"
-"projection as a name in its own right, and §19 on its own is a different theorem."
+"§16 exchanges the first two, and §17 chains them. With dot notation\n"
+"§18 can also be written §19."
 msgstr ""
 
 #. §0: `ins_perm : (ins a xs).Perm (a :: xs)`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:31
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:30
 msgid "§0\n"
 "\n"
 "Insertion rearranges rather than changes: the result is a permutation of the input with the\n"
@@ -4459,19 +4457,19 @@ msgstr ""
 #. §0: `a`
 #. §1: `xs`
 #. §2: `a :: xs`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:39
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:38
 msgid "Prove that inserting §0 into §1 yields a permutation of §2."
 msgstr ""
 
 #. §0: `[a]`
 #. §1: `a :: []`
 #. §2: `simp [ins]`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:45
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:44
 msgid "Inserting into the empty list gives §0, which is §1. §2."
 msgstr ""
 
 #. §0: `by_cases hax : a ≤ «{x}»`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:48
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:47
 msgid "Split on the comparison: §0."
 msgstr ""
 
@@ -4482,7 +4480,7 @@ msgstr ""
 #. §4: `«{x}»`
 #. §5: `simp only [ins, hax]`
 #. §6: `exact List.Perm.trans (List.Perm.cons «{x}» «{ih}») (List.Perm.swap a «{x}» «{xs}»)`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:49
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:48
 msgid "If §0, then §1 goes straight to the front:\n"
 "§2, then §3. Otherwise §4 stays in front:\n"
 "§5, then\n"
@@ -4492,7 +4490,7 @@ msgstr ""
 #. §0: `a`
 #. §1: `simp only [ins, «{hax}»]`
 #. §2: `exact List.Perm.refl _`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:54
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:53
 msgid "§0 goes straight to the front, so the two lists are equal and nothing needs\n"
 "rearranging. §1, then §2."
 msgstr ""
@@ -4502,7 +4500,7 @@ msgstr ""
 #. §2: `simp only [ins, «{hax}»]`
 #. §3: `«{x}»`
 #. §4: `exact List.Perm.trans (List.Perm.cons «{x}» «{ih}») (List.Perm.swap a «{x}» «{xs}»)`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:58
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:57
 msgid "§0 stays in front and §1 is inserted into the tail. §2,\n"
 "then put §3 on the front of the induction hypothesis and swap the first two elements:\n"
 "§4."
@@ -4511,7 +4509,7 @@ msgstr ""
 #. §0: `ins_mem`
 #. §1: `≤`
 #. §2: `ins`
-#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:64
+#: Game/Levels/Verification/L04_InsertionIsAPermutation.lean:63
 msgid "Insertion satisfies both obligations now: it keeps the list sorted, and it loses nothing.\n"
 "\n"
 "The two proofs looked quite different — the sortedness one needed §0 and transitivity\n"
@@ -4698,10 +4696,10 @@ msgstr ""
 #: Game/Levels/Verification/L07_BothObligationsAtOnce.lean:37
 msgid "A verified sorting algorithm, from scratch, in four levels and a lemma borrowed from World 3.\n"
 "\n"
-"Now the question this world exists to ask. You wrote §0 and §1 yourself, and the proofs\n"
-"followed their structure. What happens when the algorithm is not yours — when it comes from a\n"
-"library, is written over an arbitrary monad so that it can be instrumented, and does not look\n"
-"like anything you can induct on directly?\n"
+"Now the question this world exists to ask. §0 and §1 were defined in this game, and the\n"
+"proofs followed their structure. What happens when the algorithm comes from a library, is\n"
+"written over an arbitrary monad so that it can be instrumented, and does not look like anything\n"
+"you can induct on directly?\n"
 "\n"
 "That is CSlib's §2, and the rest of this world is about it."
 msgstr ""
@@ -4710,64 +4708,76 @@ msgstr ""
 msgid "The Same Algorithm, over a Monad"
 msgstr ""
 
-#. §0: ```
+#. §0: `m`
+#. §1: ```
 #. def List.insertionSortM (r : α → α → m Bool) : List α → m (List α)
 #.   | [] => pure []
 #.   | b :: l => do List.orderedInsertM r b (← List.insertionSortM r l)
 #. ```
-#. §1: `r`
-#. §2: `m`
-#. §3: `Id`
-#. §4: `Cslib.Algorithms.Lean.TimeM ℕ`
-#. §5: ```
+#. §2: `pure x`
+#. §3: `x`
+#. §4: `>>=`
+#. §5: `do`
+#. §6: `←`
+#. §7: `r`
+#. §8: `m`
+#. §9: `m`
+#. §10: `Id`
+#. §11: `Cslib.Algorithms.Lean.TimeM ℕ`
+#. §12: ```
 #. def cmpCost (a b : ℕ) : TimeM ℕ Bool := do
 #.   TimeM.tick 1
 #.   return (decide (a ≤ b))
 #. 
 #. def timedSort (xs : List ℕ) : TimeM ℕ (List ℕ) := List.insertionSortM cmpCost xs
 #. ```
-#. §6: `(timedSort xs).ret`
-#. §7: `(timedSort xs).time`
+#. §13: `(timedSort xs).ret`
+#. §14: `(timedSort xs).time`
 #: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:11
-msgid "CSlib's insertion sort is written once, over an arbitrary monad:\n"
+msgid "CSlib's insertion sort is written once, over an arbitrary monad §0:\n"
 "\n"
-"§0\n"
+"§1\n"
 "\n"
-"The comparison §1 is a monadic operation, so *what a comparison costs* is a parameter.\n"
-"Instantiate §2 at §3 and you get an ordinary sort. Instantiate it at\n"
-"§4 — a pair of a result and an accumulated cost — and every\n"
-"comparison is charged:\n"
+"A **monad** describes computations that return a result and may carry something extra\n"
+"alongside it. Every monad has §2, which returns §3 and carries nothing extra, and §4,\n"
+"which runs one computation, passes its result to the next and combines what the two carry. The\n"
+"§5 notation and the §6 above are written with these two.\n"
 "\n"
-"§5\n"
+"The comparison §7 is a computation in §8, so *what a comparison costs* is a parameter.\n"
+"Instantiate §9 at §10, the monad that carries nothing extra, and you get an ordinary sort.\n"
+"Instantiate it at §11 — a pair of a result and an accumulated cost —\n"
+"and every comparison is charged:\n"
 "\n"
-"§6 is the sorted list and §7 is the number of comparisons\n"
+"§12\n"
+"\n"
+"§13 is the sorted list and §14 is the number of comparisons\n"
 "it performed.\n"
 "\n"
 "Be clear about what that number is. It is **not** a measurement. It is the value of an\n"
 "annotation in a declared cost model — *a comparison costs 1, everything else is free* — which\n"
-"you chose and which the library takes on trust. The theorem you prove about it is a theorem\n"
+"this game chose and which the library takes on trust. The theorem you prove about it is a theorem\n"
 "about the model.\n"
 "\n"
 "Start by running it."
 msgstr ""
 
 #. §0: `timedSort_run : (timedSort [3,1,2]).ret = [1,2,3]`
-#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:45
+#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:50
 msgid "§0\n"
 "\n"
 "The cost-annotated sort computes what a sort should compute."
 msgstr ""
 
-#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:52
+#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:57
 msgid "Run the cost-annotated sort on a concrete list and confirm the result."
 msgstr ""
 
 #. §0: `decide`
-#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:54
+#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:59
 msgid "Concrete input, concrete output, so this is a computation: §0."
 msgstr ""
 
-#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:57
+#: Game/Levels/Verification/L08_TheSameAlgorithmOverAMonad.lean:62
 msgid "It sorts. On one input.\n"
 "\n"
 "You are back where World 1 started, and for the same reason: the first thing to establish about\n"
@@ -4840,28 +4850,32 @@ msgstr ""
 #. §3: `List.insertionSort`
 #. §4: `pure`
 #. §5: `>>=`
-#. §6: `do`
-#. §7: ```
+#. §6: `pure x`
+#. §7: `pure x`
+#. §8: `do`
+#. §9: ```
 #. TimeM.isMonadHom_pure_ret
 #.   : IsMonadHom (TimeM T) Id (fun x => pure x.ret)
 #. 
 #. IsMonadHom.map_listInsertionSortM
 #.   : f (List.insertionSortM r xs) = List.insertionSortM (fun x y => f (r x y)) xs
 #. ```
-#. §8: `pure`
-#. §9: `decide (x ≤ y) = true`
-#. §10: `(· ≤ ·)`
-#. §11: `simp [timedSort, cmpCost] at h ⊢`
+#. §10: `pure`
+#. §11: `decide (x ≤ y) = true`
+#. §12: `(· ≤ ·)`
+#. §13: `simp [timedSort, cmpCost] at h ⊢`
 #: Game/Levels/Verification/L10_DiscardingTheCost.lean:11
 msgid "Here is the obstacle. §0 is §1 at §2, and Mathlib's\n"
 "theorems about sorting are about §3, which is an entirely different\n"
 "definition. Nothing connects them syntactically.\n"
 "\n"
 "What connects them is an idea. Throwing the cost away and keeping the result is a **monad\n"
-"homomorphism**: it commutes with §4, with §5, with everything the §6 notation is made\n"
-"of. CSlib states both halves of that:\n"
+"homomorphism**: a map from computations in one monad to computations in another that respects\n"
+"§4 and §5. Mapping §6 gives §7, and mapping two computations run in sequence\n"
+"gives the two mapped computations run in sequence, so the map commutes with everything the §8\n"
+"notation is made of. CSlib states both halves of that:\n"
 "\n"
-"§7\n"
+"§9\n"
 "\n"
 "The second says a monad homomorphism may be pushed through an entire sort. Apply it to the\n"
 "first and the instrumented sort collapses to the plain one — which is where Mathlib's theorems\n"
@@ -4870,26 +4884,26 @@ msgid "Here is the obstacle. §0 is §1 at §2, and Mathlib's\n"
 "Prove that bridge. It is the single most useful line in this world, and the next two levels\n"
 "both begin with it.\n"
 "\n"
-"One wrinkle: the homomorphism leaves a §8 wrapper on one side and a §9\n"
-"where the goal wants §10. Simplifying the hypothesis **and** the goal together —\n"
-"§11 — clears both. Simplifying only the hypothesis does not."
+"One wrinkle: the homomorphism leaves a §10 wrapper on one side and a §11\n"
+"where the goal wants §12. Simplifying the hypothesis **and** the goal together —\n"
+"§13 — clears both. Simplifying only the hypothesis does not."
 msgstr ""
 
 #. §0: `timedSort_ret : (timedSort xs).ret = xs.insertionSort (· ≤ ·)`
-#: Game/Levels/Verification/L10_DiscardingTheCost.lean:41
+#: Game/Levels/Verification/L10_DiscardingTheCost.lean:43
 msgid "§0\n"
 "\n"
 "Discarding the cost turns the instrumented sort into Mathlib's ordinary insertion sort."
 msgstr ""
 
-#: Game/Levels/Verification/L10_DiscardingTheCost.lean:48
+#: Game/Levels/Verification/L10_DiscardingTheCost.lean:50
 msgid "Prove that the result of the cost-annotated sort is exactly Mathlib's ordinary insertion\n"
 "sort of the same list."
 msgstr ""
 
 #. §0: `have h := Cslib.IsMonadHom.map_listInsertionSortM
 #. (Cslib.Algorithms.Lean.TimeM.isMonadHom_pure_ret (T := ℕ)) cmpCost xs`
-#: Game/Levels/Verification/L10_DiscardingTheCost.lean:51
+#: Game/Levels/Verification/L10_DiscardingTheCost.lean:53
 msgid "Instantiate the general theorem with the homomorphism that throws the cost away:\n"
 "§0"
 msgstr ""
@@ -4898,18 +4912,18 @@ msgstr ""
 #. §1: `pure`
 #. §2: `decide`
 #. §3: `simp [timedSort, cmpCost] at «{h}» ⊢`
-#: Game/Levels/Verification/L10_DiscardingTheCost.lean:56
+#: Game/Levels/Verification/L10_DiscardingTheCost.lean:58
 msgid "§0 is the right statement wrapped in §1 and phrased with a §2. Unfold the\n"
 "two definitions in the hypothesis and the goal at once: §3."
 msgstr ""
 
 #. §0: `«{h}»`
-#: Game/Levels/Verification/L10_DiscardingTheCost.lean:59
+#: Game/Levels/Verification/L10_DiscardingTheCost.lean:61
 msgid "What is left is exactly §0."
 msgstr ""
 
 #. §0: `mtrInv_of_trInv`
-#: Game/Levels/Verification/L10_DiscardingTheCost.lean:62
+#: Game/Levels/Verification/L10_DiscardingTheCost.lean:64
 msgid "The two algorithms compute the same list.\n"
 "\n"
 "This is the game's second clear win from CSlib, and it is a different kind of win from the\n"
@@ -5013,8 +5027,8 @@ msgstr ""
 #. §14: `xs.length`
 #. §15: `n² + n ≤ (n+1)²`
 #: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:11
-msgid "The capstone. Prove that sorting a list of §0 elements never costs more than §1\n"
-"comparisons.\n"
+msgid "The last level of the core path. Prove that sorting a list of §0 elements never costs more than\n"
+"§1 comparisons.\n"
 "\n"
 "Nothing you have done so far helps directly. §2 is about §3, and the whole\n"
 "point of the previous level was that it says nothing about §4. There is no theorem in\n"
@@ -5175,7 +5189,7 @@ msgid "A cost bound on a library algorithm, proved where the cost actually lives
 "Two last cautions about what you have proved. The bound is quadratic and insertion sort really\n"
 "is quadratic in the worst case, but §0 is not tight — the true worst case is §1, and\n"
 "proving *that* is a different and harder induction. And the number counted is comparisons in a\n"
-"model you declared, not time on a machine. §2's own documentation is blunt about this:\n"
+"declared model, not time on a machine. §2's own documentation is blunt about this:\n"
 "the annotations are trusted, not verified. A cost model is a specification like any other, and\n"
 "like any other it can be wrong about the thing it was meant to describe.\n"
 "\n"
@@ -5196,16 +5210,17 @@ msgid "Everything so far has been one technique at a time. This world puts them 
 "mean, and why is it not enough on its own? Two degenerate programs will show you that it takes\n"
 "two obligations to say *sorting*.\n"
 "\n"
-"Then insertion sort, twice. First a version you write and prove yourself, so that every step\n"
-"of the argument is visible. Then CSlib's §0, which is written over a monad\n"
-"so that the same code can run plainly or with its comparisons counted — and which you will\n"
-"relate to Mathlib's ordinary sort by a general theorem about monad homomorphisms, getting both\n"
+"Then insertion sort, twice. First a version small enough to see in full, which you prove correct\n"
+"yourself, so that every step of the argument is visible. Then CSlib's §0,\n"
+"which is written over a monad, a way of letting a computation carry something extra alongside\n"
+"its result. That lets the same code run plainly or with its comparisons counted. You will relate\n"
+"it to Mathlib's ordinary sort by a general theorem about monad homomorphisms, getting both\n"
 "correctness obligations for almost nothing.\n"
 "\n"
 "The world ends where that shortcut runs out. Cost is exactly the information the shortcut\n"
-"discards, so a bound on the number of comparisons has to be proved from first principles, in\n"
-"the cost monad, by an induction of your own. Cost here is something you *model* and prove\n"
-"about, never something measured."
+"discards, so a bound on the number of comparisons has to be proved from first principles, in the\n"
+"cost monad, by an induction of your own. Cost here means the number of comparisons the sort\n"
+"performs: something you *model* and prove about, never time measured on a machine."
 msgstr ""
 
 #: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:8
