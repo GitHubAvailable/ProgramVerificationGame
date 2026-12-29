@@ -9,8 +9,8 @@ Title "Safety, the Hard Way"
 
 Introduction
 "
-Back to state. Here is the question every safety argument has to answer: *the account never
-goes overdrawn, no matter which sequence of operations a customer performs.* There are
+Back to state. Here is the kind of claim every safety argument makes: *the account never goes
+overdrawn, no matter which sequence of operations a customer performs.* There are
 infinitely many such sequences, so you cannot check them.
 
 The account is modelled as a `Cslib.LTS` — a labelled transition system. Unlike World 1's
@@ -32,8 +32,9 @@ and the inventory unlocks both.)
 
 Prove the safety property by inducting directly on that execution. This is the honest,
 from-first-principles version, and it is the same argument you made for the traffic light in
-World 1 — strengthened statement and all. The next level does it again with a library theorem,
-and the contrast is the point.
+World 1. This time `induction` states the stronger statement for you: the induction hypothesis
+is about every starting state with a non-negative balance. The next level does it again with a
+library theorem, and the contrast is the point.
 "
 
 /--

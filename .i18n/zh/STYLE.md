@@ -36,6 +36,8 @@ sentences freely.
   the empty word is 空串. Never 词, which means a word of natural language.
 - Splitting a proof into cases is 分类讨论; one of the cases is a 情形.
 - Name the client's buttons as the client's Chinese interface does, e.g. “下一条提示”.
+- "Close the goal" is 完成目标. Not 关闭目标 or 关掉目标, which render the English idiom word
+  for word, and not 证明目标, which reads as the noun "proof goal".
 
 ## Numbers
 

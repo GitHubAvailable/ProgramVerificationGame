@@ -11,9 +11,9 @@ Introduction
 "
 Same theorem as the last level. Different proof.
 
-That is the proof you just wrote by hand. You would write it again for the next system, and
-again for the next property, and it would be the same proof every time. CSlib has already
-written it, once and for all:
+The proof you just wrote by hand would have to be written again for the next system, and again
+for the next property, and it would be the same proof every time. CSlib has already written
+it, once and for all:
 
 ```
 LTS.TrInv p        -- p survives one transition
@@ -66,9 +66,7 @@ checked by hand was what one deposit and one withdrawal do.
 
 This is the first of the game's two clear wins from CSlib. The induction over executions is
 not hard, but it is the same induction every time, for every system and every invariant. It
-lives in `LTS.mtrInv_of_trInv` so that you never write it again — and because it is stated for
-an arbitrary `LTS` and an arbitrary predicate, it applies to the next system you model without
-any changes.
+lives in `LTS.mtrInv_of_trInv` so that you never write it again.
 
 Keep the shape in mind: **find the invariant, prove it survives one step, inherit the rest.**
 "

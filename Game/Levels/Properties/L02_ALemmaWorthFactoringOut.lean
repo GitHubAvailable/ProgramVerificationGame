@@ -21,9 +21,9 @@ What makes it work is the theorem you just proved. `List.reverse_cons` says
 so the induction step turns the goal into a statement about a concatenation, and
 `total_append` is exactly the tool for those.
 
-This is the first time in the game that a previous result is load-bearing rather than
-decorative. It will not be the last: the rest of this world, and all of World 4, is built this
-way.
+In World 1 you specialized a general theorem to the case you wanted. Here an earlier result
+is used as a step inside a new induction. The rest of this world, and all of World 4, is built
+this way.
 "
 
 /--

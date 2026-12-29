@@ -84,7 +84,7 @@ Statement tokens_bounded (p q : ℕ × ℕ) (ms : List Move)
     and the equation is only true when the bucket really was non-empty."
     simp
     omega
-  · Hint "The mirror image."
+  · Hint "The mirror image: the same four steps, with the buckets swapped."
     simp [tokens] at htr
     obtain ⟨h1, h2⟩ := htr
     subst h2
