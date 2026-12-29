@@ -226,7 +226,8 @@ DefinitionDoc Cslib.LTS.IsSimulation as "IsSimulation" in "Refinement & Equivale
 
 /--
 `Int` (also written `ℤ`) is the type of integers: whole numbers, positive, negative or zero.
-Unlike `ℕ`, subtraction never truncates, which is why World 2's balances and bounds live here.
+Unlike `ℕ`, subtraction never truncates, which is why World 2's bounds and World 3's balances
+live here.
 -/
 DefinitionDoc Int as "ℤ" in "Specifications"
 
@@ -317,7 +318,7 @@ DefinitionDoc isort as "isort" in "Algorithms & Data"
 
 /--
 `lookupRaw xs i` reads the `i`-th element of `xs`, returning `0` when the index is out of
-range — the behaviour of a language without bounds checks, modelled as a total Lean function
+range — the behavior of a language without bounds checks, modelled as a total Lean function
 with a documented default.
 -/
 DefinitionDoc lookupRaw as "lookupRaw" in "Refinement & Equivalence"
