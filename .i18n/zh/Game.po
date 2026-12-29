@@ -15,15 +15,14 @@ msgstr "Project-Id-Version: Game v4.35.0\n"
 #: Game/Doc/Tactics.lean:15
 msgid "§0 moves the assumption of an implication, or the bound variable of a §1, into the\n"
 "context under the name §2. Use it whenever the goal starts with §3 or §4."
-msgstr "§0 把蕴涵的前提，或 §1 所绑定的变量，以名字 §2 移入\n"
-"上下文。只要目标以 §3 或 §4 开头，就可以用它。"
+msgstr "§0 把目标的前提，或者 §1 约束的变量，以 §2 为名移入上下文。只要目标以 §3 或 §4 开头，就可以用它。"
 
 #. §0: `exact e`
 #. §1: `e`
 #: Game/Doc/Tactics.lean:21
 msgid "§0 closes the goal with the term §1. It is the most direct way to finish a proof once\n"
 "you know which theorem applies."
-msgstr "§0 用项 §1 直接闭合目标。一旦你知道该用哪条定理，这是最直接的收尾方式。"
+msgstr "§0 用项 §1 完成目标。知道该用哪条定理之后，这是收尾最直接的方式。"
 
 #. §0: `refine e`
 #. §1: `exact`
@@ -33,14 +32,13 @@ msgstr "§0 用项 §1 直接闭合目标。一旦你知道该用哪条定理，
 #: Game/Doc/Tactics.lean:27
 msgid "§0 is §1 with holes: write §2 wherever you want to leave a subgoal open.\n"
 "§3 is the usual way to split a goal §4 while supplying structure at once."
-msgstr "§0 是带洞的 §1：在你想留下子目标的地方写 §2。\n"
-"要拆分目标 §4 并同时给出结构，惯用写法是 §3。"
+msgstr "§0 是带空位的 §1：在想留下子目标的地方写 §2。要拆分目标 §4 并同时给出结构，通常写 §3。"
 
 #. §0: `rfl`
 #. §1: `a = b`
 #: Game/Doc/Tactics.lean:33
 msgid "§0 closes a goal §1 when both sides compute to the same value."
-msgstr "当等式两边计算结果相同时，§0 闭合目标 §1。"
+msgstr "当两边计算结果相同时，§0 完成目标 §1。"
 
 #. §0: `rw [h]`
 #. §1: `h`
@@ -52,10 +50,9 @@ msgid "§0 rewrites the goal using the equation §1, left to right. §2 rewrites
 "left, and §3 rewrites in a hypothesis instead of the goal.\n"
 "\n"
 "See also §4, which rewrites and then closes the goal with an assumption."
-msgstr "§0 用等式 §1 从左往右改写目标。§2 从右往左\n"
-"改写，而 §3 改写的是某个假设而不是目标。\n"
+msgstr "§0 用等式 §1 从左到右改写目标。§2 从右到左改写，§3 改写的是假设而不是目标。\n"
 "\n"
-"另见 §4，它先改写、再用上下文里的假设关掉目标。"
+"另见 §4，它先改写，再用上下文中的假设完成目标。"
 
 #. §0: `simp`
 #. §1: `simp [f]`
@@ -72,20 +69,16 @@ msgid "§0 simplifies the goal using the library's simplification lemmas. §1 ad
 "without the rest of the simp set rearranging the goal.\n"
 "\n"
 "See also §6 and §7."
-msgstr "§0 用库里的化简引理化简目标。§1 还会\n"
-"展开定义 §2 或用上额外的引理 §3，而 §4 化简的是假设。\n"
-"§5 把它限制在你列出的那些引理上，这正是只展开一步、\n"
-"又不让 simp 集合把目标重排的办法。\n"
+msgstr "§0 用库中的化简引理化简目标。§1 还会展开定义 §2 或使用额外的引理 §3，§4 化简的是假设。§5 只使用你列出的引理，这样就能只展开一步，而不让其余的化简引理重新排列目标。\n"
 "\n"
-"另见 §6 与 §7。"
+"另见 §6 和 §7。"
 
 #. §0: `show t`
 #. §1: `t`
 #: Game/Doc/Tactics.lean:56
 msgid "§0 restates the current goal as §1, which must be definitionally equal to it. It is\n"
 "useful to make an unfolding step visible, or to tell Lean how you want to read the goal."
-msgstr "§0 把当前目标重述为 §1，二者必须定义相等。当你想让某一步展开显形，\n"
-"或想告诉 Lean 你打算如何理解这个目标时，它很有用。"
+msgstr "§0 把当前目标重述为 §1，两者必须按定义相等。它可让某步展开可见，或者告诉 Lean 你想怎样理解这个目标。"
 
 #. §0: `have h : t := by ...`
 #. §1: `t`
@@ -93,8 +86,7 @@ msgstr "§0 把当前目标重述为 §1，二者必须定义相等。当你想�
 #: Game/Doc/Tactics.lean:62
 msgid "§0 proves an auxiliary fact §1 and adds it to the context as §2. This is\n"
 "how you build a proof out of lemmas you establish along the way."
-msgstr "§0 证明辅助事实 §1，并以 §2 的名字加入上下文。\n"
-"你就是这样用沿途建立的引理构建证明的。"
+msgstr "§0 证明辅助事实 §1，并以 §2 的名字加入上下文。你就是这样用沿途建立的引理构建证明的。"
 
 #. §0: `induction xs with ...`
 #. §1: `induction xs generalizing s`
@@ -103,9 +95,7 @@ msgstr "§0 证明辅助事实 §1，并以 §2 的名字加入上下文。\n"
 msgid "§0 proves a goal by structural induction. Write\n"
 "§1 to put §2 back under the induction hypothesis — essential when\n"
 "the statement must hold for *every* starting state, not just the one you began with."
-msgstr "§0 用结构归纳法证明目标。写成\n"
-"§1 可以把 §2 重新置于归纳假设之下——当命题必须对*每一个*\n"
-"起始状态成立、而不只是对你出发的那一个成立时，这一步必不可少。"
+msgstr "§0 用结构归纳法证明目标。写成 §1，归纳假设就会对任意的 §2 成立。当命题必须对每一个起始状态成立、而不只是对开始时那一个成立时，这一步必不可少。"
 
 #. §0: `cases x with ...`
 #. §1: `x`
@@ -129,8 +119,7 @@ msgstr "§0 按 §1 的构造子把证明拆成若干情形，每个构造子一
 #: Game/Doc/Tactics.lean:83
 msgid "§0 applies the single constructor of the goal. For §1 it produces the two\n"
 "goals §2 and §3."
-msgstr "§0 应用目标唯一的构造子。对 §1 它会产生\n"
-"§2 和 §3 两个目标。"
+msgstr "§0 应用目标唯一的构造子。对于 §1，它会产生 §2 和 §3 两个目标。"
 
 #. §0: `use a`
 #. §1: `a`
@@ -139,8 +128,7 @@ msgstr "§0 应用目标唯一的构造子。对 §1 它会产生\n"
 #: Game/Doc/Tactics.lean:89
 msgid "§0 supplies the witness §1 for a goal §2 and then tries to discharge what\n"
 "remains. §3 supplies several witnesses at once."
-msgstr "§0 为目标 §2 提供见证 §1，并尝试解决剩下的部分。\n"
-"§3 可以一次提供多个见证。"
+msgstr "§0 为目标 §2 提供实例 §1，然后尝试完成剩下的部分。§3 可以一次提供多个实例。"
 
 #. §0: `subst h`
 #. §1: `h : x = e`
@@ -148,9 +136,8 @@ msgstr "§0 为目标 §2 提供见证 §1，并尝试解决剩下的部分。\n
 #. §3: `x`
 #: Game/Doc/Tactics.lean:95
 msgid "§0 eliminates a variable using an equation §1 (or §2), replacing §3\n"
-"everywhere. Use it after inverting a transition to learn what the next state is."
-msgstr "§0 借助等式 §1（或 §2）消去一个变量，把 §3 处处替换掉。\n"
-"在反演一次转移、搞清下一个状态是什么之后，可以用它。"
+"everywhere. Use it after taking apart a transition hypothesis, to learn what the next state is."
+msgstr "§0 借助等式 §1（或 §2）消去一个变量，替换各处的 §3。拆开一个关于转移的假设之后，可以用它得到下一个状态。"
 
 #. §0: `omega`
 #. §1: `ℕ`
@@ -169,12 +156,9 @@ msgid "§0 discharges goals about linear arithmetic over §1 and §2, including 
 "\n"
 "For numeric goals beyond linear arithmetic see §8; for a goal Lean can simply compute,\n"
 "see §9."
-msgstr "§0 处理关于 §1 与 §2 上线性算术的目标，包括 §3、§4、§5、\n"
-"§6 以及数字字面量。它是为例行的算术条件准备的，而且它知道\n"
-"§7 上的减法是截断的。\n"
+msgstr "§0 处理关于 §1 与 §2 上线性算术的目标，包括 §3、§4、§5、§6 以及数字字面量。它是为例行的算术条件准备的，而且它知道 §7 上的减法是截断的。\n"
 "\n"
-"超出线性算术的数值目标见 §8；Lean 能直接算出来的目标，\n"
-"见 §9。"
+"超出线性算术的数值目标见 §8；Lean 能直接算出来的目标，见 §9。"
 
 #. §0: `decide`
 #: Game/Doc/Tactics.lean:111
@@ -182,10 +166,7 @@ msgid "§0 proves a goal whose truth Lean can compute outright: a statement abou
 "values, built from decidable predicates. It is how you check a worked example — and its limit\n"
 "is the reason the rest of the game exists, since no computation settles a statement about\n"
 "infinitely many inputs."
-msgstr "§0 直接通过计算证明目标：目标是关于具体\n"
-"值的陈述，由可判定谓词构成。检验一个已算好的例子就用它——而它的局限\n"
-"正是这个游戏余下部分存在的理由，因为没有任何计算能了结一个关于\n"
-"无穷多输入的陈述。"
+msgstr "§0 通过直接计算来证明目标：目标必须是关于具体值、由可判定的谓词构成的命题。检验一个具体的例子时就用它。而它的局限正是这个游戏其余部分存在的原因：任何计算都无法解决关于无穷多个输入的命题。"
 
 #. §0: `apply h`
 #. §1: `h`
@@ -195,16 +176,14 @@ msgstr "§0 直接通过计算证明目标：目标是关于具体\n"
 #: Game/Doc/Tactics.lean:119
 msgid "§0 reduces the goal to the hypotheses of §1. If §2 and the goal is §3, what\n"
 "remains is §4. Use it to work backwards from the goal towards what you already know."
-msgstr "§0 把目标归约为 §1 的前提。若 §2 而目标是 §3，剩下的\n"
-"就是 §4。当你想从目标倒推回已知事实时用它。"
+msgstr "§0 把目标转为 §1 的前提。若 §2，且目标是 §3，那么剩下要证的就是 §4。想从目标倒推回已知事实时，就用它。"
 
 #. §0: `unfold f`
 #. §1: `f`
 #: Game/Doc/Tactics.lean:125
 msgid "§0 replaces §1 by its definition. Useful when a contract is stated about a defined\n"
 "function and the proof needs to see the branches inside it."
-msgstr "§0 把 §1 替换成它的定义。当契约是关于一个已定义函数的陈述，\n"
-"而证明需要看到它内部的分支时，这很有用。"
+msgstr "§0 把 §1 替换成它的定义。证明需要看到契约所描述函数的内部分支时，就用它展开。"
 
 #. §0: `split_ifs`
 #. §1: `if … then … else …`
@@ -213,9 +192,7 @@ msgstr "§0 把 §1 替换成它的定义。当契约是关于一个已定义函
 msgid "§0 splits a goal containing §1 into one goal per branch, adding the\n"
 "condition (or its negation) as a hypothesis in each. Pair it with §2 when the branches\n"
 "differ only arithmetically."
-msgstr "§0 把含有 §1 的目标拆成每个分支一个目标，并在每个目标里\n"
-"把条件（或它的否定）作为假设加进来。当各分支只在算术上不同时，把它和 §2\n"
-"搭配使用。"
+msgstr "§0 把含有 §1 的目标拆成每个分支一个目标，并在每个目标中把条件（或它的否定）作为假设加进来。各分支只在算术上不同时，把它和 §2 搭配使用。"
 
 #. §0: `left`
 #. §1: `right`
@@ -227,8 +204,7 @@ msgstr "§0 把含有 §1 的目标拆成每个分支一个目标，并在每个
 #: Game/Doc/Tactics.lean:138
 msgid "§0 and §1 choose which side of a goal §2 you intend to prove. §3 leaves §4;\n"
 "§5 leaves §6."
-msgstr "§0 与 §1 用来选择你打算证明目标 §2 的哪一侧。§3 留下 §4；\n"
-"§5 留下 §6。"
+msgstr "§0 和 §1 用来选择要证明目标 §2 的哪一边。§3 留下 §4；§5 留下 §6。"
 
 #. §0: `right`
 #. §1: `A ∨ B`
@@ -236,7 +212,7 @@ msgstr "§0 与 §1 用来选择你打算证明目标 §2 的哪一侧。§3 留
 #. §3: `left`
 #: Game/Doc/Tactics.lean:144
 msgid "§0 chooses the second disjunct of a goal §1, leaving §2. See also §3."
-msgstr "§0 选择目标 §1 的第二个析取支，留下 §2。另见 §3。"
+msgstr "§0 选择证明目标 §1 的右边，留下 §2。另见 §3。"
 
 #. §0: `by_cases h : P`
 #. §1: `P`
@@ -246,9 +222,7 @@ msgstr "§0 选择目标 §1 的第二个析取支，留下 §2。另见 §3。"
 msgid "§0 splits the proof into the case where §1 holds and the case where it does\n"
 "not, naming the assumption §2 in each. Prefer it to §3 when you want the condition under\n"
 "a name you choose, which is usually when the condition is what the proof turns on."
-msgstr "§0 把证明拆成 §1 成立与不成立两种情形，并在每种情形里\n"
-"把该假设命名为 §2。当你希望条件带上一个自己选的名字时——通常也就是\n"
-"条件正是证明的关键时——优先用它而不是 §3。"
+msgstr "§0 把证明分成 §1 成立和不成立两种情形，并在每种情形中把这个假设命名为 §2。如果你想给条件起一个自己选的名字，就优先用它而不是 §3；通常这时条件正是证明的关键。"
 
 #. §0: `tauto`
 #. §1: `∧`
@@ -260,9 +234,7 @@ msgstr "§0 把证明拆成 §1 成立与不成立两种情形，并在每种情
 msgid "§0 closes goals that are true by propositional logic alone — rearrangements of §1, §2,\n"
 "§3 and §4 over facts already in the context. It is for the bookkeeping at the end of a\n"
 "§5, not for the mathematics."
-msgstr "§0 只靠命题逻辑就能关掉目标——把上下文中已有的事实按 §1、§2、\n"
-"§3、§4 重新排布。它用于 §5 收尾后的那点杂务，\n"
-"而不是用于数学本身。"
+msgstr "§0 完成只靠命题逻辑就成立的目标，也就是用 §1、§2、§3 和 §4 重新组合上下文中已有的事实。它用于 §5 之后的收尾整理，而非数学本身。"
 
 #. §0: `trivial`
 #. §1: `True`
@@ -272,8 +244,7 @@ msgstr "§0 只靠命题逻辑就能关掉目标——把上下文中已有的�
 msgid "§0 closes a goal that holds by definition, in particular §1. It is what proves that\n"
 "a concrete transition of a small system really is a transition, when the transition relation\n"
 "was defined by a §2 returning §3."
-msgstr "§0 关掉按定义即成立的目标，特别是 §1。当转移关系是用一个返回 §3 的\n"
-"§2 定义的时候，小系统的一个具体转移确实是转移，正是由它来证明。"
+msgstr "§0 完成按定义就成立的目标，特别是 §1。当转移关系是用返回 §3 的 §2 定义时，要证明小系统的某个具体转移确实是转移，就用它。"
 
 #. §0: `ring`
 #. §1: `omega`
@@ -282,9 +253,7 @@ msgstr "§0 关掉按定义即成立的目标，特别是 §1。当转移关系�
 msgid "§0 proves identities that hold in any commutative ring — expanding products, collecting\n"
 "terms, rearranging sums. Use it for the algebraic step §1 cannot do, such as expanding\n"
 "§2."
-msgstr "§0 证明在任意交换环中都成立的恒等式——展开乘积、合并同类项、\n"
-"重排求和。当 §1 做不了某个代数步骤时用它，例如展开\n"
-"§2。"
+msgstr "§0 证明在任意交换环中都成立的恒等式，例如展开乘积、合并同类项、重排求和。§1 做不了的代数步骤，例如展开 §2，就用它。"
 
 #. §0: `rwa [h]`
 #. §1: `h`
@@ -292,8 +261,7 @@ msgstr "§0 证明在任意交换环中都成立的恒等式——展开乘积�
 msgid "§0 rewrites with §1 and then closes the goal with a hypothesis from the context. It is\n"
 "a rewrite and an assumption lookup in one step, and it is the usual way to finish once a\n"
 "rewrite has made the goal match something you already have."
-msgstr "§0 先用 §1 改写，再用上下文里的某个假设关掉目标。它把一次改写\n"
-"和一次假设查找合成一步，也是改写之后目标恰好对上你已有的东西时惯常的收尾方式。"
+msgstr "§0 先用 §1 改写，再用上下文中的某个假设完成目标。它把一次改写和一次查找假设合成一步；改写之后目标恰好与已有的某个假设一致时，通常就用它收尾。"
 
 #. §0: `simp_all`
 #. §1: `simp`
@@ -301,9 +269,7 @@ msgstr "§0 先用 §1 改写，再用上下文里的某个假设关掉目标。
 msgid "§0 simplifies every hypothesis and the goal together, using each to simplify the\n"
 "others. Reach for it when a case split has left several concrete facts lying around and you\n"
 "want them combined; reach for plain §1 when you know which one matters."
-msgstr "§0 把每个假设和目标一起化简，并用它们互相化简。\n"
-"当一次分情形在周围留下好几条具体事实、而你想把它们合起来用时，就找它；\n"
-"当你知道关键是哪一条时，找普通的 §1。"
+msgstr "§0 把所有假设和目标放在一起化简，并用每一条去化简其他各条。分类讨论之后留下了好几条具体事实、而你想整合它们时，就用它；如果你知道关键是哪一条，就用普通的 §1。"
 
 #. §0: `simpa using e`
 #. §1: `e`
@@ -313,17 +279,14 @@ msgstr "§0 把每个假设和目标一起化简，并用它们互相化简。\n
 msgid "§0 simplifies both the term §1 and the goal, then closes the goal with the\n"
 "result. §2 additionally unfolds §3. It is the way to land on an induction\n"
 "hypothesis that is almost, but not syntactically, the goal."
-msgstr "§0 把项 §1 和目标都化简，然后用化简结果关掉目标。\n"
-"§2 还会额外展开 §3。当归纳假设几乎、但不是字面上就是目标时，\n"
-"正是用它落上去。"
+msgstr "§0 把项 §1 和目标都化简，然后用化简结果完成目标。§2 还会展开 §3。当归纳假设几乎就是目标、只是字面上不同时，可用它收尾。"
 
 #. §0: `norm_num`
 #. §1: `omega`
 #: Game/Doc/Tactics.lean:198
 msgid "§0 evaluates and proves numeric goals, including ones beyond the linear arithmetic\n"
 "§1 handles. Use it to discharge a concrete computation that a counterexample depends on."
-msgstr "§0 对数值目标求值并证明，包括超出 §1 所处理的线性算术的那些。\n"
-"用它来了结一个反例所依赖的具体计算。"
+msgstr "§0 计算并证明数值目标，包括超出 §1 所能处理的线性算术的目标。反例依赖某个具体计算时，可用它来完成计算。"
 
 #. §0: `rcases h with p`
 #. §1: `⟨a, b⟩`
@@ -333,9 +296,7 @@ msgstr "§0 对数值目标求值并证明，包括超出 §1 所处理的线性
 msgid "§0 takes a hypothesis apart according to a pattern: §1 splits a\n"
 "conjunction or an existential, and §2 splits a disjunction into two goals. §3 in a\n"
 "pattern position substitutes an equation instead of naming it."
-msgstr "§0 按一个模式把假设拆开：§1 拆开合取或存在量词，\n"
-"而 §2 把析取拆成两个目标。模式里的 §3 会把一个等式代入，\n"
-"而不是给它起名字。"
+msgstr "§0 按一个模式把假设拆开：§1 拆开合取或存在命题，§2 把析取拆成两个目标。在模式中写 §3，会把等式代入，而不是给它命名。"
 
 #. §0: `obtain ⟨a, b⟩ := h`
 #. §1: `rcases`
@@ -344,8 +305,7 @@ msgstr "§0 按一个模式把假设拆开：§1 拆开合取或存在量词，\
 msgid "§0 is §1 written the other way round, and reads better when you are\n"
 "naming the parts of a fact you just proved. §2 names one component and\n"
 "substitutes the other."
-msgstr "§0 就是反过来写的 §1，当你要给刚证出来的事实的各部分命名时读起来更顺。\n"
-"§2 给一个分量起名字，并把另一个代入。"
+msgstr "§0 就是反过来写的 §1，在给刚证明的事实的各部分命名时读起来更顺。§2 给一个分量命名，并把另一个代入。"
 
 #. §0: `rintro p`
 #. §1: `intro`
@@ -355,9 +315,7 @@ msgstr "§0 就是反过来写的 §1，当你要给刚证出来的事实的各�
 msgid "§0 is §1 with an §2 pattern: it introduces a hypothesis and takes it apart\n"
 "in one step. §3 is how you assume an existential and immediately name its\n"
 "witness and its property — which is what proving a negation usually starts with."
-msgstr "§0 是带 §2 模式的 §1：它把一个假设引入进来，并在同一步里拆开。\n"
-"§3 正是你假设一个存在陈述并立刻给出它的见证和性质的写法——\n"
-"而证明一个否定通常就从这里开始。"
+msgstr "§0 是带 §2 模式的 §1：它引入一个假设，并在同一步中把它拆开。假设一个存在命题并立即给它的实例和性质命名，就写 §3；证明一个否定命题通常就从这一步开始。"
 
 #. §0: `case tag => tac`
 #. §1: `tag`
@@ -476,7 +434,7 @@ msgstr "§0 以 §2 为名加入 §1，并删除旧 §3，这样上下文里只�
 #: Game/Doc/Tactics.lean:293
 msgid "§0 turns a hypothesis §1 into §2. It also works for\n"
 "implications: if §3, then §4 turns §5 into §6."
-msgstr "§0 把假设 §1 变成 §2。它也适用于蕴涵：如果有 §3，那么 §4 会把 §5 变成 §6。"
+msgstr "§0 把假设 §1 变成 §2。它也适用于带前提的假设：如果有 §3，那么 §4 会把 §5 变成 §6。"
 
 #. §0: `exfalso`
 #. §1: `False`
@@ -494,7 +452,7 @@ msgstr "§0 把目标变成 §1。在不可能发生的情形中使用它，然�
 msgid "§0 closes the goal when the hypotheses contradict each other in an obvious way:\n"
 "§1, both §2 and §3, or an equation between different constructors such as\n"
 "§4."
-msgstr "当假设之间存在明显的矛盾时，§0 会关闭目标。明显的矛盾包括：§1；同时有 §2 和 §3；或者不同构造子之间的等式，例如 §4。"
+msgstr "当假设之间有明显的矛盾时，§0 会完成目标。明显的矛盾包括：§1；同时有 §2 和 §3；或者不同构造子之间的等式，例如 §4。"
 
 #. §0: `by_contra h`
 #. §1: `h`
@@ -567,7 +525,7 @@ msgstr "§0 就是会把假设两两相乘的 §1，因此能证明一些含乘�
 msgid "§0 closes a goal by combining case splits, reasoning with equations and arithmetic.\n"
 "§1 also lets it unfold §2 or use the theorem §3. It either closes the goal or fails,\n"
 "and never leaves a changed goal behind."
-msgstr "§0 综合运用分情形讨论、等式推理和算术来关闭目标。§1 还允许它展开 §2 或使用定理 §3。它要么关闭目标，要么失败，不会留下一个改变过的目标。"
+msgstr "§0 综合运用分类讨论、等式推理和算术来完成目标。§1 还允许它展开 §2 或使用定理 §3。它要么完成目标，要么失败，不会留下一个改动过的目标。"
 
 #. §0: `all_goals tac`
 #. §1: `tac`
@@ -650,9 +608,7 @@ msgid "§0 runs the automaton §1 from state §2 over the whole word §3, return
 "state it ends in. It is CSlib's *extended* transition function, defined as\n"
 "§4, so §5 and reading §6 takes one transition and\n"
 "continues."
-msgstr "§0 让自动机 §1 从状态 §2 出发读完整个字符串 §3，返回它停在的状态。\n"
-"这是 CSlib 的*扩展*转移函数，定义为 §4，因此 §5，\n"
-"而读入 §6 则是进行一次转移再继续。"
+msgstr "§0 让自动机 §1 从状态 §2 出发读完整个字符串 §3，返回它停在的状态。这是 CSlib 的“扩展”转移函数，定义为 §4，因此 §5，而读入 §6 则是进行一次转移再继续。"
 
 #. §0: `Bool`
 #. §1: `true`
@@ -680,8 +636,7 @@ msgstr "世界 1 的奇偶自动机。它把比特读作 §0：§1 表示 §2，
 msgid "§0 is an ordinary recursive Lean function returning §1 exactly when the word\n"
 "§2 contains an odd number of §3s. It is the *specification* against which the parity\n"
 "automaton is checked."
-msgstr "§0 是一个普通的递归 Lean 函数：当字符串 §2 中 §3 的个数为奇数时返回 §1。\n"
-"它就是用来检验奇偶自动机的*规约*。"
+msgstr "§0 是一个普通的递归 Lean 函数：当字符串 §2 中 §3 的个数为奇数时，返回 §1。它就是检验奇偶自动机的“规约”。"
 
 #. §0: `Cslib.Automata.DA.FinAcc State Symbol`
 #. §1: `DA`
@@ -690,9 +645,7 @@ msgstr "§0 是一个普通的递归 Lean 函数：当字符串 §2 中 §3 的�
 msgid "§0 is a §1 together with a set §2 of accepting\n"
 "states — the textbook deterministic finite automaton. It turns a machine that *computes* a\n"
 "final state into one that *recognises* a set of words."
-msgstr "§0 是 §1 加上一个接受状态集 §2——\n"
-"也就是教科书里的确定性有限自动机。它把一台*计算*终止状态的机器，\n"
-"变成一台*识别*一组字符串的机器。"
+msgstr "§0 是 §1 加上一个接受状态集合 §2，也就是教科书中的确定性有限自动机。它把一台“计算”最终状态的机器，变成一台“识别”一组字符串的机器。"
 
 #. §0: `Cslib.Automata.Acceptor.Accepts a xs`
 #. §1: `DA.FinAcc`
@@ -701,9 +654,7 @@ msgstr "§0 是 §1 加上一个接受状态集 §2——\n"
 msgid "§0 is the recognition condition. For a §1 it\n"
 "unfolds to §2: run the machine over the word and ask whether it\n"
 "finished in an accepting state. The set of accepted words is the machine's *language*."
-msgstr "§0 是识别条件。对 §1 而言它\n"
-"展开为 §2：让机器读完这个字符串，再问它是否\n"
-"停在接受状态。被接受的字符串的集合就是这台机器的*语言*。"
+msgstr "§0 是识别条件。对 §1 来说，它展开为 §2：让机器读完这个字符串，再看它是否停在接受状态。被接受的字符串构成的集合，就是这台机器的**语言**。"
 
 #. §0: `parityDA`
 #. §1: `accept = {true}`
@@ -711,8 +662,7 @@ msgstr "§0 是识别条件。对 §1 而言它\n"
 #: Game/Doc/Definitions.lean:63
 msgid "The parity automaton read as an acceptor: §0 with §1. The words it\n"
 "accepts are exactly those containing an odd number of §2s."
-msgstr "把奇偶自动机当作接受器来看：§0 配上 §1。它接受的字符串\n"
-"恰好是含有奇数个 §2 的那些字符串。"
+msgstr "把奇偶自动机看作接受器：§0 配上 §1。它接受的字符串，恰好是含有奇数个 §2 的那些。"
 
 #. §0: `green`
 #. §1: `yellow`
@@ -721,8 +671,7 @@ msgstr "把奇偶自动机当作接受器来看：§0 配上 §1。它接受的�
 #: Game/Doc/Definitions.lean:69
 msgid "The four states of World 1's traffic-light controller: §0, §1, §2, and the\n"
 "failure state §3."
-msgstr "世界 1 交通灯控制器的四个状态：§0、§1、§2，以及\n"
-"故障状态 §3。"
+msgstr "世界 1 交通灯控制器的四个状态：§0、§1、§2，以及故障状态 §3。"
 
 #. §0: `green → yellow → red → green`
 #. §1: `broken`
@@ -730,8 +679,7 @@ msgstr "世界 1 交通灯控制器的四个状态：§0、§1、§2，以及\n"
 #: Game/Doc/Definitions.lean:75
 msgid "The traffic-light controller. Each tick advances §0, and nothing\n"
 "leads into §1 — which is why, started in §2, it never gets there."
-msgstr "交通灯控制器。每一拍推进 §0，而且没有任何转移\n"
-"通向 §1——这正是它从 §2 出发后永远到不了那里的原因。"
+msgstr "交通灯控制器。每次转移按 §0 前进，而且没有任何转移通向 §1，所以从 §2 出发，它永远到不了那里。"
 
 #. §0: `countOnes xs`
 #. §1: `true`
@@ -740,9 +688,7 @@ msgstr "交通灯控制器。每一拍推进 §0，而且没有任何转移\n"
 msgid "§0 counts the §1s in §2, the way an ordinary program with a counter\n"
 "variable would. The parity automaton is an *abstraction* of it: it keeps only the parity of\n"
 "this count, which is all the answer depends on."
-msgstr "§0 数出 §2 中 §1 的个数，就像一个带计数器变量的\n"
-"普通程序那样。奇偶自动机是它的*抽象*：只保留这个计数的奇偶性，\n"
-"而答案所依赖的也只有这一点。"
+msgstr "§0 数出 §2 中 §1 的个数，就像一个带计数变量的普通程序那样。奇偶自动机是它的“抽象”：只保留这个计数的奇偶性，而答案也只取决于这一点。"
 
 #. §0: `IsUpperBound f`
 #. §1: `f a b`
@@ -763,9 +709,7 @@ msgid "§0 is a labelled transition system: a relation\n"
 "§1. Unlike an automaton it may offer several transitions for\n"
 "the same label, or none, which is what makes it the right model for a program whose steps can\n"
 "be blocked or can choose."
-msgstr "§0 是带标号转移系统：一个关系 §1。\n"
-"与自动机不同，它对同一个标号可以给出多条转移，也可以一条都没有；\n"
-"正因如此，它才是那些步骤可能被阻塞、或可能有所选择的程序的合适模型。"
+msgstr "§0 是标号转移系统：一个关系 §1。与自动机不同，它对同一个标号可以有多个转移，也可以一个都没有。正因如此，它适合用来为步骤可能被阻塞、也可能有选择的程序建模。"
 
 #. §0: `lts.MTr s₁ μs s₂`
 #. §1: `s₁`
@@ -775,8 +719,7 @@ msgstr "§0 是带标号转移系统：一个关系 §1。\n"
 msgid "§0 says there is a finite execution from §1 to §2 performing exactly the\n"
 "sequence of labels §3. It is built from two rules: an empty execution stays put, and one\n"
 "transition followed by an execution is an execution."
-msgstr "§0 表示存在一条从 §1 到 §2 的有限执行，所走的标号序列恰为 §3。\n"
-"它由两条规则搭成：空执行原地不动；一次转移接上一条执行仍是一条执行。"
+msgstr "§0 表示存在一段从 §1 到 §2 的有限执行，所走的标号序列恰好是 §3。它由两条规则构成：空执行停在原地；一次转移后面接一段执行，仍然是一段执行。"
 
 #. §0: `lts.TrInv p`
 #. §1: `p`
@@ -843,7 +786,7 @@ msgstr "§0 是 CSlib 写在任意单子上的插入排序，§1 是（单子中
 msgid "§0 is the step insertion sort repeats: walk along §1 from the front,\n"
 "comparing §2 with each element using the monadic comparison §3, and put §4 in front of the\n"
 "first element it does not exceed. It stops comparing as soon as it has found the place."
-msgstr "§0 是插入排序反复执行的那一步：沿着 §1 从前往后，用 单子中的比较 §3 把 §2 与每个元素比较，并把 §4 放在第一个不小于它的元素前面。一找到位置就停止比较。"
+msgstr "§0 是插入排序反复执行的那一步：沿着 §1 从前往后，用单子中的比较 §3 把 §2 与每个元素比较，并把 §4 放在第一个不小于它的元素前面。一找到位置就停止比较。"
 
 #. §0: `cmpCost a b`
 #. §1: `1`
@@ -871,8 +814,7 @@ msgstr "§0 就是 §1：按开销模型加入计数的插入排序。§2 是排
 #: Game/Doc/Definitions.lean:168
 msgid "§0 says §1 holds for every pair of elements with §2 occurring before\n"
 "§3 in §4. With §5 it is exactly \"§6 is sorted\"."
-msgstr "§0 表示对 §4 中每一对元素，只要 §2 排在 §3 之前，§1 就成立。\n"
-"取 §5 时，它恰好就是“§6 已排好序”。"
+msgstr "§0 表示：在 §4 中，只要 §2 排在 §3 之前，§1 就成立。取 §5 时，它恰好表示“§6 排好序”。"
 
 #. §0: `xs.Perm ys`
 #. §1: `xs`
@@ -882,8 +824,7 @@ msgstr "§0 表示对 §4 中每一对元素，只要 §2 排在 §3 之前，§
 msgid "§0 says §1 is a permutation of §2: same elements, same multiplicities, possibly\n"
 "different order. A sorting function must return a permutation of its input — otherwise\n"
 "returning §3 would be \"sorted\"."
-msgstr "§0 表示 §1 是 §2 的一个排列：元素相同、重数相同，次序可以不同。\n"
-"排序函数必须返回输入的一个排列——否则直接返回 §3 也算“排好序”了。"
+msgstr "§0 表示 §1 是 §2 的一个排列：元素相同，每个元素出现的次数也相同，只是顺序可能不同。排序函数必须返回输入的一个排列，否则直接返回 §3 也算“排好序”了。"
 
 #. §0: `StackOp.push`
 #. §1: `StackOp.pop`
@@ -959,18 +900,17 @@ msgstr "§0 表示 §1 是一个模拟：只要 §2 成立，且 §3 经一步 �
 #. §2: `ℕ`
 #: Game/Doc/Definitions.lean:227
 msgid "§0 (also written §1) is the type of integers: whole numbers, positive, negative or zero.\n"
-"Unlike §2, subtraction never truncates, which is why World 2's balances and bounds live here."
-msgstr "§0（也写作 §1）是整数类型：正的、负的或零的整数。\n"
-"与 §2 不同，这里的减法从不截断——第 2 世界的余额与上下界正因如此才落在这里。"
+"Unlike §2, subtraction never truncates, which is why World 2's bounds and World 3's balances\n"
+"live here."
+msgstr "§0（也写作 §1）是整数类型：正整数、负整数和零。与 §2 不同，它的减法从不截断，所以世界 2 的上下界和世界 3 的余额都用它。"
 
 #. §0: `max a b`
 #. §1: `a`
 #. §2: `b`
-#: Game/Doc/Definitions.lean:233
+#: Game/Doc/Definitions.lean:234
 msgid "§0 is the larger of §1 and §2. World 2 asks what it takes to characterise it: being\n"
 "an upper bound of both is necessary, but — as you will show — not sufficient."
-msgstr "§0 是 §1 与 §2 中较大的那个。第 2 世界要问的是：刻画它需要什么？\n"
-"“同时是二者的上界”是必要的，但——正如你将证明的——并不充分。"
+msgstr "§0 是 §1 和 §2 中较大的那个。世界 2 要问的是，怎样才能刻画它：同时是两者的上界是必要的，但正如你将证明的，并不充分。"
 
 #. §0: `clamp lo hi x`
 #. §1: `x`
@@ -981,7 +921,7 @@ msgstr "§0 是 §1 与 §2 中较大的那个。第 2 世界要问的是：刻�
 #. §6: `hi`
 #. §7: `x`
 #. §8: `lo ≤ hi`
-#: Game/Doc/Definitions.lean:241
+#: Game/Doc/Definitions.lean:242
 msgid "§0 forces §1 into the range from §2 to §3, both included: it returns §4\n"
 "if §5 is below the range, §6 if above, and §7 otherwise. Its contract only makes sense when §8."
 msgstr "§0 把 §1 限制在 §2 到 §3 之间（包括两端）：如果 §5 小于下界就返回 §4，大于上界就返回 §6，否则返回 §7。它的契约只有在 §8 时才有意义。"
@@ -992,7 +932,7 @@ msgstr "§0 把 §1 限制在 §2 到 §3 之间（包括两端）：如果 §5 
 #. §3: `b`
 #. §4: `IsUpperBound`
 #. §5: `max`
-#: Game/Doc/Definitions.lean:247
+#: Game/Doc/Definitions.lean:248
 msgid "§0 says that §1 is one of §2 and §3, **and** is at least as large as both.\n"
 "Unlike §4 it pins its implementation down completely: every function satisfying\n"
 "it is §5."
@@ -1000,7 +940,7 @@ msgstr "§0 表示 §1 是 §2 和 §3 之一，并且不小于两者。与 §4 
 
 #. §0: `divmod a b`
 #. §1: `(a / b, a % b)`
-#: Game/Doc/Definitions.lean:254
+#: Game/Doc/Definitions.lean:255
 msgid "§0 is the pair §1. It exists so that one contract can talk about the\n"
 "quotient and the remainder together, which is the only way either of them is characterised."
 msgstr "§0 是序对 §1。它的作用是让一个契约能同时描述商和余数，因为只有这样才能刻画它们。"
@@ -1009,19 +949,19 @@ msgstr "§0 是序对 §1。它的作用是让一个契约能同时描述商和�
 #. §1: `xs`
 #. §2: `List.filter`
 #. §3: `List.map`
-#: Game/Doc/Definitions.lean:260
+#: Game/Doc/Definitions.lean:261
 msgid "§0 keeps the non-negative entries of §1 and doubles them. Its contract has to\n"
 "be assembled from the contracts of §2 and §3, which is the point of it."
 msgstr "§0 保留 §1 中的非负元素，并把它们翻倍。它的契约必须由 §2 和 §3 的契约拼成，这正是设计它的目的。"
 
 #. §0: `total xs`
-#: Game/Doc/Definitions.lean:268
+#: Game/Doc/Definitions.lean:269
 msgid "§0 is the sum of a list of natural numbers, defined by recursion from the front."
-msgstr "§0 是一个自然数列表的和，从表头开始递归定义。"
+msgstr "§0 是一个自然数列表的和，从首元素开始递归定义。"
 
 #. §0: `totalTR xs acc`
 #. §1: `total`
-#: Game/Doc/Definitions.lean:273
+#: Game/Doc/Definitions.lean:274
 msgid "§0 is the same sum computed the way a loop computes it: carry a running\n"
 "accumulator and return it at the end. Proving it agrees with §1 is World 3's exercise in\n"
 "generalising an induction hypothesis."
@@ -1030,14 +970,14 @@ msgstr "§0 用循环的方式计算同样的和：带着一个累加器边走�
 #. §0: `enter`
 #. §1: `leave`
 #. §2: `Gate`
-#: Game/Doc/Definitions.lean:280
+#: Game/Doc/Definitions.lean:281
 msgid "The two operations of World 3's room: §0 and §1. A §2 label records which\n"
 "happened."
 msgstr "世界 3 中房间的两种操作：§0 和 §1。§2 标号记录发生的是哪一种。"
 
 #. §0: `room`
 #. §1: `LTS.mtrInv_of_trInv`
-#: Game/Doc/Definitions.lean:286
+#: Game/Doc/Definitions.lean:287
 msgid "§0 is a transition system over a room's occupancy, with a capacity of ten. It exists to\n"
 "show that §1 applies unchanged to a system it was not written for."
 msgstr "§0 是以房间人数为状态的转移系统，容量为十。它用来说明 §1 可以原样用在一个并非为它而写的系统上。"
@@ -1045,28 +985,28 @@ msgstr "§0 是以房间人数为状态的转移系统，容量为十。它用�
 #. §0: `Move`
 #. §1: `toA`
 #. §2: `toB`
-#: Game/Doc/Definitions.lean:292
+#: Game/Doc/Definitions.lean:293
 msgid "A §0 takes one token from one bucket and puts it in the other: §1 or §2."
 msgstr "一次 §0 从一个桶取出一枚筹码，放进另一个桶：§1 或 §2。"
 
 #. §0: `tokens`
-#: Game/Doc/Definitions.lean:297
+#: Game/Doc/Definitions.lean:298
 msgid "§0 is a transition system over a pair of bucket contents. Nothing in its transition\n"
 "relation mentions the total, so conservation of the total is something to be proved — and it\n"
 "is the strengthening that makes the bound on one bucket inductive."
-msgstr "§0 是以两个桶中筹码数构成的序对为状态的转移系统。它的转移关系没有提到总数，所以总数守恒是需要证明的事实，而这正是让单个桶的上界具有归纳性的加强。"
+msgstr "§0 是以两个桶中筹码数构成的序对为状态的转移系统。它的转移关系没有提到总数，所以总数守恒需要证明，而这正是让单个桶的上界具有归纳性的加强。"
 
 #. §0: `ins a xs`
 #. §1: `a`
 #. §2: `xs`
 #. §3: `xs`
-#: Game/Doc/Definitions.lean:304
+#: Game/Doc/Definitions.lean:305
 msgid "§0 inserts §1 into §2 in front of the first element it does not exceed. If §3 is\n"
 "sorted then so is the result, which is the data-structure invariant of World 3."
 msgstr "§0 把 §1 插入 §2 中第一个不小于它的元素之前。如果 §3 排好序，结果也排好序，这就是世界 3 的数据结构不变式。"
 
 #. §0: `isort`
-#: Game/Doc/Definitions.lean:310
+#: Game/Doc/Definitions.lean:311
 msgid "§0 is insertion sort written directly: sort the tail, then insert the head into the\n"
 "result."
 msgstr "§0 是直接写出的插入排序：先对尾部排序，再把首元素插入结果。"
@@ -1075,9 +1015,9 @@ msgstr "§0 是直接写出的插入排序：先对尾部排序，再把首元�
 #. §1: `i`
 #. §2: `xs`
 #. §3: `0`
-#: Game/Doc/Definitions.lean:318
+#: Game/Doc/Definitions.lean:319
 msgid "§0 reads the §1-th element of §2, returning §3 when the index is out of\n"
-"range — the behaviour of a language without bounds checks, modelled as a total Lean function\n"
+"range — the behavior of a language without bounds checks, modelled as a total Lean function\n"
 "with a documented default."
 msgstr "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3。这是没有边界检查的语言的行为，这里把它建模成一个处处有定义、默认值有明确说明的 Lean 函数。"
 
@@ -1085,7 +1025,7 @@ msgstr "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3。这是
 #. §1: `i`
 #. §2: `xs`
 #. §3: `none`
-#: Game/Doc/Definitions.lean:325
+#: Game/Doc/Definitions.lean:326
 msgid "§0 reads the §1-th element of §2 and returns §3 when the index is out\n"
 "of range, so that a caller cannot mistake a failure for data."
 msgstr "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3，这样调用者就不会把失败误当成数据。"
@@ -1093,7 +1033,7 @@ msgstr "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3，这样
 #. §0: `a`
 #. §1: `b`
 #. §2: `c`
-#: Game/Doc/Definitions.lean:331
+#: Game/Doc/Definitions.lean:332
 msgid "The observable actions of World 5's choice systems: §0, then one of §1 and §2."
 msgstr "世界 5 中两个选择系统的可观察动作：§0，然后是 §1 或 §2。"
 
@@ -1101,7 +1041,7 @@ msgstr "世界 5 中两个选择系统的可观察动作：§0，然后是 §1 �
 #. §1: `l1`
 #. §2: `b`
 #. §3: `c`
-#: Game/Doc/Definitions.lean:336
+#: Game/Doc/Definitions.lean:337
 msgid "States of the system that chooses *after* its §0-step: from §1 both §2 and §3 are still\n"
 "available."
 msgstr "在 §0 步之后才做选择的系统的状态：在 §1 处，§2 和 §3 仍然都可以选。"
@@ -1111,21 +1051,21 @@ msgstr "在 §0 步之后才做选择的系统的状态：在 §1 处，§2 和 
 #. §2: `e0`
 #. §3: `b`
 #. §4: `c`
-#: Game/Doc/Definitions.lean:342
+#: Game/Doc/Definitions.lean:343
 msgid "States of the system that chooses *during* its §0-step: two different §1-transitions leave\n"
 "§2, one already committed to §3 and one to §4."
 msgstr "在 §0 步当中就做选择的系统的状态：从 §2 出发有两个不同的 §1 转移，一个已经选定了 §3，另一个选定了 §4。"
 
 #. §0: `chooseLate`
 #. §1: `a`
-#: Game/Doc/Definitions.lean:348
+#: Game/Doc/Definitions.lean:349
 msgid "§0 keeps both continuations open until after the §1."
 msgstr "§0 把两种后续都保留到 §1 之后。"
 
 #. §0: `chooseEarly`
 #. §1: `a`
 #. §2: `chooseLate`
-#: Game/Doc/Definitions.lean:353
+#: Game/Doc/Definitions.lean:354
 msgid "§0 commits to a continuation as part of the §1. It offers an observer the same\n"
 "words as §2 and is nevertheless not interchangeable with it."
 msgstr "§0 在做 §1 的同时就选定了后续。它向观察者提供的序列与 §2 完全相同，却仍然不能与它互换。"
@@ -1133,14 +1073,14 @@ msgstr "§0 在做 §1 的同时就选定了后续。它向观察者提供的序
 #. §0: `matchEL`
 #. §1: `chooseEarly`
 #. §2: `chooseLate`
-#: Game/Doc/Definitions.lean:359
+#: Game/Doc/Definitions.lean:360
 msgid "§0 relates each state of §1 to the state of §2 with the same\n"
 "remaining behavior. It is a simulation in that direction, and no relation is one in the other."
 msgstr "§0 把 §1 的每个状态与 §2 中剩余行为相同的状态关联起来。它在这个方向上是一个模拟，而在另一个方向上，没有任何关系是模拟。"
 
 #. §0: `Cslib.HasTau Label`
 #. §1: `τ`
-#: Game/Doc/Definitions.lean:365
+#: Game/Doc/Definitions.lean:366
 msgid "§0 marks one label §1 as internal — a step the system really takes that an\n"
 "observer cannot detect. Weak bisimilarity is bisimilarity that ignores such steps."
 msgstr "§0 把一个标号 §1 标记为内部标号：系统确实走了这一步，但观察者无法察觉。弱双模拟等价就是忽略这类步骤的双模拟等价。"
@@ -1148,27 +1088,27 @@ msgstr "§0 把一个标号 §1 标记为内部标号：系统确实走了这一
 #. §0: `tau`
 #. §1: `τ`
 #. §2: `out`
-#: Game/Doc/Definitions.lean:371
+#: Game/Doc/Definitions.lean:372
 msgid "Labels with an internal action: §0, which is §1, and the observable §2."
 msgstr "带有内部动作的标号：§0（即 §1）和可观察的 §2。"
 
-#: Game/Doc/Definitions.lean:376
+#: Game/Doc/Definitions.lean:377
 msgid "States of the implementation that does one invisible step before producing its output."
 msgstr "先做一步不可见的工作、再产生输出的实现的状态。"
 
-#: Game/Doc/Definitions.lean:381
+#: Game/Doc/Definitions.lean:382
 msgid "States of the specification, which produces its output immediately."
 msgstr "规约的状态，规约会立即产生输出。"
 
 #. §0: `delayed`
 #. §1: `d0 -τ→ d1 -out→ d2`
-#: Game/Doc/Definitions.lean:386
+#: Game/Doc/Definitions.lean:387
 msgid "§0 performs §1: internal preparation, then the visible output."
 msgstr "§0 执行 §1：先做内部准备，再给出可见的输出。"
 
 #. §0: `direct`
 #. §1: `n0 -out→ n1`
-#: Game/Doc/Definitions.lean:391
+#: Game/Doc/Definitions.lean:392
 msgid "§0 performs §1: the output, with no preparation."
 msgstr "§0 执行 §1：直接输出，不做任何准备。"
 
@@ -1176,13 +1116,13 @@ msgstr "§0 执行 §1：直接输出，不做任何准备。"
 #. §1: `d0`
 #. §2: `d1`
 #. §3: `n0`
-#: Game/Doc/Definitions.lean:396
+#: Game/Doc/Definitions.lean:397
 msgid "§0 relates both §1 and §2 to §3, because the step between them is invisible. It\n"
 "is a weak bisimulation, not a bisimulation."
 msgstr "§0 把 §1 和 §2 都与 §3 关联，因为它们之间的那一步看不见。它是弱双模拟，而不是双模拟。"
 
 #. §0: `Cslib.LTS.IsBisimulation lts₁ lts₂ r`
-#: Game/Doc/Definitions.lean:402
+#: Game/Doc/Definitions.lean:403
 msgid "§0 requires one relation to answer challenges from **both**\n"
 "systems: every step of either side is matched by a step of the other on the same label,\n"
 "landing in related states. It is strictly stronger than a simulation each way by two unrelated\n"
@@ -1192,13 +1132,13 @@ msgstr "§0 要求同一个关系应对**两边**系统的挑战：任何一边�
 #. §0: `Cslib.LTS.Bisimilarity lts₁ lts₂ s₁ s₂`
 #. §1: `s₁`
 #. §2: `s₂`
-#: Game/Doc/Definitions.lean:410
+#: Game/Doc/Definitions.lean:411
 msgid "§0 says *some* bisimulation relates §1 and §2. It is\n"
 "the largest bisimulation, so exhibiting any one of them establishes it."
 msgstr "§0 说存在某个双模拟把 §1 和 §2 关联起来。它是最大的双模拟，所以给出任意一个双模拟就能确立它。"
 
 #. §0: `Cslib.LTS.TraceEq lts₁ lts₂ s₁ s₂`
-#: Game/Doc/Definitions.lean:416
+#: Game/Doc/Definitions.lean:417
 msgid "§0 says the two states offer an observer exactly the same\n"
 "words. Bisimilarity implies it; it does not imply bisimilarity, because a trace set forgets\n"
 "*when* a choice was made."
@@ -1207,7 +1147,7 @@ msgstr "§0 说这两个状态向观察者提供的序列完全相同。由双�
 #. §0: `Cslib.LTS.STr lts s μ s'`
 #. §1: `μ`
 #. §2: `τ`
-#: Game/Doc/Definitions.lean:423
+#: Game/Doc/Definitions.lean:424
 msgid "§0 is the *saturated* transition relation: a §1-step with any amount\n"
 "of internal work allowed before and after, and §2 itself answerable by standing still."
 msgstr "§0 是**饱和**转移关系：一步 §1，前后允许有任意多的内部工作，而 §2 步本身可以用原地不动来匹配。"
@@ -1215,7 +1155,7 @@ msgstr "§0 是**饱和**转移关系：一步 §1，前后允许有任意多的
 #. §0: `Cslib.LTS.IsSWBisimulation`
 #. §1: `IsSWBisimulation.isWeakBisimulation`
 #. §2: `WeakBisimilarity`
-#: Game/Doc/Definitions.lean:429
+#: Game/Doc/Definitions.lean:430
 msgid "§0 is CSlib's convenient form of weak bisimulation: the challenge is\n"
 "a single transition and the answer is a saturated one. §1\n"
 "turns it into §2."
@@ -1239,8 +1179,7 @@ msgid "§0\n"
 "you can do induction on."
 msgstr "§0\n"
 "\n"
-"读入一个字符串的首个符号就进行一次转移，余下的部分再从新状态读起。\n"
-"正是这条等式把“运行一台机器”变成了一个你可以对之做归纳的递归。"
+"读入一个字符串的首个符号就进行一次转移，余下的部分再从新状态读起。正是这条等式把“运行一台机器”变成了一个你可以对之做归纳的递归。"
 
 #. §0: `Bool.xor_assoc : xor (xor a b) c = xor a (xor b c)`
 #. §1: `xor`
@@ -1251,8 +1190,7 @@ msgid "§0\n"
 "accumulated with the next symbol, or the next symbol with the parity of the rest."
 msgstr "§0\n"
 "\n"
-"§1 满足结合律，所以你是把已累积的奇偶性与下一个符号合并，\n"
-"还是把下一个符号与其余部分的奇偶性合并，并无区别。"
+"§1 满足结合律，所以把已累积的奇偶性与下一个符号合并，还是把下一个符号与其余部分的奇偶性合并，结果相同。"
 
 #. §0: `le_max_left a b : a ≤ max a b`
 #: Game/Doc/Theorems.lean:47
@@ -1293,7 +1231,7 @@ msgid "§0\n"
 "the plain algorithm carry over to the instrumented one."
 msgstr "§0\n"
 "\n"
-"丢掉开销是一个 单子同态：带开销标注的计算，结果与不加标注时相同。正因如此，关于普通算法的正确性证明才能搬到带计数的版本上。"
+"丢掉开销是一个单子同态：带开销标注的计算，结果与不加标注时相同。正因如此，关于普通算法的正确性证明才能搬到带计数的版本上。"
 
 #. §0: `IsMonadHom.map_listInsertionSortM :`
 #. §1: `f (List.insertionSortM r xs) = List.insertionSortM (fun x y => f (r x y)) xs`
@@ -1320,7 +1258,7 @@ msgid "§0\n"
 "Mathlib's insertion sort returns a sorted list, provided the order is total and transitive."
 msgstr "§0\n"
 "\n"
-"只要序是完全的且传递的，Mathlib 的插入排序返回的就是一个排好序的列表。"
+"只要这个关系满足完全性和传递性，Mathlib 的插入排序就返回排好序的列表。"
 
 #. §0: `List.perm_insertionSort r l : (List.insertionSort r l).Perm l`
 #: Game/Doc/Theorems.lean:100
@@ -1354,7 +1292,7 @@ msgid "§0\n"
 "which of two values is larger."
 msgstr "§0\n"
 "\n"
-"线序中任意两个元素都可比较。当答案取决于两个值中哪个更大时，就对它做分情形。"
+"线性序中任意两个元素都可以比较。当答案取决于两个值哪个更大时，就对它分类讨论。"
 
 #. §0: `le_trans : a ≤ b → b ≤ c → a ≤ c`
 #. §1: `a`
@@ -1366,8 +1304,7 @@ msgid "§0\n"
 "through to *§2 is below everything after the head*."
 msgstr "§0\n"
 "\n"
-"把两个不等式串起来。在排好序的证明里，正是它把*§1 不大于表头*\n"
-"传递成*§2 不大于表头之后的一切*。"
+"把两个不等式连起来。在排好序的证明中，正是它把“§1 不大于首元素”推广为“§2 不大于首元素之后的所有元素”。"
 
 #. §0: `max_eq_left : b ≤ a → max a b = a`
 #: Game/Doc/Theorems.lean:138
@@ -1376,7 +1313,7 @@ msgid "§0\n"
 "When the first argument dominates, the maximum is the first argument."
 msgstr "§0\n"
 "\n"
-"当第一个参数占优时，最大值就是第一个参数。"
+"当第一个参数不小于第二个时，最大值就是第一个参数。"
 
 #. §0: `max_eq_right : a ≤ b → max a b = b`
 #: Game/Doc/Theorems.lean:145
@@ -1385,7 +1322,7 @@ msgid "§0\n"
 "When the second argument dominates, the maximum is the second argument."
 msgstr "§0\n"
 "\n"
-"当第二个参数占优时，最大值就是第二个参数。"
+"当第二个参数不小于第一个时，最大值就是第二个参数。"
 
 #. §0: `List.length_nil : [].length = 0`
 #: Game/Doc/Theorems.lean:152
@@ -1394,7 +1331,7 @@ msgid "§0\n"
 "The empty list has no elements — which is why no function can return a valid index into it."
 msgstr "§0\n"
 "\n"
-"空列表没有元素——这正是没有任何函数能返回一个指向它的合法下标的原因。"
+"空列表没有元素，所以没有任何函数能返回它的合法下标。"
 
 #. §0: `Nat.div_add_mod : b * (a / b) + a % b = a`
 #: Game/Doc/Theorems.lean:159
@@ -1404,8 +1341,7 @@ msgid "§0\n"
 "original. The first half of the division contract."
 msgstr "§0\n"
 "\n"
-"做除法不会丢失任何东西：商乘以除数，加上余数，就是\n"
-"原来的数。这是除法契约的前一半。"
+"除法不会丢失任何信息：商乘以除数再加上余数，就是原来的数。这是除法契约的前一半。"
 
 #. §0: `Nat.mod_lt : 0 < b → a % b < b`
 #: Game/Doc/Theorems.lean:167
@@ -1415,8 +1351,7 @@ msgid "§0\n"
 "half that needs the divisor to be positive."
 msgstr "§0\n"
 "\n"
-"余数小于除数——这是除法契约的后一半，也是需要除数为正的\n"
-"那一半。"
+"余数小于除数。这是除法契约的后一半，也是需要除数为正的那一半。"
 
 #. §0: `Nat.le_add_right : n ≤ n + k`
 #: Game/Doc/Theorems.lean:175
@@ -1426,8 +1361,7 @@ msgid "§0\n"
 "accumulator never goes down*."
 msgstr "§0\n"
 "\n"
-"给自然数做加法不会让它变小。这是*这个累加器永远不下降*背后的\n"
-"单步事实。"
+"自然数加上一个数不会变小。“这个累加器永远不减少”背后的单步事实就是它。"
 
 #. §0: `List.mem_map : b ∈ xs.map f ↔ ∃ a ∈ xs, f a = b`
 #: Game/Doc/Theorems.lean:183
@@ -1436,7 +1370,7 @@ msgid "§0\n"
 "An element of a mapped list came from an element of the original."
 msgstr "§0\n"
 "\n"
-"map 之后的列表里的元素，来自原列表里的某个元素。"
+"map 之后列表中的元素，都来自原列表中的某个元素。"
 
 #. §0: `List.mem_filter : a ∈ xs.filter p ↔ a ∈ xs ∧ p a`
 #. §1: `List.mem_map`
@@ -1447,8 +1381,7 @@ msgid "§0\n"
 "§1 this is how the contract of a composition is assembled from its parts."
 msgstr "§0\n"
 "\n"
-"一个元素能通过 filter，当且仅当它原本就在那里并且通过了检验。它与\n"
-"§1 合起来，就是一个复合函数的契约如何由各部分的契约拼装出来。"
+"一个元素能通过 filter，当且仅当它原本就在列表中，并且通过了检验。它与 §1 一起，说明了复合函数的契约如何由各部分的契约组合而成。"
 
 #. §0: `List.reverse_cons : (x :: xs).reverse = xs.reverse ++ [x]`
 #. §1: `reverse`
@@ -1460,8 +1393,7 @@ msgid "§0\n"
 "about §2."
 msgstr "§0\n"
 "\n"
-"反转把表头挪到末尾，于是关于 §1 的陈述变成了关于 §2 的\n"
-"陈述。"
+"反转把首元素移到末尾，于是关于 §1 的命题变成了关于 §2 的命题。"
 
 #. §0: `List.getElem?_eq_getElem : (h : i < xs.length) → xs[i]? = some xs[i]`
 #: Game/Doc/Theorems.lean:206
@@ -1480,8 +1412,7 @@ msgid "§0\n"
 "proving a safety property by hand."
 msgstr "§0\n"
 "\n"
-"零步的执行，哪儿也没去。手工证明安全性性质时，你要对之做归纳的两个\n"
-"构造子之一。"
+"零步的执行，停在原地。亲手证明安全性性质时，你要对其做归纳的两个构造子之一。"
 
 #. §0: `refl : r a a`
 #. §1: `r`
@@ -1501,8 +1432,7 @@ msgstr "§0\n"
 "\n"
 "Mathlib 的一般自反性引理，适用于任何带有 §2 实例的关系 §1。\n"
 "\n"
-"它出现在物品栏里的理由比它本身乏味：§3 的零步构造子也叫 §4，\n"
-"所以把 §5 写成情形名就提到了这个名字，而游戏会检查证明所提到的每个名字。"
+"它出现在物品栏中的原因比它本身要平淡：§3 的零步构造子也叫 §4，所以把 §5 写成情形名时就用到了这个名字，而游戏会检查证明中用到的每个名字。"
 
 #. §0: `LTS.MTr.stepL : lts.Tr s₁ μ s₂ → lts.MTr s₂ μs s₃ → lts.MTr s₁ (μ :: μs) s₃`
 #: Game/Doc/Theorems.lean:234
@@ -1512,7 +1442,7 @@ msgid "§0\n"
 "induction step."
 msgstr "§0\n"
 "\n"
-"一个转移之后接着一段执行。另一个构造子，也是承载归纳步骤的那个。"
+"一个转移后面接一段执行。这是另一个构造子，归纳步骤就由它承担。"
 
 #. §0: `LTS.MTr.cons_iff : lts.MTr s₁ (μ :: μs) s₃ ↔ ∃ s₂, lts.Tr s₁ μ s₂ ∧ lts.MTr s₂ μs s₃`
 #: Game/Doc/Theorems.lean:242
@@ -1542,8 +1472,7 @@ msgid "§0\n"
 "the lemma that takes sortedness apart and puts it back together."
 msgstr "§0\n"
 "\n"
-"一个列表排好序，当且仅当它的表头不大于其后的一切，并且它的尾部排好序。\n"
-"正是这条引理把排好序拆开又装回去。"
+"一个列表排好序，当且仅当它的首元素不大于其后所有元素，并且它的尾部排好序。正是这条引理把“排好序”拆开，又组合回去。"
 
 #. §0: `List.Perm.refl : xs.Perm xs`
 #: Game/Doc/Theorems.lean:268
@@ -1553,8 +1482,7 @@ msgid "§0\n"
 "does not specify sorting."
 msgstr "§0\n"
 "\n"
-"每个列表都是它自己的一个重排——这恰恰就是为什么单有排列这一条\n"
-"并不能刻画排序。"
+"每个列表都是它自己的一个重排，所以单有排列这一条并不能刻画排序。"
 
 #. §0: `List.Perm.cons : xs.Perm ys → (x :: xs).Perm (x :: ys)`
 #: Game/Doc/Theorems.lean:276
@@ -1575,8 +1503,7 @@ msgid "§0\n"
 "all the permutation algebra insertion sort needs."
 msgstr "§0\n"
 "\n"
-"交换前两个元素是一次重排。它与 §1、§2 合起来，就是插入排序所需的\n"
-"全部排列代数。"
+"交换前两个元素是一次重排。它与 §1、§2 合起来，就是插入排序需要的全部排列运算规则。"
 
 #. §0: `List.Perm.trans : xs.Perm ys → ys.Perm zs → xs.Perm zs`
 #: Game/Doc/Theorems.lean:291
@@ -1616,7 +1543,7 @@ msgid "§0\n"
 "it moves from §1 to §2."
 msgstr "§0\n"
 "\n"
-"多一个元素，列表就长一。开销的归纳从 §1 走到 §2 时需要的就是这点算术。"
+"多一个元素，列表就长 1。开销的归纳从 §1 走到 §2 依赖这一点。"
 
 #. §0: `List.length_insertionSort : (List.insertionSort r l).length = l.length`
 #: Game/Doc/Theorems.lean:321
@@ -1943,7 +1870,7 @@ msgstr "现在来看无穷的情形。\n"
 "\n"
 "其中 §1 是空串，§2 是第一个符号为 §3、后面接着字符串 §4 的字符串。\n"
 "\n"
-"这是两个截然不同的东西。一个带着状态一步步读完字符串；另一个沿字符串结构递归。一个代表程序如何运行，一个代表程序的含义。你的任务是证明它们一致：对每一个字符串都一致，不仅限于第一关试过的例子。\n"
+"这是两个截然不同的东西。一个带着状态一步步读完字符串；另一个沿字符串结构递归。一个代表程序如何运行，一个代表程序的含义。你的任务是证明它们一致：对每一个字符串都一致，不仅限于第 1 关试过的例子。\n"
 "\n"
 "两个事实描述了机器如何运行，这就够了。第一个对每台机器都成立，这里把机器记作 §5：\n"
 "\n"
@@ -3626,7 +3553,7 @@ msgid "One theorem, every pair of lists.\n"
 "world."
 msgstr "一个定理，覆盖所有列表对。\n"
 "\n"
-"注意归纳为什么可行：证明顺着函数的递归走。这是普遍的规律。按列表分情形定义的函数，用对列表的归纳来证明；按自然数分情形定义的函数，用对自然数的归纳来证明。如果一个归纳证明完成不了，通常是因为归纳的对象选错了，或者命题太弱，归纳假设不够用。这个问题你在本世界还会遇到两次。"
+"注意归纳为什么可行：证明顺着函数的递归走。这是普遍的规律。按列表的形状分类定义的函数，用对列表的归纳来证明；按自然数的形状分类定义的函数，用对自然数的归纳来证明。如果一个归纳证明完成不了，通常是因为归纳的对象选错了，或者命题太弱，归纳假设不够用。这个问题你在本世界还会遇到两次。"
 
 #: Game/Levels/Properties/L02_ALemmaWorthFactoringOut.lean:8
 msgid "A Lemma Worth Factoring Out"
@@ -3780,7 +3707,7 @@ msgid "Back to state. Here is the kind of claim every safety argument makes: *th
 "library theorem, and the contrast is the point."
 msgstr "回到状态。每个安全性论证都在做这样的论断：不论客户执行哪一串操作，账户都不会透支。这样的操作串有无穷多个，所以你无法逐一检查。\n"
 "\n"
-"账户被建模为一个 §0，即带标号转移系统。与世界 1 的自动机不同，这里的转移是一个**关系**而不是函数，因为只有余额足够时，取款才是合法的一步：\n"
+"账户被建模为一个 §0，即标号转移系统。与世界 1 的自动机不同，这里的转移是一个**关系**而不是函数，因为只有余额足够时，取款才是合法的一步：\n"
 "\n"
 "§1\n"
 "\n"
@@ -4408,7 +4335,7 @@ msgid "§0\n"
 "Inserting into a sorted list leaves it sorted."
 msgstr "§0\n"
 "\n"
-"插进一个排好序的列表，它仍然排好序。"
+"插入一个排好序的列表后，列表仍然排好序。"
 
 #: Game/Levels/Properties/L08_SortednessSurvivesAnInsertion.lean:37
 msgid "Prove that insertion preserves sortedness: inserting into a sorted list yields a sorted\n"
@@ -5667,7 +5594,7 @@ msgid "The two algorithms compute the same list.\n"
 "levels that follow spend it."
 msgstr "两个算法计算出相同的列表。\n"
 "\n"
-"这是本游戏中 CSlib 带来的第二个主要收获，而且与第一个性质不同。世界 3 的 §0 帮你省掉了一次你本来就会做的归纳。这一次省掉的，是你多半根本想不到要做的事：认识到计数是一个同态，而同态与整个算法可交换，就把“在开销单子 中重证一切”变成了一次改写。\n"
+"这是本游戏中 CSlib 带来的第二个主要收获，而且与第一个性质不同。世界 3 的 §0 帮你省掉了一次你本来就会做的归纳。这一次省掉的，是你多半根本想不到要做的事：认识到计数是一个同态，而同态与整个算法可交换，就把“在开销单子中重证一切”变成了一次改写。\n"
 "\n"
 "两个库都没有陈述这个组合结论。是你用两条一般定理把它搭起来的，接下来两关就要用它。"
 
@@ -5754,7 +5681,7 @@ msgstr "两个确实不同的条件，在一个你从未展开过的库实现上
 "\n"
 "请仔细看什么转移过来了，什么没有。§0 转移过来了，因为丢掉开销是一个同态，而同态保持结果。§1 没有，也不可能：它恰好是同态丢掉的信息。关于 §2 的任何定理都说不出关于它的任何事，因为 §3 根本没有它。\n"
 "\n"
-"所以关于比较次数的命题必须在开销单子 中用归纳从头证明。这就是核心路线的最后一关。"
+"所以关于比较次数的命题必须在开销单子中用归纳从头证明。这就是核心路线的最后一关。"
 
 #: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:9
 msgid "A Bound on the Comparisons"
@@ -5847,7 +5774,7 @@ msgid "To prove §0: §1, then §2. The empty list\n"
 "§6 expose and charge the single comparison. Then split on it with\n"
 "§7: the first case is §8, and the second §9, then\n"
 "§10."
-msgstr "证明 §0 的方法：先用 §1，再用 §2。空列表只需要 §3。对于形如 §4 的列表，§5 和 §6 会展开这一次比较并计入它的开销。然后用 §7 按比较结果分情形：第一种情形用 §8，第二种情形先用 §9，再用 §10。"
+msgstr "证明 §0 的方法：先用 §1，再用 §2。空列表只需要 §3。对于形如 §4 的列表，§5 和 §6 会展开这一次比较并计入它的开销。然后用 §7 按比较结果分类讨论：第一种情形用 §8，第二种情形先用 §9，再用 §10。"
 
 #. §0: `simp`
 #: Game/Levels/Verification/L12_ABoundOnTheComparisons.lean:60
@@ -6907,7 +6834,7 @@ msgid "Then split with §0, since the implementation needs a\n"
 "non-empty list to pop. The empty case contradicts §1 together with §2:\n"
 "§3, then §4. In the case §5, pop the head:\n"
 "§6."
-msgstr "然后用 §0 分情形，因为实现需要一个非空列表才能弹出。空列表的情形与 §1 和 §2 矛盾：先用 §3，再用 §4。在 §5 的情形中，弹出首元素：§6。"
+msgstr "然后用 §0 分类讨论，因为实现需要一个非空列表才能弹出。空列表的情形与 §1 和 §2 矛盾：先用 §3，再用 §4。在 §5 的情形中，弹出首元素：§6。"
 
 #. §0: `cases «{l}»`
 #. §1: `«{hr}»`
@@ -7334,11 +7261,11 @@ msgstr "大多数程序员靠测试检查程序。此游戏介绍另一种做法
 "\n"
 "你会先学习描述程序实际做了什么，也就是状态、转移和运行；再学习说清它应当做什么；最后证明它确实做到了。示例刻意保持简短，因为重在论证，而这些论证方法可以推广到更大的程序。\n"
 "\n"
-"一路上你会用到 [CSlib](https://github.com/leanprover/cslib)，这是 Lean 的计算机科学抽象库。你会使用自动机和带标号转移系统，运用定理证明不变式，验证算法的正确性，并了解模拟与精化。你也会看到这样一个库为什么值得拥有：在核心路线上，有两次你可直接用现有定理省去一次归纳证明。\n"
+"一路上你会用到 [CSlib](https://github.com/leanprover/cslib)，这是 Lean 的计算机科学抽象库。你会使用自动机和标号转移系统，运用定理证明不变式，验证算法的正确性，并了解模拟与精化。你也会看到这样一个库为什么值得拥有：在核心路线上，有两次你可直接用现有定理省去一次归纳证明。\n"
 "\n"
 "**核心路线**是世界 1 到世界 4。**世界 5 可选**：在世界 3 接触过转移系统后就会开放，讨论何时一个实现可以替换另一个实现。\n"
 "\n"
-"本游戏不要求事先了解形式化方法、自动机或 CSlib。理解基本 Lean 策略会有帮助，如§0、§1、§2、§3，以及基本的归纳法。如果你还不熟悉，可先玩[自然数游戏](https://adam.math.hhu.de/g/leanprover-community/nng4)。"
+"本游戏不要求事先了解形式化方法、自动机或 CSlib。理解基本 Lean 策略会有帮助，如 §0、§1、§2、§3，以及基本的归纳法。如果你还不熟悉，可先玩[自然数游戏](https://adam.math.hhu.de/g/leanprover-community/nng4)。"
 
 #. §0: `·`
 #: Game.lean:35

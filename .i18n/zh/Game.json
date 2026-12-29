@@ -24,31 +24,31 @@
  "§0 turns the reversed list into a concatenation, §1\nsplits the sum over it, and §2 handles the reversed tail:\n§3.":
  "§0 把反转后的列表变成一次拼接，§1 把和拆到拼接的两部分上，§2 处理反转后的尾部：§3。",
  "§0 turns a hypothesis §1 into §2. It also works for\nimplications: if §3, then §4 turns §5 into §6.":
- "§0 把假设 §1 变成 §2。它也适用于蕴涵：如果有 §3，那么 §4 会把 §5 变成 §6。",
+ "§0 把假设 §1 变成 §2。它也适用于带前提的假设：如果有 §3，那么 §4 会把 §5 变成 §6。",
  "§0 tells you what §1 is, and then the lengths match.":
  "§0 会告诉你 §1 是什么，然后长度就一致了。",
  "§0 takes one transition on §1 and leaves you running the rest of\nthe word from the new state — which is exactly where the induction hypothesis §2\napplies.":
  "§0 在 §1 上走一个转移，剩下的字符串则从新状态开始读，而这正是归纳假设 §2 适用之处。",
  "§0 takes a hypothesis apart according to a pattern: §1 splits a\nconjunction or an existential, and §2 splits a disjunction into two goals. §3 in a\npattern position substitutes an equation instead of naming it.":
- "§0 按一个模式把假设拆开：§1 拆开合取或存在量词，\n而 §2 把析取拆成两个目标。模式里的 §3 会把一个等式代入，\n而不是给它起名字。",
+ "§0 按一个模式把假设拆开：§1 拆开合取或存在命题，§2 把析取拆成两个目标。在模式中写 §3，会把等式代入，而不是给它命名。",
  "§0 supplies the witness §1 for a goal §2 and then tries to discharge what\nremains. §3 supplies several witnesses at once.":
- "§0 为目标 §2 提供见证 §1，并尝试解决剩下的部分。\n§3 可以一次提供多个见证。",
+ "§0 为目标 §2 提供实例 §1，然后尝试完成剩下的部分。§3 可以一次提供多个实例。",
  "§0 stays in front and §1 is inserted into the tail. §2,\nthen put §3 on the front of the induction hypothesis and swap the first two elements:\n§4.":
  "§0 留在最前面，§1 被插入尾部。先用 §2，然后在归纳假设的两边前面加上 §3，再交换前两个元素：§4。",
  "§0 stays at the front and §1 is inserted into the tail, so the induction\nhypothesis §2 describes the tail. §3 gets you to a goal that is\npure propositional rearrangement, which §4 finishes.":
  "§0 留在最前面，§1 被插入尾部，所以归纳假设 §2 描述的是尾部。§3 会得到一个只需重新排列命题的目标，由 §4 完成。",
  "§0 splits the proof into the case where §1 holds and the case where it does\nnot, naming the assumption §2 in each. Prefer it to §3 when you want the condition under\na name you choose, which is usually when the condition is what the proof turns on.":
- "§0 把证明拆成 §1 成立与不成立两种情形，并在每种情形里\n把该假设命名为 §2。当你希望条件带上一个自己选的名字时——通常也就是\n条件正是证明的关键时——优先用它而不是 §3。",
+ "§0 把证明分成 §1 成立和不成立两种情形，并在每种情形中把这个假设命名为 §2。如果你想给条件起一个自己选的名字，就优先用它而不是 §3；通常这时条件正是证明的关键。",
  "§0 splits the proof into one case per constructor of §1. Each case can be\nfocused with a bullet §2, in constructor order, or by name with §3.\n\nFor taking apart a hypothesis rather than a value, see §4 and §5.":
  "§0 按 §1 的构造子把证明拆成若干情形，每个构造子一个。每种情形都可以按构造子的顺序用聚焦点 §2 单独处理，也可以用 §3 按名字处理。\n\n要拆开的如果是一个假设而不是一个值，见 §4 和 §5。",
  "§0 splits a goal containing §1 into one goal per branch, adding the\ncondition (or its negation) as a hypothesis in each. Pair it with §2 when the branches\ndiffer only arithmetically.":
- "§0 把含有 §1 的目标拆成每个分支一个目标，并在每个目标里\n把条件（或它的否定）作为假设加进来。当各分支只在算术上不同时，把它和 §2\n搭配使用。",
+ "§0 把含有 §1 的目标拆成每个分支一个目标，并在每个目标中把条件（或它的否定）作为假设加进来。各分支只在算术上不同时，把它和 §2 搭配使用。",
  "§0 simplifies the goal using the library's simplification lemmas. §1 additionally\nunfolds the definition §2 or uses the extra lemma §3, and §4 simplifies a hypothesis.\n§5 restricts it to exactly the lemmas you list, which is how you unfold one step\nwithout the rest of the simp set rearranging the goal.\n\nSee also §6 and §7.":
- "§0 用库里的化简引理化简目标。§1 还会\n展开定义 §2 或用上额外的引理 §3，而 §4 化简的是假设。\n§5 把它限制在你列出的那些引理上，这正是只展开一步、\n又不让 simp 集合把目标重排的办法。\n\n另见 §6 与 §7。",
+ "§0 用库中的化简引理化简目标。§1 还会展开定义 §2 或使用额外的引理 §3，§4 化简的是假设。§5 只使用你列出的引理，这样就能只展开一步，而不让其余的化简引理重新排列目标。\n\n另见 §6 和 §7。",
  "§0 simplifies every hypothesis and the goal together, using each to simplify the\nothers. Reach for it when a case split has left several concrete facts lying around and you\nwant them combined; reach for plain §1 when you know which one matters.":
- "§0 把每个假设和目标一起化简，并用它们互相化简。\n当一次分情形在周围留下好几条具体事实、而你想把它们合起来用时，就找它；\n当你知道关键是哪一条时，找普通的 §1。",
+ "§0 把所有假设和目标放在一起化简，并用每一条去化简其他各条。分类讨论之后留下了好几条具体事实、而你想整合它们时，就用它；如果你知道关键是哪一条，就用普通的 §1。",
  "§0 simplifies both the term §1 and the goal, then closes the goal with the\nresult. §2 additionally unfolds §3. It is the way to land on an induction\nhypothesis that is almost, but not syntactically, the goal.":
- "§0 把项 §1 和目标都化简，然后用化简结果关掉目标。\n§2 还会额外展开 §3。当归纳假设几乎、但不是字面上就是目标时，\n正是用它落上去。",
+ "§0 把项 §1 和目标都化简，然后用化简结果完成目标。§2 还会展开 §3。当归纳假设几乎就是目标、只是字面上不同时，可用它收尾。",
  "§0 says §1 is preserved by *one* transition: whenever §2 holds before a step, it\nholds after it. This is the only thing you ever have to check by hand.":
  "§0 表示 §1 在一次转移之后仍然成立：只要 §2 在某一步之前成立，这一步之后它也成立。这是你唯一需要手工检查的部分。",
  "§0 says §1 is preserved by *entire executions* of any length. §2 implies it,\nwhich is the point of §3.":
@@ -56,11 +56,11 @@
  "§0 says §1 is a simulation: whenever §2 and §3\ntakes a §4-step to §5, the state §6 can answer with a §7-step to some §8 with\n§9 again.\n\nThe direction matters. A simulation says the *second* system can match the first, so it bounds\nthe first system's behavior by the second's.":
  "§0 表示 §1 是一个模拟：只要 §2 成立，且 §3 经一步 §4 到达 §5，状态 §6 就能用一步 §7 来匹配，到达某个 §8，并且 §9 再次成立。\n\n方向很重要。模拟说的是第二个系统能跟上第一个，所以它用第二个系统的行为限制了第一个系统的行为。",
  "§0 says §1 is a permutation of §2: same elements, same multiplicities, possibly\ndifferent order. A sorting function must return a permutation of its input — otherwise\nreturning §3 would be \"sorted\".":
- "§0 表示 §1 是 §2 的一个排列：元素相同、重数相同，次序可以不同。\n排序函数必须返回输入的一个排列——否则直接返回 §3 也算“排好序”了。",
+ "§0 表示 §1 是 §2 的一个排列：元素相同，每个元素出现的次数也相同，只是顺序可能不同。排序函数必须返回输入的一个排列，否则直接返回 §3 也算“排好序”了。",
  "§0 says §1 holds for every pair of elements with §2 occurring before\n§3 in §4. With §5 it is exactly \"§6 is sorted\".":
- "§0 表示对 §4 中每一对元素，只要 §2 排在 §3 之前，§1 就成立。\n取 §5 时，它恰好就是“§6 已排好序”。",
+ "§0 表示：在 §4 中，只要 §2 排在 §3 之前，§1 就成立。取 §5 时，它恰好表示“§6 排好序”。",
  "§0 says there is a finite execution from §1 to §2 performing exactly the\nsequence of labels §3. It is built from two rules: an empty execution stays put, and one\ntransition followed by an execution is an execution.":
- "§0 表示存在一条从 §1 到 §2 的有限执行，所走的标号序列恰为 §3。\n它由两条规则搭成：空执行原地不动；一次转移接上一条执行仍是一条执行。",
+ "§0 表示存在一段从 §1 到 §2 的有限执行，所走的标号序列恰好是 §3。它由两条规则构成：空执行停在原地；一次转移后面接一段执行，仍然是一段执行。",
  "§0 says the two states offer an observer exactly the same\nwords. Bisimilarity implies it; it does not imply bisimilarity, because a trace set forgets\n*when* a choice was made.":
  "§0 说这两个状态向观察者提供的序列完全相同。由双模拟等价可以推出它，但由它推不出双模拟等价，因为迹集合丢掉了选择是在什么时候做出的。",
  "§0 says that §1 is one of §2 and §3, **and** is at least as large as both.\nUnlike §4 it pins its implementation down completely: every function satisfying\nit is §5.":
@@ -82,21 +82,21 @@
  "§0 runs §1 on every open goal, and fails if it fails on any of them.\n§2 does the same for the goals that §3 produces.":
  "§0 对每个未完成的目标运行 §1，只要对其中任何一个失败，它就失败。§2 对 §3 产生的目标做同样的事。",
  "§0 runs the automaton §1 from state §2 over the whole word §3, returning the\nstate it ends in. It is CSlib's *extended* transition function, defined as\n§4, so §5 and reading §6 takes one transition and\ncontinues.":
- "§0 让自动机 §1 从状态 §2 出发读完整个字符串 §3，返回它停在的状态。\n这是 CSlib 的*扩展*转移函数，定义为 §4，因此 §5，\n而读入 §6 则是进行一次转移再继续。",
+ "§0 让自动机 §1 从状态 §2 出发读完整个字符串 §3，返回它停在的状态。这是 CSlib 的“扩展”转移函数，定义为 §4，因此 §5，而读入 §6 则是进行一次转移再继续。",
  "§0 rewrites with §1 and then closes the goal with a hypothesis from the context. It is\na rewrite and an assumption lookup in one step, and it is the usual way to finish once a\nrewrite has made the goal match something you already have.":
- "§0 先用 §1 改写，再用上下文里的某个假设关掉目标。它把一次改写\n和一次假设查找合成一步，也是改写之后目标恰好对上你已有的东西时惯常的收尾方式。",
+ "§0 先用 §1 改写，再用上下文中的某个假设完成目标。它把一次改写和一次查找假设合成一步；改写之后目标恰好与已有的某个假设一致时，通常就用它收尾。",
  "§0 rewrites the goal using the equation §1, left to right. §2 rewrites right to\nleft, and §3 rewrites in a hypothesis instead of the goal.\n\nSee also §4, which rewrites and then closes the goal with an assumption.":
- "§0 用等式 §1 从左往右改写目标。§2 从右往左\n改写，而 §3 改写的是某个假设而不是目标。\n\n另见 §4，它先改写、再用上下文里的假设关掉目标。",
+ "§0 用等式 §1 从左到右改写目标。§2 从右到左改写，§3 改写的是假设而不是目标。\n\n另见 §4，它先改写，再用上下文中的假设完成目标。",
  "§0 rewrites only the §1-th occurrence of the left-hand side of §2, counting from\n§3. Use it when §4 would rewrite more than you want.":
  "§0 只改写 §2 左边的表达式第 §1 次出现的地方，从 §3 开始计数。当 §4 会改写得比你想要的更多时，就用它。",
  "§0 rewrites both sides and lands on the\ninduction hypothesis.":
  "§0 会改写两边，得到的正是归纳假设。",
  "§0 restates the current goal as §1, which must be definitionally equal to it. It is\nuseful to make an unfolding step visible, or to tell Lean how you want to read the goal.":
- "§0 把当前目标重述为 §1，二者必须定义相等。当你想让某一步展开显形，\n或想告诉 Lean 你打算如何理解这个目标时，它很有用。",
+ "§0 把当前目标重述为 §1，两者必须按定义相等。它可让某步展开可见，或者告诉 Lean 你想怎样理解这个目标。",
  "§0 requires one relation to answer challenges from **both**\nsystems: every step of either side is matched by a step of the other on the same label,\nlanding in related states. It is strictly stronger than a simulation each way by two unrelated\nrelations.":
  "§0 要求同一个关系应对**两边**系统的挑战：任何一边的每一步，都由另一边同一标号的一步来匹配，并到达相关的状态。它严格强于用两个互不相关的关系分别在两个方向上模拟。",
  "§0 replaces §1 by its definition. Useful when a contract is stated about a defined\nfunction and the proof needs to see the branches inside it.":
- "§0 把 §1 替换成它的定义。当契约是关于一个已定义函数的陈述，\n而证明需要看到它内部的分支时，这很有用。",
+ "§0 把 §1 替换成它的定义。证明需要看到契约所描述函数的内部分支时，就用它展开。",
  "§0 replaces the pair by its components, so the goal becomes a statement\nabout §1 and §2.":
  "§0 把序对换成它的两个分量，于是目标变成关于 §1 和 §2 的命题。",
  "§0 replaces the goal with §1, which must be equal to it by definition, and\n§2 does the same for a hypothesis. It is §3 for hypotheses as well as goals.":
@@ -108,8 +108,8 @@
  "§0 relates both §1 and §2 to §3, because the step between them is invisible. It\nis a weak bisimulation, not a bisimulation.":
  "§0 把 §1 和 §2 都与 §3 关联，因为它们之间的那一步看不见。它是弱双模拟，而不是双模拟。",
  "§0 reduces the goal to the hypotheses of §1. If §2 and the goal is §3, what\nremains is §4. Use it to work backwards from the goal towards what you already know.":
- "§0 把目标归约为 §1 的前提。若 §2 而目标是 §3，剩下的\n就是 §4。当你想从目标倒推回已知事实时用它。",
- "§0 reads the §1-th element of §2, returning §3 when the index is out of\nrange — the behaviour of a language without bounds checks, modelled as a total Lean function\nwith a documented default.":
+ "§0 把目标转为 §1 的前提。若 §2，且目标是 §3，那么剩下要证的就是 §4。想从目标倒推回已知事实时，就用它。",
+ "§0 reads the §1-th element of §2, returning §3 when the index is out of\nrange — the behavior of a language without bounds checks, modelled as a total Lean function\nwith a documented default.":
  "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3。这是没有边界检查的语言的行为，这里把它建模成一个处处有定义、默认值有明确说明的 Lean 函数。",
  "§0 reads the §1-th element of §2 and returns §3 when the index is out\nof range, so that a caller cannot mistake a failure for data.":
  "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3，这样调用者就不会把失败误当成数据。",
@@ -118,17 +118,17 @@
  "§0 proves the goal by contradiction: it assumes that the goal is false, as §1, and\nleaves §2 to prove.":
  "§0 用反证法证明目标：它假设目标不成立，记为 §1，剩下要证明的是 §2。",
  "§0 proves identities that hold in any commutative ring — expanding products, collecting\nterms, rearranging sums. Use it for the algebraic step §1 cannot do, such as expanding\n§2.":
- "§0 证明在任意交换环中都成立的恒等式——展开乘积、合并同类项、\n重排求和。当 §1 做不了某个代数步骤时用它，例如展开\n§2。",
+ "§0 证明在任意交换环中都成立的恒等式，例如展开乘积、合并同类项、重排求和。§1 做不了的代数步骤，例如展开 §2，就用它。",
  "§0 proves an equation or an inequality as a chain of steps, each with its own proof:\n\n§1\n\nEach §2 stands for the right-hand side of the step before, and the chain proves §3.":
  "§0 把一个等式或不等式写成一串步骤来证明，每一步都有自己的证明：\n\n§1\n\n每个 §2 代表上一步的右边，整条链证明的是 §3。",
  "§0 proves an auxiliary fact §1 and adds it to the context as §2. This is\nhow you build a proof out of lemmas you establish along the way.":
- "§0 证明辅助事实 §1，并以 §2 的名字加入上下文。\n你就是这样用沿途建立的引理构建证明的。",
+ "§0 证明辅助事实 §1，并以 §2 的名字加入上下文。你就是这样用沿途建立的引理构建证明的。",
  "§0 proves a goal whose truth Lean can compute outright: a statement about concrete\nvalues, built from decidable predicates. It is how you check a worked example — and its limit\nis the reason the rest of the game exists, since no computation settles a statement about\ninfinitely many inputs.":
- "§0 直接通过计算证明目标：目标是关于具体\n值的陈述，由可判定谓词构成。检验一个已算好的例子就用它——而它的局限\n正是这个游戏余下部分存在的理由，因为没有任何计算能了结一个关于\n无穷多输入的陈述。",
+ "§0 通过直接计算来证明目标：目标必须是关于具体值、由可判定的谓词构成的命题。检验一个具体的例子时就用它。而它的局限正是这个游戏其余部分存在的原因：任何计算都无法解决关于无穷多个输入的命题。",
  "§0 proves a goal that follows linearly from the hypotheses: by adding them up,\nmultiplied by constants. On §1 and §2, §3 does the same and also understands\nsubtraction on §4, which stops at §5. See §6 for goals with products.":
  "§0 证明可以由假设线性推出的目标，也就是把假设乘以常数后相加得到的目标。在 §1 和 §2 上，§3 能做同样的事，而且还理解 §4 上的减法：它减到 §5 就不再往下减。含乘积的目标见 §6。",
  "§0 proves a goal by structural induction. Write\n§1 to put §2 back under the induction hypothesis — essential when\nthe statement must hold for *every* starting state, not just the one you began with.":
- "§0 用结构归纳法证明目标。写成\n§1 可以把 §2 重新置于归纳假设之下——当命题必须对*每一个*\n起始状态成立、而不只是对你出发的那一个成立时，这一步必不可少。",
+ "§0 用结构归纳法证明目标。写成 §1，归纳假设就会对任意的 §2 成立。当命题必须对每一个起始状态成立、而不只是对开始时那一个成立时，这一步必不可少。",
  "§0 performs §1: the output, with no preparation.": "§0 执行 §1：直接输出，不做任何准备。",
  "§0 performs §1: internal preparation, then the visible output.":
  "§0 执行 §1：先做内部准备，再给出可见的输出。",
@@ -139,7 +139,7 @@
  "§0 names the most recent inaccessible variables, the ones shown with a §1 such as\n§2, in order. Use it when a tactic like §3 has introduced variables you cannot refer to\notherwise.":
  "§0 按顺序给最近引入的不可访问变量命名，也就是显示时带有 §1 的变量，例如 §2。当 §3 之类的策略引入了你无法直接引用的变量时，就用它。",
  "§0 moves the assumption of an implication, or the bound variable of a §1, into the\ncontext under the name §2. Use it whenever the goal starts with §3 or §4.":
- "§0 把蕴涵的前提，或 §1 所绑定的变量，以名字 §2 移入\n上下文。只要目标以 §3 或 §4 开头，就可以用它。",
+ "§0 把目标的前提，或者 §1 约束的变量，以 §2 为名移入上下文。只要目标以 §3 或 §4 开头，就可以用它。",
  "§0 moves negations inwards: §1 becomes §2, and §3 becomes\n§4. §5 works on a hypothesis. Older versions of Mathlib call it\n§6.":
  "§0 把否定向内推：§1 变成 §2，§3 变成 §4。§5 作用于一个假设。旧版本的 Mathlib 中，它叫作 §6。",
  "§0 marks one label §1 as internal — a step the system really takes that an\nobserver cannot detect. Weak bisimilarity is bisimilarity that ignores such steps.":
@@ -154,19 +154,19 @@
  "§0 is §1: insertion sort instrumented with the cost\nmodel. §2 is the sorted list, §3 the comparison count.":
  "§0 就是 §1：按开销模型加入计数的插入排序。§2 是排好序的列表，§3 是比较次数。",
  "§0 is §1 written the other way round, and reads better when you are\nnaming the parts of a fact you just proved. §2 names one component and\nsubstitutes the other.":
- "§0 就是反过来写的 §1，当你要给刚证出来的事实的各部分命名时读起来更顺。\n§2 给一个分量起名字，并把另一个代入。",
+ "§0 就是反过来写的 §1，在给刚证明的事实的各部分命名时读起来更顺。§2 给一个分量命名，并把另一个代入。",
  "§0 is §1 with holes: write §2 wherever you want to leave a subgoal open.\n§3 is the usual way to split a goal §4 while supplying structure at once.":
- "§0 是带洞的 §1：在你想留下子目标的地方写 §2。\n要拆分目标 §4 并同时给出结构，惯用写法是 §3。",
+ "§0 是带空位的 §1：在想留下子目标的地方写 §2。要拆分目标 §4 并同时给出结构，通常写 §3。",
  "§0 is §1 with an §2 pattern: it introduces a hypothesis and takes it apart\nin one step. §3 is how you assume an existential and immediately name its\nwitness and its property — which is what proving a negation usually starts with.":
- "§0 是带 §2 模式的 §1：它把一个假设引入进来，并在同一步里拆开。\n§3 正是你假设一个存在陈述并立刻给出它的见证和性质的写法——\n而证明一个否定通常就从这里开始。",
+ "§0 是带 §2 模式的 §1：它引入一个假设，并在同一步中把它拆开。假设一个存在命题并立即给它的实例和性质命名，就写 §3；证明一个否定命题通常就从这一步开始。",
  "§0 is §1 that also multiplies hypotheses together, so it can prove some goals\nwith products, such as §2 from §3 and §4.":
  "§0 就是会把假设两两相乘的 §1，因此能证明一些含乘积的目标，例如由 §3 和 §4 推出 §2。",
  "§0 is what the algorithm computes. §1 is what it cost.\n\nInsertion sort's cost depends on the input, not only its size. On an already-sorted list every\ninsertion stops at the first comparison, so sorting §2 elements costs §3. On a\nreverse-sorted list every insertion walks the whole prefix, so the cost grows quadratically.\n\nBoth lists below have four elements. Show that the second costs strictly more than the first.\n\nThis is the observation that makes a cost model worth having: it distinguishes inputs that an\n§4 statement about the worst case does not.":
  "§0 是算法计算出的结果，§1 是它的开销。\n\n插入排序的开销取决于输入本身，而不只是输入的长度。在已经排好序的列表上，每次插入在第一次比较时就停下，所以对 §2 个元素排序花费 §3。在逆序的列表上，每次插入都要走过整个已排好的前缀，所以开销按平方增长。\n\n下面两个列表都有四个元素。证明第二个的开销严格大于第一个。\n\n正是这一点让开销模型有价值：它能区分开那些只讲最坏情形的 §4 结论区分不开的输入。",
  "§0 is the sum of a list of natural numbers, defined by recursion from the front.":
- "§0 是一个自然数列表的和，从表头开始递归定义。",
+ "§0 是一个自然数列表的和，从首元素开始递归定义。",
  "§0 is the step insertion sort repeats: walk along §1 from the front,\ncomparing §2 with each element using the monadic comparison §3, and put §4 in front of the\nfirst element it does not exceed. It stops comparing as soon as it has found the place.":
- "§0 是插入排序反复执行的那一步：沿着 §1 从前往后，用 单子中的比较 §3 把 §2 与每个元素比较，并把 §4 放在第一个不小于它的元素前面。一找到位置就停止比较。",
+ "§0 是插入排序反复执行的那一步：沿着 §1 从前往后，用单子中的比较 §3 把 §2 与每个元素比较，并把 §4 放在第一个不小于它的元素前面。一找到位置就停止比较。",
  "§0 is the set of operation sequences the stack implementation can perform from\nstack §1.":
  "§0 是栈的实现从栈 §1 出发能执行的操作序列构成的集合。",
  "§0 is the set of operation sequences the counter specification permits from\ncount §1.":
@@ -180,11 +180,11 @@
  "§0 is the reverse of §1: it moves §2 from the context back into the goal. Doing\nthis before §3 makes the induction hypothesis hold for every value of §4, which is\nwhat §5 does in one step.":
  "§0 是 §1 的逆操作：它把 §2 从上下文移回目标中。在 §3 之前这样做，归纳假设就会对 §4 的每个取值都成立，这正是 §5 一步完成的事。",
  "§0 is the recognition condition. For a §1 it\nunfolds to §2: run the machine over the word and ask whether it\nfinished in an accepting state. The set of accepted words is the machine's *language*.":
- "§0 是识别条件。对 §1 而言它\n展开为 §2：让机器读完这个字符串，再问它是否\n停在接受状态。被接受的字符串的集合就是这台机器的*语言*。",
+ "§0 是识别条件。对 §1 来说，它展开为 §2：让机器读完这个字符串，再看它是否停在接受状态。被接受的字符串构成的集合，就是这台机器的**语言**。",
  "§0 is the pair §1. It exists so that one contract can talk about the\nquotient and the remainder together, which is the only way either of them is characterised.":
  "§0 是序对 §1。它的作用是让一个契约能同时描述商和余数，因为只有这样才能刻画它们。",
  "§0 is the larger of §1 and §2. World 2 asks what it takes to characterise it: being\nan upper bound of both is necessary, but — as you will show — not sufficient.":
- "§0 是 §1 与 §2 中较大的那个。第 2 世界要问的是：刻画它需要什么？\n“同时是二者的上界”是必要的，但——正如你将证明的——并不充分。",
+ "§0 是 §1 和 §2 中较大的那个。世界 2 要问的是，怎样才能刻画它：同时是两者的上界是必要的，但正如你将证明的，并不充分。",
  "§0 is the cost-tracking monad: a value §1 paired with an\naccumulated cost §2. Binding two computations adds their costs.\n\nThe costs are *annotations in a declared cost model*, not measured runtime.":
  "§0 是记录开销的单子：值 §1 配上累计开销 §2。把两个计算接起来，开销就相加。\n\n这些开销是声明出来的开销模型中的标注，不是实际测量的运行时间。",
  "§0 is the *saturated* transition relation: a §1-step with any amount\nof internal work allowed before and after, and §2 itself answerable by standing still.":
@@ -200,19 +200,19 @@
  "§0 是直接写出的插入排序：先对尾部排序，再把首元素插入结果。",
  "§0 is concretely unsorted, so §1.": "§0 是一个具体的、没有排好序的列表，所以用 §1。",
  "§0 is an ordinary recursive Lean function returning §1 exactly when the word\n§2 contains an odd number of §3s. It is the *specification* against which the parity\nautomaton is checked.":
- "§0 是一个普通的递归 Lean 函数：当字符串 §2 中 §3 的个数为奇数时返回 §1。\n它就是用来检验奇偶自动机的*规约*。",
+ "§0 是一个普通的递归 Lean 函数：当字符串 §2 中 §3 的个数为奇数时，返回 §1。它就是检验奇偶自动机的“规约”。",
  "§0 is about every starting state. The claim you actually wanted is about one of\nthem: the machine, started where machines start, computes the parity of its input.\n\n§1\n\nThat generality was forced on you by the induction. Now you get it back as a convenience: a\ntheorem proved for all §2 can be *used* at whichever §3 you like, and §4 is\n§5.\n\nSo rewrite with §6, and finish by computing §7.":
  "§0 涵盖所有起始状态。你真正想要的论断只关于其中一个：机器从它该出发的地方出发，算出的就是输入的奇偶性。\n\n§1\n\n这份一般性源自归纳法的限制。现在它反而成了便利：一个对所有 §2 都证明过的定理适用于任何 §3，而 §4 就是 §5。\n\n故用 §6 改写，再计算 §7 即可。",
  "§0 is a §1, so there are only two possibilities. Split them with §2,\nand each goal becomes a concrete computation that §3 closes.\n\nWrite §4 to do both at once.":
  "§0 是 §1，所以只有两种可能。用 §2 把它们分开，每个目标就变成一个具体的计算，由 §3 完成。\n\n写 §4 可以一次处理两个目标。",
  "§0 is a §1 together with a set §2 of accepting\nstates — the textbook deterministic finite automaton. It turns a machine that *computes* a\nfinal state into one that *recognises* a set of words.":
- "§0 是 §1 加上一个接受状态集 §2——\n也就是教科书里的确定性有限自动机。它把一台*计算*终止状态的机器，\n变成一台*识别*一组字符串的机器。",
+ "§0 是 §1 加上一个接受状态集合 §2，也就是教科书中的确定性有限自动机。它把一台“计算”最终状态的机器，变成一台“识别”一组字符串的机器。",
  "§0 is a transition system over a room's occupancy, with a capacity of ten. It exists to\nshow that §1 applies unchanged to a system it was not written for.":
  "§0 是以房间人数为状态的转移系统，容量为十。它用来说明 §1 可以原样用在一个并非为它而写的系统上。",
  "§0 is a transition system over a pair of bucket contents. Nothing in its transition\nrelation mentions the total, so conservation of the total is something to be proved — and it\nis the strengthening that makes the bound on one bucket inductive.":
- "§0 是以两个桶中筹码数构成的序对为状态的转移系统。它的转移关系没有提到总数，所以总数守恒是需要证明的事实，而这正是让单个桶的上界具有归纳性的加强。",
+ "§0 是以两个桶中筹码数构成的序对为状态的转移系统。它的转移关系没有提到总数，所以总数守恒需要证明，而这正是让单个桶的上界具有归纳性的加强。",
  "§0 is a labelled transition system: a relation\n§1. Unlike an automaton it may offer several transitions for\nthe same label, or none, which is what makes it the right model for a program whose steps can\nbe blocked or can choose.":
- "§0 是带标号转移系统：一个关系 §1。\n与自动机不同，它对同一个标号可以给出多条转移，也可以一条都没有；\n正因如此，它才是那些步骤可能被阻塞、或可能有所选择的程序的合适模型。",
+ "§0 是标号转移系统：一个关系 §1。与自动机不同，它对同一个标号可以有多个转移，也可以一个都没有。正因如此，它适合用来为步骤可能被阻塞、也可能有选择的程序建模。",
  "§0 is a deterministic automaton: a transition function\n§1 together with a distinguished §2.\n\nIt is CSlib's model of a machine whose next state is *determined* by the current state and the\nsymbol it reads — the operational picture of a program with no choices in it.":
  "§0 是确定性自动机：一个转移函数\n§1，外加一个特别指定的 §2。\n\n这是 CSlib 对这样一类机器的建模：它的下一个状态由当前状态和读入的符号*唯一确定*——\n也就是代表一个没有任何选择的程序。",
  "§0 is CSlib's insertion sort over an arbitrary monad, with §1 the\n(monadic) comparison. Instantiating it at §2 recovers Mathlib's §3;\ninstantiating it at §4 gives a version that counts comparisons.":
@@ -232,31 +232,31 @@
  "§0 exposes one recursive call followed by one\ninsertion, and §1 shows that their costs\nadd.":
  "§0 展开出一次递归调用，后面接一次插入；§1 表明它们的开销相加。",
  "§0 evaluates and proves numeric goals, including ones beyond the linear arithmetic\n§1 handles. Use it to discharge a concrete computation that a counterexample depends on.":
- "§0 对数值目标求值并证明，包括超出 §1 所处理的线性算术的那些。\n用它来了结一个反例所依赖的具体计算。",
- "§0 eliminates a variable using an equation §1 (or §2), replacing §3\neverywhere. Use it after inverting a transition to learn what the next state is.":
- "§0 借助等式 §1（或 §2）消去一个变量，把 §3 处处替换掉。\n在反演一次转移、搞清下一个状态是什么之后，可以用它。",
+ "§0 计算并证明数值目标，包括超出 §1 所能处理的线性算术的目标。反例依赖某个具体计算时，可用它来完成计算。",
+ "§0 eliminates a variable using an equation §1 (or §2), replacing §3\neverywhere. Use it after taking apart a transition hypothesis, to learn what the next state is.":
+ "§0 借助等式 §1（或 §2）消去一个变量，替换各处的 §3。拆开一个关于转移的假设之后，可以用它得到下一个状态。",
  "§0 discharges goals about linear arithmetic over §1 and §2, including §3, §4, §5,\n§6 and numerals. It is meant for routine arithmetic side conditions, and it knows that\nsubtraction on §7 truncates.\n\nFor numeric goals beyond linear arithmetic see §8; for a goal Lean can simply compute,\nsee §9.":
- "§0 处理关于 §1 与 §2 上线性算术的目标，包括 §3、§4、§5、\n§6 以及数字字面量。它是为例行的算术条件准备的，而且它知道\n§7 上的减法是截断的。\n\n超出线性算术的数值目标见 §8；Lean 能直接算出来的目标，\n见 §9。",
+ "§0 处理关于 §1 与 §2 上线性算术的目标，包括 §3、§4、§5、§6 以及数字字面量。它是为例行的算术条件准备的，而且它知道 §7 上的减法是截断的。\n\n超出线性算术的数值目标见 §8；Lean 能直接算出来的目标，见 §9。",
  "§0 counts the §1s in §2, the way an ordinary program with a counter\nvariable would. The parity automaton is an *abstraction* of it: it keeps only the parity of\nthis count, which is all the answer depends on.":
- "§0 数出 §2 中 §1 的个数，就像一个带计数器变量的\n普通程序那样。奇偶自动机是它的*抽象*：只保留这个计数的奇偶性，\n而答案所依赖的也只有这一点。",
+ "§0 数出 §2 中 §1 的个数，就像一个带计数变量的普通程序那样。奇偶自动机是它的“抽象”：只保留这个计数的奇偶性，而答案也只取决于这一点。",
  "§0 compares two numbers and charges one tick. It fixes World 4's cost model: a\ncomparison costs §1, everything else is free.":
  "§0 比较两个数，并记一次开销。它确定了世界 4 的开销模型：一次比较计 §1，其余都不计。",
  "§0 commits to a continuation as part of the §1. It offers an observer the same\nwords as §2 and is nevertheless not interchangeable with it.":
  "§0 在做 §1 的同时就选定了后续。它向观察者提供的序列与 §2 完全相同，却仍然不能与它互换。",
  "§0 closes the goal with the term §1. It is the most direct way to finish a proof once\nyou know which theorem applies.":
- "§0 用项 §1 直接闭合目标。一旦你知道该用哪条定理，这是最直接的收尾方式。",
+ "§0 用项 §1 完成目标。知道该用哪条定理之后，这是收尾最直接的方式。",
  "§0 closes the goal when the hypotheses contradict each other in an obvious way:\n§1, both §2 and §3, or an equation between different constructors such as\n§4.":
- "当假设之间存在明显的矛盾时，§0 会关闭目标。明显的矛盾包括：§1；同时有 §2 和 §3；或者不同构造子之间的等式，例如 §4。",
+ "当假设之间有明显的矛盾时，§0 会完成目标。明显的矛盾包括：§1；同时有 §2 和 §3；或者不同构造子之间的等式，例如 §4。",
  "§0 closes goals that are true by propositional logic alone — rearrangements of §1, §2,\n§3 and §4 over facts already in the context. It is for the bookkeeping at the end of a\n§5, not for the mathematics.":
- "§0 只靠命题逻辑就能关掉目标——把上下文中已有的事实按 §1、§2、\n§3、§4 重新排布。它用于 §5 收尾后的那点杂务，\n而不是用于数学本身。",
+ "§0 完成只靠命题逻辑就成立的目标，也就是用 §1、§2、§3 和 §4 重新组合上下文中已有的事实。它用于 §5 之后的收尾整理，而非数学本身。",
  "§0 closes a goal §1 when both sides compute to the same value.":
- "当等式两边计算结果相同时，§0 闭合目标 §1。",
+ "当两边计算结果相同时，§0 完成目标 §1。",
  "§0 closes a goal that holds by definition, in particular §1. It is what proves that\na concrete transition of a small system really is a transition, when the transition relation\nwas defined by a §2 returning §3.":
- "§0 关掉按定义即成立的目标，特别是 §1。当转移关系是用一个返回 §3 的\n§2 定义的时候，小系统的一个具体转移确实是转移，正是由它来证明。",
+ "§0 完成按定义就成立的目标，特别是 §1。当转移关系是用返回 §3 的 §2 定义时，要证明小系统的某个具体转移确实是转移，就用它。",
  "§0 closes a goal by combining case splits, reasoning with equations and arithmetic.\n§1 also lets it unfold §2 or use the theorem §3. It either closes the goal or fails,\nand never leaves a changed goal behind.":
- "§0 综合运用分情形讨论、等式推理和算术来关闭目标。§1 还允许它展开 §2 或使用定理 §3。它要么关闭目标，要么失败，不会留下一个改变过的目标。",
+ "§0 综合运用分类讨论、等式推理和算术来完成目标。§1 还允许它展开 §2 或使用定理 §3。它要么完成目标，要么失败，不会留下一个改动过的目标。",
  "§0 chooses the second disjunct of a goal §1, leaving §2. See also §3.":
- "§0 选择目标 §1 的第二个析取支，留下 §2。另见 §3。",
+ "§0 选择证明目标 §1 的右边，留下 §2。另见 §3。",
  "§0 changes the goal to §1. Use it in a case that cannot happen, and then derive a\ncontradiction from the hypotheses.":
  "§0 把目标变成 §1。在不可能发生的情形中使用它，然后从假设中推出矛盾。",
  "§0 carries the assumption §1. It is fair to ask whether that assumption is\ndoing anything, or whether it is there out of habit.\n\nThe way to find out is to try to do without it. If the postcondition held regardless, the\nprecondition would be removable. Show instead that it is **not**: find values of §2, §3\nand §4 for which the conclusion of §5 is false.\n\nThink about what §6 does when the range is empty — when §7. The first branch fires\non §8 and returns §9, which is above §10. So §11, §12, §13 should do it.\n\nAs in World 1, an existence claim is settled by producing the thing, and then checking it.":
@@ -268,30 +268,30 @@
  "§0 applies to any starting state, so it applies to this one.\n§1 rewrites the left-hand side.":
  "§0 对任何起始状态都适用，所以对这一个也适用。§1 会改写左边。",
  "§0 applies the single constructor of the goal. For §1 it produces the two\ngoals §2 and §3.":
- "§0 应用目标唯一的构造子。对 §1 它会产生\n§2 和 §3 两个目标。",
+ "§0 应用目标唯一的构造子。对于 §1，它会产生 §2 和 §3 两个目标。",
  "§0 and §1 choose which side of a goal §2 you intend to prove. §3 leaves §4;\n§5 leaves §6.":
- "§0 与 §1 用来选择你打算证明目标 §2 的哪一侧。§3 留下 §4；\n§5 留下 §6。",
+ "§0 和 §1 用来选择要证明目标 §2 的哪一边。§3 留下 §4；§5 留下 §6。",
  "§0 adds §1 under the name §2 and removes the old §3, so only the new version\nstays in the context. §4 works too, like §5.":
  "§0 以 §2 为名加入 §1，并删除旧 §3，这样上下文里只留下新的版本。也可以写成 §4，和 §5 一样。",
- "§0 (also written §1) is the type of integers: whole numbers, positive, negative or zero.\nUnlike §2, subtraction never truncates, which is why World 2's balances and bounds live here.":
- "§0（也写作 §1）是整数类型：正的、负的或零的整数。\n与 §2 不同，这里的减法从不截断——第 2 世界的余额与上下界正因如此才落在这里。",
+ "§0 (also written §1) is the type of integers: whole numbers, positive, negative or zero.\nUnlike §2, subtraction never truncates, which is why World 2's bounds and World 3's balances\nlive here.":
+ "§0（也写作 §1）是整数类型：正整数、负整数和零。与 §2 不同，它的减法从不截断，所以世界 2 的上下界和世界 3 的余额都用它。",
  "§0\n§1\n\nA monad homomorphism §2 commutes with §3: pushing §4 through the whole sort is\nthe same as applying it to each comparison. Combined with §5, this turns\nthe timed sort into the ordinary one.":
  "§0\n§1\n\n单子同态 §2 与 §3 可交换：把 §4 推过整个排序，等于把它作用在每次比较上。再结合 §5，就把带计数的排序化为普通排序。",
  "§0\n§1\n\n**Refinement for free.** Once you have exhibited a simulation relating an implementation state\nto a specification state, every behavior of the implementation is a behavior the\nspecification permits. You never have to reason about whole traces directly.":
  "§0\n§1\n\n**白得的精化。**一旦给出一个把实现状态和规约状态关联起来的模拟，实现的每种行为就都是规约允许的行为。你从来不需要直接对整个迹进行推理。",
  "§0\n\n§1 is associative, so it does not matter whether you combine the parity you have already\naccumulated with the next symbol, or the next symbol with the parity of the rest.":
- "§0\n\n§1 满足结合律，所以你是把已累积的奇偶性与下一个符号合并，\n还是把下一个符号与其余部分的奇偶性合并，并无区别。",
+ "§0\n\n§1 满足结合律，所以把已累积的奇偶性与下一个符号合并，还是把下一个符号与其余部分的奇偶性合并，结果相同。",
  "§0\n\n§1 does not characterise §2: some function satisfies it while disagreeing with\n§3 somewhere.":
  "§0\n\n§1 不能刻画 §2：有的函数满足它，却在某处与 §3 不同。",
  "§0\n\n§1 can perform a saturated §2: the invisible step, then the visible one. This is the\ncomposite with which the delayed implementation answers the specification's immediate output.":
  "§0\n\n§1 可以走一个饱和的 §2 转移：先走不可见的一步，再走可见的一步。延迟的实现正是用这个组合步骤，来匹配规约立即给出的输出。",
  "§0\n\nWithout §1, the conclusion of §2 fails.": "§0\n\n没有 §1，§2 的结论就不成立。",
  "§0\n\nWhen the second argument dominates, the maximum is the second argument.":
- "§0\n\n当第二个参数占优时，最大值就是第二个参数。",
+ "§0\n\n当第二个参数不小于第一个时，最大值就是第二个参数。",
  "§0\n\nWhen the first argument dominates, the maximum is the first argument.":
- "§0\n\n当第一个参数占优时，最大值就是第一个参数。",
+ "§0\n\n当第一个参数不小于第二个时，最大值就是第一个参数。",
  "§0\n\nThrowing the cost away is a monad homomorphism: the result of a cost-annotated computation is\nwhat you would have got without the annotations. This is what lets correctness proofs about\nthe plain algorithm carry over to the instrumented one.":
- "§0\n\n丢掉开销是一个 单子同态：带开销标注的计算，结果与不加标注时相同。正因如此，关于普通算法的正确性证明才能搬到带计数的版本上。",
+ "§0\n\n丢掉开销是一个单子同态：带开销标注的计算，结果与不加标注时相同。正因如此，关于普通算法的正确性证明才能搬到带计数的版本上。",
  "§0\n\nThe system that chooses early is simulated by the one that chooses late.":
  "§0\n\n早做选择的系统被晚做选择的系统模拟。",
  "§0\n\nThe sum of a concatenation is the sum of the parts.":
@@ -301,7 +301,7 @@
  "§0\n\nThe room's occupancy never exceeds its capacity.":
  "§0\n\n房间的人数永远不超过它的容量。",
  "§0\n\nThe remainder is smaller than the divisor — the second half of the division contract, and the\nhalf that needs the divisor to be positive.":
- "§0\n\n余数小于除数——这是除法契约的后一半，也是需要除数为正的\n那一半。",
+ "§0\n\n余数小于除数。这是除法契约的后一半，也是需要除数为正的那一半。",
  "§0\n\nThe parity automaton, run from any state over any word, lands in the state obtained by\ncombining the parity it already had with the parity of the word it read.":
  "§0\n\n奇偶自动机从任意状态出发、读完任意字符串后，所处的状态等于它原有的奇偶性与所读字符串的奇偶性合并的结果。",
  "§0\n\nThe parity automaton's final state says exactly whether the counting program's counter would\nhave ended up odd.":
@@ -319,9 +319,9 @@
  "§0\n\nThe first bucket never holds more than five tokens — proved via the stronger, inductive\nproperty that the total is conserved.":
  "§0\n\n第一个桶里永远不超过五枚筹码：通过“总数守恒”这个更强的、具有归纳性的性质证明。",
  "§0\n\nThe execution of no steps, which goes nowhere. One of the two constructors you induct on when\nproving a safety property by hand.":
- "§0\n\n零步的执行，哪儿也没去。手工证明安全性性质时，你要对之做归纳的两个\n构造子之一。",
+ "§0\n\n零步的执行，停在原地。亲手证明安全性性质时，你要对其做归纳的两个构造子之一。",
  "§0\n\nThe empty list has no elements — which is why no function can return a valid index into it.":
- "§0\n\n空列表没有元素——这正是没有任何函数能返回一个指向它的合法下标的原因。",
+ "§0\n\n空列表没有元素，所以没有任何函数能返回它的合法下标。",
  "§0\n\nThe cost-annotated sort computes what a sort should compute.":
  "§0\n\n带开销标注的排序计算出了排序应有的结果。",
  "§0\n\nThe cost-annotated insertion sort returns a sorted list which is a permutation of its input.":
@@ -345,7 +345,7 @@
  "§0\n\nRunning a machine over the empty word leaves it where it was.":
  "§0\n\n让机器读完空串，它还停在原地。",
  "§0\n\nReversing moves the head to the end, turning a statement about §1 into a statement\nabout §2.":
- "§0\n\n反转把表头挪到末尾，于是关于 §1 的陈述变成了关于 §2 的\n陈述。",
+ "§0\n\n反转把首元素移到末尾，于是关于 §1 的命题变成了关于 §2 的命题。",
  "§0\n\nReversing a list leaves its sum unchanged.": "§0\n\n反转一个列表不改变它的和。",
  "§0\n\nRelating a list to its length is a simulation of the counter specification by the list-based\nstack.":
  "§0\n\n把列表与它的长度关联起来，得到用列表实现的栈对计数器规约的一个模拟。",
@@ -354,7 +354,7 @@
  "§0\n\nReading the word 101, written §1, leaves the parity automaton in its even\nstate, §2.":
  "§0\n\n读入字符串 101（写作 §1）之后，奇偶自动机处于偶状态，即 §2。",
  "§0\n\nReading the first symbol of a word performs one transition, and then the rest of the word is\nread from the new state. This is the equation that turns \"running a machine\" into a recursion\nyou can do induction on.":
- "§0\n\n读入一个字符串的首个符号就进行一次转移，余下的部分再从新状态读起。\n正是这条等式把“运行一台机器”变成了一个你可以对之做归纳的递归。",
+ "§0\n\n读入一个字符串的首个符号就进行一次转移，余下的部分再从新状态读起。正是这条等式把“运行一台机器”变成了一个你可以对之做归纳的递归。",
  "§0\n\nQuotient and remainder satisfy the two-part division contract whenever the divisor is\npositive.":
  "§0\n\n只要除数为正，商和余数就满足两部分的除法契约。",
  "§0\n\nPutting the same element on the front of two rearrangements leaves them rearrangements.":
@@ -362,17 +362,17 @@
  "§0\n\nOut of range, the checked lookup reports failure rather than inventing a value.":
  "§0\n\n越界时，带检查的读取报告失败，而不是编造一个值。",
  "§0\n\nOne transition followed by an execution. The other constructor, and the one that carries the\ninduction step.":
- "§0\n\n一个转移之后接着一段执行。另一个构造子，也是承载归纳步骤的那个。",
+ "§0\n\n一个转移后面接一段执行。这是另一个构造子，归纳步骤就由它承担。",
  "§0\n\nOne step of the monadic sort: sort the tail, then insert the head.":
  "§0\n\n单子版排序的一步：先对尾部排序，再插入首元素。",
  "§0\n\nOne step of the monadic insertion: compare, then either stop or recurse. Rewriting with it is\nhow a cost argument gets at the single comparison a step performs.":
  "§0\n\n单子版插入的一步：先比较，然后要么停下，要么递归。开销论证正是用它改写，才能看到一步中的那一次比较。",
  "§0\n\nOne more element makes a list one longer. It is the arithmetic the cost induction needs when\nit moves from §1 to §2.":
- "§0\n\n多一个元素，列表就长一。开销的归纳从 §1 走到 §2 时需要的就是这点算术。",
+ "§0\n\n多一个元素，列表就长 1。开销的归纳从 §1 走到 §2 依赖这一点。",
  "§0\n\nOn indices that are in range, the checked lookup returns exactly the unchecked one's answer.":
  "§0\n\n下标在范围内时，带检查的读取返回的恰好是不带检查的读取给出的答案。",
  "§0\n\nNothing is lost by dividing: the quotient times the divisor, plus the remainder, is the\noriginal. The first half of the division contract.":
- "§0\n\n做除法不会丢失任何东西：商乘以除数，加上余数，就是\n原来的数。这是除法契约的前一半。",
+ "§0\n\n除法不会丢失任何信息：商乘以除数再加上余数，就是原来的数。这是除法契约的前一半。",
  "§0\n\nNo total function can return a valid index into every list, because the empty list has none.":
  "§0\n\n没有全函数能为每个列表返回一个合法下标，因为空列表没有下标。",
  "§0\n\nNo simulation relates the late chooser to the early one: simulation is genuinely\ndirectional.":
@@ -380,11 +380,11 @@
  "§0\n\nMathlib's §1 satisfies the strengthened specification.":
  "§0\n\nMathlib 的 §1 满足加强后的规约。",
  "§0\n\nMathlib's insertion sort returns a sorted list, provided the order is total and transitive.":
- "§0\n\n只要序是完全的且传递的，Mathlib 的插入排序返回的就是一个排好序的列表。",
+ "§0\n\n只要这个关系满足完全性和传递性，Mathlib 的插入排序就返回排好序的列表。",
  "§0\n\nMathlib's insertion sort returns a permutation of its input: nothing is lost, nothing is\ninvented.":
  "§0\n\nMathlib 的插入排序返回输入的一个排列：没有丢失什么，也没有凭空多出什么。",
  "§0\n\nMathlib's general reflexivity lemma, for any relation §1 carrying a §2 instance.\n\nIt appears in the inventory here for a duller reason than it deserves: §3's zero-step\nconstructor is also called §4, so writing §5 as a case name mentions this\nname, and the game checks every name a proof mentions.":
- "§0\n\nMathlib 的一般自反性引理，适用于任何带有 §2 实例的关系 §1。\n\n它出现在物品栏里的理由比它本身乏味：§3 的零步构造子也叫 §4，\n所以把 §5 写成情形名就提到了这个名字，而游戏会检查证明所提到的每个名字。",
+ "§0\n\nMathlib 的一般自反性引理，适用于任何带有 §2 实例的关系 §1。\n\n它出现在物品栏中的原因比它本身要平淡：§3 的零步构造子也叫 §4，所以把 §5 写成情形名时就用到了这个名字，而游戏会检查证明中用到的每个名字。",
  "§0\n\nInsertion sort's comparison count depends on the input, not only on its length.":
  "§0\n\n插入排序的比较次数取决于输入本身，而不只取决于它的长度。",
  "§0\n\nInsertion sort returns a sorted list.": "§0\n\n插入排序返回排好序的列表。",
@@ -397,19 +397,19 @@
  "§0\n\nInserting §1 into §2 produces a list whose elements are exactly §3 together with those of\n§4.":
  "§0\n\n把 §1 插入 §2 得到的列表，其元素恰好是 §3 加上 §4 的元素。",
  "§0\n\nInserting into a sorted list leaves it sorted.":
- "§0\n\n插进一个排好序的列表，它仍然排好序。",
+ "§0\n\n插入一个排好序的列表后，列表仍然排好序。",
  "§0\n\nIn range, the checked indexing returns the element the unchecked indexing would.":
  "§0\n\n在范围内时，带检查的取下标返回的正是不带检查的取下标会返回的元素。",
  "§0\n\nHowever long the traffic-light controller runs, it never enters its failure state.":
  "§0\n\n不论交通灯控制器运行多久，它都不会进入故障状态。",
  "§0\n\nExchanging the first two elements is a rearrangement. With §1 and §2 it is\nall the permutation algebra insertion sort needs.":
- "§0\n\n交换前两个元素是一次重排。它与 §1、§2 合起来，就是插入排序所需的\n全部排列代数。",
+ "§0\n\n交换前两个元素是一次重排。它与 §1、§2 合起来，就是插入排序需要的全部排列运算规则。",
  "§0\n\nEvery state of the parity automaton is reached by some input word.":
  "§0\n\n奇偶自动机的每个状态都能由某个输入字符串到达。",
  "§0\n\nEvery sequence of operations the list-based stack can perform is one the counter\nspecification permits.":
  "§0\n\n用列表实现的栈能执行的每个操作序列，都是计数器规约允许的。",
  "§0\n\nEvery list is a rearrangement of itself — which is exactly why the permutation clause alone\ndoes not specify sorting.":
- "§0\n\n每个列表都是它自己的一个重排——这恰恰就是为什么单有排列这一条\n并不能刻画排序。",
+ "§0\n\n每个列表都是它自己的一个重排，所以单有排列这一条并不能刻画排序。",
  "§0\n\nEvery element of the output is non-negative and even.":
  "§0\n\n输出的每个元素都非负且为偶数。",
  "§0\n\nDiscarding the cost turns the instrumented sort into Mathlib's ordinary insertion sort.":
@@ -420,7 +420,7 @@
  "§0\n\n把值限制到非空区间，得到的值一定在区间内。",
  "§0\n\nChain two rearrangements.": "§0\n\n把两次重排串起来。",
  "§0\n\nChain two inequalities. In the sortedness proof it is what carries *§1 is below the head*\nthrough to *§2 is below everything after the head*.":
- "§0\n\n把两个不等式串起来。在排好序的证明里，正是它把*§1 不大于表头*\n传递成*§2 不大于表头之后的一切*。",
+ "§0\n\n把两个不等式连起来。在排好序的证明中，正是它把“§1 不大于首元素”推广为“§2 不大于首元素之后的所有元素”。",
  "§0\n\nBisimilarity gives trace equivalence for free; trace equivalence does not give bisimilarity.":
  "§0\n\n双模拟等价直接给出迹等价；迹等价却给不出双模拟等价。",
  "§0\n\nBisimilar states offer an observer the same words. Proving the strong relation first makes the\nweak one free.":
@@ -428,17 +428,17 @@
  "§0\n\nBeing a permutation alone does not specify sorting: the identity function satisfies it.":
  "§0\n\n只要求是排列也不能刻画排序：恒等函数就满足它。",
  "§0\n\nAny two elements of a linear order are comparable. Split on it when the answer depends on\nwhich of two values is larger.":
- "§0\n\n线序中任意两个元素都可比较。当答案取决于两个值中哪个更大时，就对它做分情形。",
+ "§0\n\n线性序中任意两个元素都可以比较。当答案取决于两个值哪个更大时，就对它分类讨论。",
  "§0\n\nAny real transition is in particular a saturated one, with no internal work around it.":
  "§0\n\n任何真实的转移都是一个饱和转移，只是前后没有内部工作。",
  "§0\n\nAn element survives a filter exactly when it was there and passes the test. Together with\n§1 this is how the contract of a composition is assembled from its parts.":
- "§0\n\n一个元素能通过 filter，当且仅当它原本就在那里并且通过了检验。它与\n§1 合起来，就是一个复合函数的契约如何由各部分的契约拼装出来。",
+ "§0\n\n一个元素能通过 filter，当且仅当它原本就在列表中，并且通过了检验。它与 §1 一起，说明了复合函数的契约如何由各部分的契约组合而成。",
  "§0\n\nAn element of a mapped list came from an element of the original.":
- "§0\n\nmap 之后的列表里的元素，来自原列表里的某个元素。",
+ "§0\n\nmap 之后列表中的元素，都来自原列表中的某个元素。",
  "§0\n\nAn account that starts in credit stays in credit, whatever finite sequence of deposits and\nwithdrawals is performed.":
  "§0\n\n余额非负的账户，无论执行怎样的有限存取操作序列，余额都始终非负。",
  "§0\n\nAdding to a natural number does not decrease it. It is the single-step fact behind *this\naccumulator never goes down*.":
- "§0\n\n给自然数做加法不会让它变小。这是*这个累加器永远不下降*背后的\n单步事实。",
+ "§0\n\n自然数加上一个数不会变小。“这个累加器永远不减少”背后的单步事实就是它。",
  "§0\n\nA §1-challenge may be answered by standing still: doing nothing is a saturated §2-step.":
  "§0\n\n一个 §1 挑战可以用原地不动来应对：什么都不做，就是一个饱和的 §2 步。",
  "§0\n\nA worked example and a worked non-example of the sortedness predicate.":
@@ -446,7 +446,7 @@
  "§0\n\nA word is a trace exactly when some execution performs it. Proving membership therefore means\nproducing the execution.":
  "§0\n\n能由某段执行走完的序列就是迹。因此要证明某个序列属于迹集合，就要给出这段执行。",
  "§0\n\nA list is sorted when its head is below everything after it and its tail is sorted. This is\nthe lemma that takes sortedness apart and puts it back together.":
- "§0\n\n一个列表排好序，当且仅当它的表头不大于其后的一切，并且它的尾部排好序。\n正是这条引理把排好序拆开又装回去。",
+ "§0\n\n一个列表排好序，当且仅当它的首元素不大于其后所有元素，并且它的尾部排好序。正是这条引理把“排好序”拆开，又组合回去。",
  "§0\n\nA concrete behavior of the list-based stack, exhibited by the execution that performs it.":
  "§0\n\n用列表实现的栈的一种具体行为，由产生它的执行给出。",
  "§0\n\nA bisimulation answers challenges in both directions, so in particular it answers them in one.\nThis is how a proof that no simulation exists rules out bisimulation too.":
@@ -537,7 +537,7 @@
  "两关，两个定理，第二个用到了第一个。\n\n这值得停下来想一想，因为大型证明都是这样构建的。§0 本身并不有趣，没有人关心它。它有用是因为它的形状合适：它说明了列表由 §2 构造时 §1 会怎样，于是任何用 §3 构造列表的东西现在都可以推理了。\n\n按形状而不是按趣味挑选引理，这才是关键。好的引理，是用你的证明实际产生的那些运算来表述的。",
  "Two independent claims. §0 splits them.": "两个相互独立的论断。用 §0 把它们分开。",
  "Two genuinely different obligations, discharged against a library implementation you never had\nto unfold.\n\nNotice precisely what transferred and what did not. §0 transferred, because discarding the\ncost is a homomorphism and homomorphisms preserve the result. §1 did not, and could not:\nit is exactly the information the homomorphism forgets. No theorem about §2\ncan say anything about it, because §3 does not have it.\n\nSo a statement about the comparison count has to be proved in the cost monad, by induction,\nfrom scratch. That is the last level of the core path.":
- "两个确实不同的条件，在一个你从未展开过的库实现上得到了证明。\n\n请仔细看什么转移过来了，什么没有。§0 转移过来了，因为丢掉开销是一个同态，而同态保持结果。§1 没有，也不可能：它恰好是同态丢掉的信息。关于 §2 的任何定理都说不出关于它的任何事，因为 §3 根本没有它。\n\n所以关于比较次数的命题必须在开销单子 中用归纳从头证明。这就是核心路线的最后一关。",
+ "两个确实不同的条件，在一个你从未展开过的库实现上得到了证明。\n\n请仔细看什么转移过来了，什么没有。§0 转移过来了，因为丢掉开销是一个同态，而同态保持结果。§1 没有，也不可能：它恰好是同态丢掉的信息。关于 §2 的任何定理都说不出关于它的任何事，因为 §3 根本没有它。\n\n所以关于比较次数的命题必须在开销单子中用归纳从头证明。这就是核心路线的最后一关。",
  "Two combinations survive. From §0, answering §1 needs the\ninvisible step first: §2, then §3. From\n§4, the §5 is immediate:\n§6, then §7.":
  "还剩两种组合。从 §0 出发，要匹配 §1，需要先走那一步不可见的步骤：先用 §2，再用 §3。从 §4 出发，§5 可以直接做：先用 §6，再用 §7。",
  "Two combinations survive. For §0, the specification\nstands still: §1, then §2. For\n§3, it answers with its own §4:\n§5, then §6.":
@@ -547,7 +547,7 @@
  "Two 1s, so the parity is even, so the machine ends in §0. The automaton agrees.\n\nThat is testing, and it is worth doing: it is how you find out that you wrote down the machine\nyou meant. But notice what it does not tell you. There are infinitely many words, and you have\nchecked one. The rest of this world is about the other thing you can do.":
  "有两个 1，所以奇偶性为偶，所以机器停在 §0。自动机的结果与此一致。\n\n这就是测试，而且值得做：它能让你发现自己写下的机器是不是心里想的那台。但请注意它没有告诉你什么。字符串有无穷多个，而你只检查了一个。本世界余下的部分，讲的就是你能做的另一件事。",
  "To prove §0: §1, then §2. The empty list\nneeds only §3. For a list §4, §5 and\n§6 expose and charge the single comparison. Then split on it with\n§7: the first case is §8, and the second §9, then\n§10.":
- "证明 §0 的方法：先用 §1，再用 §2。空列表只需要 §3。对于形如 §4 的列表，§5 和 §6 会展开这一次比较并计入它的开销。然后用 §7 按比较结果分情形：第一种情形用 §8，第二种情形先用 §9，再用 §10。",
+ "证明 §0 的方法：先用 §1，再用 §2。空列表只需要 §3。对于形如 §4 的列表，§5 和 §6 会展开这一次比较并计入它的开销。然后用 §7 按比较结果分类讨论：第一种情形用 §8，第二种情形先用 §9，再用 §10。",
  "To answer, the implementation needs a non-empty list. Split with §0. The\nempty case contradicts §1 together with §2, and the non-empty case §3\nsupplies the tail: §4.":
  "要匹配这一步，实现需要一个非空列表。用 §0 分类讨论。空列表的情形与 §1 和 §2 矛盾，非空的情形 §3 给出尾部：§4。",
  "Three comparisons against six.\n\nKeep the two fields apart in your head, because they behave very differently under the\nreasoning that follows. §0 is the answer, and the answer does not depend on the\ninstrumentation — which is exactly what the next level turns into a theorem. §1 is the\ninstrumentation, and nothing about the plain algorithm can tell you anything about it.\n\nThat asymmetry is the shape of the rest of this world: one obligation that transfers for free,\nand one that has to be proved where it lives.":
@@ -557,16 +557,16 @@
  "Then §0: a\nbisimulation is a simulation, and Level 7 ruled those out.":
  "然后用 §0：双模拟也是模拟，而第 7 关已经排除了模拟的存在。",
  "Then split with §0, since the implementation needs a\nnon-empty list to pop. The empty case contradicts §1 together with §2:\n§3, then §4. In the case §5, pop the head:\n§6.":
- "然后用 §0 分情形，因为实现需要一个非空列表才能弹出。空列表的情形与 §1 和 §2 矛盾：先用 §3，再用 §4。在 §5 的情形中，弹出首元素：§6。",
+ "然后用 §0 分类讨论，因为实现需要一个非空列表才能弹出。空列表的情形与 §1 和 §2 矛盾：先用 §3，再用 §4。在 §5 的情形中，弹出首元素：§6。",
  "Then split on the comparison: §0.": "然后对比较结果分类讨论：§0。",
  "Then split on the comparison: if the element belongs here the recursion stops, and\notherwise the induction hypothesis §0 bounds the rest.\n§1.":
  "然后按比较结果分类讨论：如果元素就该放在这里，递归就停止；否则由归纳假设 §0 给出其余部分的上界。\n§1。",
  "The two operations of World 3's room: §0 and §1. A §2 label records which\nhappened.":
  "世界 3 中房间的两种操作：§0 和 §1。§2 标号记录发生的是哪一种。",
  "The two algorithms compute the same list.\n\nThis is the game's second clear win from CSlib, and it is a different kind of win from the\nfirst. §0 in World 3 saved you an induction you knew how to do. This saves you\nsomething you would probably not have thought to do at all: the observation that\ninstrumentation is a homomorphism, and that homomorphisms commute with the whole algorithm,\nturns *reprove everything in the cost monad* into one rewrite.\n\nNeither library states the composite. You built it, out of two general theorems, and the two\nlevels that follow spend it.":
- "两个算法计算出相同的列表。\n\n这是本游戏中 CSlib 带来的第二个主要收获，而且与第一个性质不同。世界 3 的 §0 帮你省掉了一次你本来就会做的归纳。这一次省掉的，是你多半根本想不到要做的事：认识到计数是一个同态，而同态与整个算法可交换，就把“在开销单子 中重证一切”变成了一次改写。\n\n两个库都没有陈述这个组合结论。是你用两条一般定理把它搭起来的，接下来两关就要用它。",
+ "两个算法计算出相同的列表。\n\n这是本游戏中 CSlib 带来的第二个主要收获，而且与第一个性质不同。世界 3 的 §0 帮你省掉了一次你本来就会做的归纳。这一次省掉的，是你多半根本想不到要做的事：认识到计数是一个同态，而同态与整个算法可交换，就把“在开销单子中重证一切”变成了一次改写。\n\n两个库都没有陈述这个组合结论。是你用两条一般定理把它搭起来的，接下来两关就要用它。",
  "The traffic-light controller. Each tick advances §0, and nothing\nleads into §1 — which is why, started in §2, it never gets there.":
- "交通灯控制器。每一拍推进 §0，而且没有任何转移\n通向 §1——这正是它从 §2 出发后永远到不了那里的原因。",
+ "交通灯控制器。每次转移按 §0 前进，而且没有任何转移通向 §1，所以从 §2 出发，它永远到不了那里。",
  "The strengthened contract is satisfiable, and §0 satisfies it.\n\nThat is only half of what you want to know. A contract can be satisfiable and still be wrong —\n§1 was. The question the next level settles is whether this one is tight: whether\nit leaves room for any implementation other than the one you meant.":
  "加强后的契约是可满足的，§0 就满足它。\n\n但这只是你想知道的一半。契约可以是可满足的，却仍然是错的，§1 就是这样。下一关要回答的是：这个契约是否足够精确，也就是除了你想要的那个实现，它是否还容许其他实现。",
  "The step §0 has to be answered. Ask the simulation for the answer:\n§1.":
@@ -595,7 +595,7 @@
  "The plan: §0, then split on\n§1. In each case, build the sorted list with §2,\nand then show that the new head is below every element after it.":
  "计划是：先用 §0，再按 §1 分类讨论。在每种情形中，用 §2 构造排好序的列表，然后证明新的首元素不大于它后面的每个元素。",
  "The parity automaton read as an acceptor: §0 with §1. The words it\naccepts are exactly those containing an odd number of §2s.":
- "把奇偶自动机当作接受器来看：§0 配上 §1。它接受的字符串\n恰好是含有奇数个 §2 的那些字符串。",
+ "把奇偶自动机看作接受器：§0 配上 §1。它接受的字符串，恰好是含有奇数个 §2 的那些。",
  "The parity automaton of World 1. It reads bits as §0s, §1 for §2 and §3 for\n§4. Its state is §5 exactly when it has read an odd number of §6s, so §7 means even.\nReading §8 from state §9 moves it to §10, and it starts in §11.":
  "世界 1 的奇偶自动机。它把比特读作 §0：§1 表示 §2，§3 表示 §4。恰好在读到奇数个 §6 时，它的状态是 §5，所以 §7 表示偶数。在状态 §9 读入 §8 会转移到 §10，初始状态是 §11。",
  "The operations observable at the interface of a stack: §0 and §1.":
@@ -630,7 +630,7 @@
  "The hard part is already a theorem. §0 converts\n§1 into the trace inclusion, given that the starting states are related by\n§2: §3.":
  "难的部分已经是一条定理了。只要起始状态由 §2 关联，§0 就能把 §1 变成迹包含：§3。",
  "The four states of World 1's traffic-light controller: §0, §1, §2, and the\nfailure state §3.":
- "世界 1 交通灯控制器的四个状态：§0、§1、§2，以及\n故障状态 §3。",
+ "世界 1 交通灯控制器的四个状态：§0、§1、§2，以及故障状态 §3。",
  "The first of the two obligations, for the whole algorithm, in three lines.\n\nCount what those three lines rest on: an induction here, §0 from World 3, §1\nunderneath that, and §2 from the library. Four small results, each proved\nwhere it was easiest, composing into a statement about an algorithm.\n\nHad you tried to prove this directly about §3, you would have had to do all of it at\nonce, inside a single induction, with the comparison case split nested inside the list case\nsplit. That proof exists and people write it. It is about four times as long and nobody can\nread it.":
  "三行就为整个算法证明了第一个条件。\n\n数一数这三行依靠什么：这里的一次归纳、世界 3 的 §0、它所依赖的 §1，以及库中的 §2。四个小结果，各自在最容易证明的地方证明，组合成关于一个算法的结论。\n\n如果直接对 §3 证明这个结论，你就得在一次归纳里把这些全部做完，而且对比较结果的分类讨论还要嵌套在对列表的分类讨论里面。这样的证明确实存在，也有人写。它大约长四倍，而且没人读得懂。",
  "The first half is exactly the simulation you already proved. Supply it and keep the\nsecond: §0.":
@@ -828,7 +828,7 @@
  "One tick, then the rest. Start by introducing the assumption with §0.":
  "先转移一次，再运行剩下的部分。首先用 §0 引入假设。",
  "One theorem, every pair of lists.\n\nKeep an eye on *why* the induction worked: the proof followed the recursion of the function.\nThat is the general rule. A function defined by cases on a list is proved correct by induction\non a list; a function defined by cases on a number, by induction on a number. When a proof by\ninduction will not close, the usual reason is that it is inducting on the wrong thing, or\nthat the statement is too weak to feed itself — a problem you will meet twice more in this\nworld.":
- "一个定理，覆盖所有列表对。\n\n注意归纳为什么可行：证明顺着函数的递归走。这是普遍的规律。按列表分情形定义的函数，用对列表的归纳来证明；按自然数分情形定义的函数，用对自然数的归纳来证明。如果一个归纳证明完成不了，通常是因为归纳的对象选错了，或者命题太弱，归纳假设不够用。这个问题你在本世界还会遇到两次。",
+ "一个定理，覆盖所有列表对。\n\n注意归纳为什么可行：证明顺着函数的递归走。这是普遍的规律。按列表的形状分类定义的函数，用对列表的归纳来证明；按自然数的形状分类定义的函数，用对自然数的归纳来证明。如果一个归纳证明完成不了，通常是因为归纳的对象选错了，或者命题太弱，归纳假设不够用。这个问题你在本世界还会遇到两次。",
  "One step takes the accumulator from §0 to §1, and the induction\nhypothesis bounds the rest from there. §2 exposes the step, and then\n§3 chains the two\ninequalities.":
  "一步把累加器从 §0 变成 §1，而归纳假设给出剩余部分的界。§2 展开这一步，然后 §3 把两个不等式连起来。",
  "One last look at the accumulator, because there is an invariant hiding in it.\n\n§0 starts at §1 and never looks back: each recursive call adds something to\nthe accumulator, and nothing ever subtracts. So the value it finally returns is at least the\nvalue it started with.\n\nThat is a safety property of a loop — *this variable never decreases* — and the argument is\nthe one from the first half of this world. The accumulator is the state. Each recursive call\nis a transition. The property §2 holds trivially when there are no steps left, and\neach step only makes it easier.\n\nWhat there is **not** is an §3, and so there is no §4 to reach for. You do\nthe induction yourself. That is the honest summary of this world: recognise the shape\neverywhere, and reach for the general theorem when the system really is a transition system.":
@@ -856,7 +856,7 @@
  "Now the new direction: the specification steps, and the implementation must answer.\n§0, then §1.":
  "现在是新的方向：实现要匹配规约的每一步。先用 §0，再用 §1。",
  "Now the infinite case.\n\nSeparately from the machine, here is an ordinary recursive Lean function saying what the\nanswer *ought* to be:\n\n§0\n\nHere §1 is the empty word, and §2 is the word whose first symbol is §3, followed by\nthe word §4.\n\nThese are two very different objects. One steps through the word carrying a state; the other\nrecurses on the word's structure. One is how the program runs, the other is what the program\nmeans. Your job is to prove they agree — for every word, not for the examples you tried in\nLevel 1.\n\nTwo facts describe how the machine runs, and they are all you need. The first holds for every\nmachine, written §5 here:\n\n§6\n\nNothing is read from the empty word; reading §7 takes one transition and continues.\nThat shape — a base case and a step — is what §8 consumes.\n\nThere is a catch, and it is the real lesson of this level. You cannot prove the statement for\nthe start state alone: after one transition the machine is in a *different* state, so the\ninduction hypothesis you want is not the one you would get. So prove the stronger statement,\nfor **every** starting state at once — which is what §9 is for.":
- "现在来看无穷的情形。\n\n暂且不管机器，下面是一个普通的递归 Lean 函数，它说明答案应当是什么：\n\n§0\n\n其中 §1 是空串，§2 是第一个符号为 §3、后面接着字符串 §4 的字符串。\n\n这是两个截然不同的东西。一个带着状态一步步读完字符串；另一个沿字符串结构递归。一个代表程序如何运行，一个代表程序的含义。你的任务是证明它们一致：对每一个字符串都一致，不仅限于第一关试过的例子。\n\n两个事实描述了机器如何运行，这就够了。第一个对每台机器都成立，这里把机器记作 §5：\n\n§6\n\n空串什么也读不到；读入 §7 会先进行一次转移，再接着读下去。这个形状，一个基础情形加一个递推步骤，正是 §8 所需要的。\n\n这里有一个陷阱，也是本关的要点。针对起始状态证明不够强：走过一个转移后，机器处在一个不同的状态，而归纳假设只关于起始状态，用不上了。因此要证明更强的陈述，一次覆盖所有起始状态，这正是 §9 的用途。",
+ "现在来看无穷的情形。\n\n暂且不管机器，下面是一个普通的递归 Lean 函数，它说明答案应当是什么：\n\n§0\n\n其中 §1 是空串，§2 是第一个符号为 §3、后面接着字符串 §4 的字符串。\n\n这是两个截然不同的东西。一个带着状态一步步读完字符串；另一个沿字符串结构递归。一个代表程序如何运行，一个代表程序的含义。你的任务是证明它们一致：对每一个字符串都一致，不仅限于第 1 关试过的例子。\n\n两个事实描述了机器如何运行，这就够了。第一个对每台机器都成立，这里把机器记作 §5：\n\n§6\n\n空串什么也读不到；读入 §7 会先进行一次转移，再接着读下去。这个形状，一个基础情形加一个递推步骤，正是 §8 所需要的。\n\n这里有一个陷阱，也是本关的要点。针对起始状态证明不够强：走过一个转移后，机器处在一个不同的状态，而归纳假设只关于起始状态，用不上了。因此要证明更强的陈述，一次覆盖所有起始状态，这正是 §9 的用途。",
  "Now the induction hypothesis applies, provided the state after one tick is still not\n§0. §1 leaves exactly that obligation.":
  "现在可以用归纳假设了，前提是转移一次后状态仍不是 §0。§1 留下的正是这个目标。",
  "Now the goal is arithmetic about the components of §0. §1 exposes them and\n§2 finishes — but note that you need §3, because subtraction on §4 truncates\nand the equation is only true when the bucket really was non-empty.":
@@ -894,7 +894,7 @@
  "No steps were taken, so the final balance is the initial one, and that is §0.":
  "没有做任何操作，所以最终余额就是初始余额，而这正是 §0。",
  "Most programmers test. This game is about the other thing you can do: **prove**.\n\nYou will start by describing what a program *does* — states, transitions, runs — then learn to\nsay what it *should* do, then prove that it does. The examples stay small on purpose: the\narguments are the point, and they are what carries over to larger programs.\n\nAlong the way you will use [CSlib](https://github.com/leanprover/cslib), Lean's library of\ncomputer-science abstractions. You will work with automata and labelled transition systems,\napply theorems to prove invariants, verify algorithm correctness, and explore simulation and\nrefinement. Part of the lesson is *why* a library like that is worth having — twice in the core\npath you will get a theorem for free that would otherwise have cost you an induction.\n\n**The core path** is Worlds 1 to 4. **World 5 is optional**: it opens once you have met\ntransition systems in World 3, and asks when one implementation may replace another.\n\nNo prior formal-methods, automata or CSlib knowledge is assumed. Some basic Lean tactic\nexperience will help: §0, §1, §2, §3, and elementary induction. If these are\nnew to you, play the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)\nfirst.":
- "大多数程序员靠测试检查程序。此游戏介绍另一种做法：**证明**。\n\n你会先学习描述程序实际做了什么，也就是状态、转移和运行；再学习说清它应当做什么；最后证明它确实做到了。示例刻意保持简短，因为重在论证，而这些论证方法可以推广到更大的程序。\n\n一路上你会用到 [CSlib](https://github.com/leanprover/cslib)，这是 Lean 的计算机科学抽象库。你会使用自动机和带标号转移系统，运用定理证明不变式，验证算法的正确性，并了解模拟与精化。你也会看到这样一个库为什么值得拥有：在核心路线上，有两次你可直接用现有定理省去一次归纳证明。\n\n**核心路线**是世界 1 到世界 4。**世界 5 可选**：在世界 3 接触过转移系统后就会开放，讨论何时一个实现可以替换另一个实现。\n\n本游戏不要求事先了解形式化方法、自动机或 CSlib。理解基本 Lean 策略会有帮助，如§0、§1、§2、§3，以及基本的归纳法。如果你还不熟悉，可先玩[自然数游戏](https://adam.math.hhu.de/g/leanprover-community/nng4)。",
+ "大多数程序员靠测试检查程序。此游戏介绍另一种做法：**证明**。\n\n你会先学习描述程序实际做了什么，也就是状态、转移和运行；再学习说清它应当做什么；最后证明它确实做到了。示例刻意保持简短，因为重在论证，而这些论证方法可以推广到更大的程序。\n\n一路上你会用到 [CSlib](https://github.com/leanprover/cslib)，这是 Lean 的计算机科学抽象库。你会使用自动机和标号转移系统，运用定理证明不变式，验证算法的正确性，并了解模拟与精化。你也会看到这样一个库为什么值得拥有：在核心路线上，有两次你可直接用现有定理省去一次归纳证明。\n\n**核心路线**是世界 1 到世界 4。**世界 5 可选**：在世界 3 接触过转移系统后就会开放，讨论何时一个实现可以替换另一个实现。\n\n本游戏不要求事先了解形式化方法、自动机或 CSlib。理解基本 Lean 策略会有帮助，如 §0、§1、§2、§3，以及基本的归纳法。如果你还不熟悉，可先玩[自然数游戏](https://adam.math.hhu.de/g/leanprover-community/nng4)。",
  "Membership in §0 means some execution performs the word.\n§1 turns the goal into that existential, and the state it ends\nin is a one-element stack: §2.":
  "属于 §0 意味着有某段执行走完了这个序列。§1 把目标变成这个存在命题，而执行停在一个只有一个元素的栈上：§2。",
  "Level 1 said the checked lookup behaves like the raw one **where the raw one is meaningful**.\nIt said nothing at all about the other indices — and the other indices are the reason anyone\nwould make the change.\n\nSo here is the second claim, and it is independent of the first: out of range, the checked\nlookup returns §0. It does not invent a value, and it does not return something a caller\ncould mistake for data.\n\nTwo separate properties, and it is worth being precise about why they cannot be merged.\n*Behavior preservation under a precondition* is about agreeing with the thing you replaced.\n*Safety* is about what you do where the thing you replaced had nothing sensible to do. A\nreplacement can have the first without the second, and the second without the first.\n\nA caution, since this example is a model of a real situation. In C, reading past the end of an\narray is **undefined behavior**: the program may return a value, may crash, may do something\nthe compiler inferred could never happen. It is not an error return that can be compared with\n§1, and §2 is not a model of it. §3 is a total Lean function with a\ndocumented default, and the theorems here are about that.":
@@ -1052,7 +1052,7 @@
  "Before you can say what a program *should* do, you need a way to say what it *does*.\n\nThis world introduces the vocabulary: **states**, **transitions**, **runs**, **reachability**,\n**invariants** and **abstraction**. You start with a deterministic automaton from CSlib, small\nenough to hold in your head. First you run it on a single input, then you prove properties that\nhold for every possible input. Finally, a second machine shows how to prove that something can\nnever happen, however long the machine runs.\n\nThe first machine reads bits and tracks parity. It is a toy, but the move you make in this\nworld is the one you will make for the rest of the game: replace “I ran it and it looked\nright” with “here is an argument that covers every run”.\n\nThe last level connects machines to programs. A state machine is a model of a program, not a\nreplacement for one, and from World 2 onwards you prove things about ordinary Lean functions.":
  "要说清一个程序应当做什么，先得有办法描述它实际做了什么。\n\n本世界介绍一套基本术语：**状态**、**转移**、**运行**、**可达性**、**不变式**和**抽象**。你会从 CSlib 中的一台确定性自动机开始，它小到可以轻松记住。你先让它运行一个输入，再证明对所有可能的输入都成立的性质。最后，第二台机器会告诉你，如何证明某件事永远不会发生，不论机器运行多久。\n\n第一台机器读入比特，并记录读到的 1 是奇数个还是偶数个。它虽简单，但你在此世界学到的思路会贯穿整个游戏：把“我运行了一下，看起来没问题”换成“这里有个适用所有运行的论证”。\n\n最后一关把状态机和程序联系起来。状态机是程序的模型，而不是程序的替代品；从世界 2 开始，你将进行关于普通 Lean 函数的证明。",
  "Back to state. Here is the kind of claim every safety argument makes: *the account never goes\noverdrawn, no matter which sequence of operations a customer performs.* There are\ninfinitely many such sequences, so you cannot check them.\n\nThe account is modelled as a §0 — a labelled transition system. Unlike World 1's\nautomaton, a transition here is a **relation** rather than a function, because a withdrawal is\nonly a legal step when the balance covers it:\n\n§1\n\n§2 says there is a finite execution from §3 to §4 performing exactly\nthe operations §5. It is an inductive relation with two constructors: §6, an execution\nof no steps, and §7, one transition followed by an execution. (§8 is also the name of\na general reflexivity lemma in Mathlib; writing it as a case name here means the constructor,\nand the inventory unlocks both.)\n\nProve the safety property by inducting directly on that execution. This is the honest,\nfrom-first-principles version, and it is the same argument you made for the traffic light in\nWorld 1. This time §9 states the stronger statement for you: the induction hypothesis\nis about every starting state with a non-negative balance. The next level does it again with a\nlibrary theorem, and the contrast is the point.":
- "回到状态。每个安全性论证都在做这样的论断：不论客户执行哪一串操作，账户都不会透支。这样的操作串有无穷多个，所以你无法逐一检查。\n\n账户被建模为一个 §0，即带标号转移系统。与世界 1 的自动机不同，这里的转移是一个**关系**而不是函数，因为只有余额足够时，取款才是合法的一步：\n\n§1\n\n§2 表示存在一个从 §3 到 §4 的有限执行，执行的操作恰好是 §5。它是一个归纳定义的关系，有两个构造子：§6，不含任何转移的执行；§7，一次转移后接一个执行。（§8 也是 Mathlib 中一个一般的自反性引理的名字；在这里把它写成情形名，指的是构造子。物品栏会把两者都解锁。）\n\n直接对这个执行做归纳来证明安全性性质。这是从头开始、不借助任何工具的版本，和你在世界 1 为交通灯做的论证相同。这一次，§9 会替你写出更强的命题：归纳假设针对的是每个余额非负的起始状态。下一关会借助库中的定理再证明一次，两者的对比正是要点。",
+ "回到状态。每个安全性论证都在做这样的论断：不论客户执行哪一串操作，账户都不会透支。这样的操作串有无穷多个，所以你无法逐一检查。\n\n账户被建模为一个 §0，即标号转移系统。与世界 1 的自动机不同，这里的转移是一个**关系**而不是函数，因为只有余额足够时，取款才是合法的一步：\n\n§1\n\n§2 表示存在一个从 §3 到 §4 的有限执行，执行的操作恰好是 §5。它是一个归纳定义的关系，有两个构造子：§6，不含任何转移的执行；§7，一次转移后接一个执行。（§8 也是 Mathlib 中一个一般的自反性引理的名字；在这里把它写成情形名，指的是构造子。物品栏会把两者都解锁。）\n\n直接对这个执行做归纳来证明安全性性质。这是从头开始、不借助任何工具的版本，和你在世界 1 为交通灯做的论证相同。这一次，§9 会替你写出更强的命题：归纳假设针对的是每个余额非负的起始状态。下一关会借助库中的定理再证明一次，两者的对比正是要点。",
  "Assume such a function exists and take it apart: §0.": "假设这样的函数存在，并把它拆开：§0。",
  "Assume one exists and name its parts: §0.": "假设存在这样一个模拟，并给它的各部分命名：§0。",
  "Assume a bisimulation and take it apart: §0.": "假设存在一个双模拟，并把它拆开：§0。",
