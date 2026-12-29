@@ -94,7 +94,7 @@ TacticDoc use insert "use $,"
 
 /--
 `subst h` eliminates a variable using an equation `h : x = e` (or `e = x`), replacing `x`
-everywhere. Use it after inverting a transition to learn what the next state is.
+everywhere. Use it after taking apart a transition hypothesis, to learn what the next state is.
 -/
 TacticDoc subst
 
