@@ -18,10 +18,9 @@ LTS.IsBisimulation lts₁ lts₂ r ↔ ∀ s₁ s₂, r s₁ s₂ → ∀ μ,
   (∀ s₂', lts₂.Tr s₂ μ s₂' → ∃ s₁', lts₁.Tr s₁ μ s₁' ∧ r s₁' s₂')
 ```
 
-Note that it is not *a simulation whose converse is also a simulation* — it is one relation
-required to answer challenges from both sides. That is strictly stronger than mutual
-simulation by two unrelated relations, and it is the right notion of *these two systems are
-interchangeable*.
+Note that it is **one** relation required to answer challenges from both sides: a simulation
+whose converse is also a simulation. That is strictly stronger than a simulation each way by two
+unrelated relations, and it is the right notion of *these two systems are interchangeable*.
 
 Go back to the stack and the counter. In Level 4 you showed that a list standing for its
 length simulates. Show now that the **same relation** is a bisimulation: not only can the
@@ -83,11 +82,11 @@ want before replacing a component in a system you do not control. Refinement pro
 replacement does nothing the specification forbids. Bisimulation promises it does nothing
 different at all.
 
-Both were proved from a local, one-step condition, over states that are not even the same
-type. The list carries strictly more information than the count — the identity of the items —
-and the relation simply ignores it. That is the sense in which the counter is an *abstraction*
-of the stack, and it is the same idea you met in World 1, now between two systems rather than
-between a machine and a program.
+Both were proved from a local, one-step condition, over states that are not even the same type.
+Had the stack stored real items, the list would carry strictly more information than the count,
+the identity of the items, and a relation of the same shape would simply ignore it. That is the
+sense in which the counter is an *abstraction* of the stack, and it is the same idea you met in
+World 1, now between two systems rather than between a machine and a program.
 "
 
 NewDefinition Cslib.LTS.IsBisimulation

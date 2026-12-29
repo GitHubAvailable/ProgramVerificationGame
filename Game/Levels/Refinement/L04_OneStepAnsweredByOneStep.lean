@@ -73,11 +73,12 @@ Conclusion
 "
 A one-step condition, checked on two operations, between systems with different state types.
 
-Notice what the relation had to do. It is not a function from one state space to the other —
-it is a relation, and nothing requires it to be injective or surjective. Many lists stand for
-the same count. That freedom is what makes simulations usable: the implementation may carry
-information the specification does not, as long as every step it takes is one the
-specification permits.
+Notice what the relation had to do. It is not a function from one state space to the other — it
+is a relation, and nothing requires it to be injective or surjective. Here every item is `()`,
+so each count has exactly one list, but had the stack stored real items, many lists would stand
+for the same count and a relation of the same shape would still work. That freedom is what makes
+simulations usable: the implementation may carry information the specification does not, as long
+as every step it takes is one the specification permits.
 
 The next level turns this into the statement about behaviors it was built for.
 "

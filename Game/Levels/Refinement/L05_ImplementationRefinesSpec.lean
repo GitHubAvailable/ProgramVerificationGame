@@ -59,17 +59,14 @@ world takes them apart one at a time:
 * **Trace inclusion is one-directional.** The specification here happens to permit exactly the
   same behaviors, but in general it may permit more.
 * **Simulation implies trace inclusion and is strictly stronger.** It demands a step-by-step
-  correspondence; trace inclusion only compares sets of words. Two systems can have the same
-  traces with no simulation between them, because a trace set forgets *when* a choice was
-  made.
+  correspondence; trace inclusion only compares sets of words. One system's traces can be
+  included in another's with no simulation between them, because a trace set forgets *when* a
+  choice was made.
 * **A simulation in one direction says nothing about the other.** Levels 6 and 7 exhibit a
   pair where one direction holds and the other provably does not.
 
-And a caution that applies to everything in this world. These are statements about the Lean
-models written here, and about nothing else. A proof that this list-based stack refines this
-counter is not a proof about any C or Rust program, and a model in which a bad operation
-simply has no transition says nothing about what a real language does when a program performs
-one.
+And the caution from the world's introduction, which applies to everything here: these are
+statements about the Lean models written here, and about nothing else.
 "
 
 NewTheorem Cslib.LTS.IsSimulation.traces_subset stack_sim_counter

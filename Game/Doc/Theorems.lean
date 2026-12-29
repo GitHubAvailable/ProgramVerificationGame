@@ -242,8 +242,8 @@ TheoremDoc Cslib.LTS.MTr.stepL as "MTr.stepL" in "Invariants"
 /--
 `LTS.MTr.cons_iff : lts.MTr s₁ (μ :: μs) s₃ ↔ ∃ s₂, lts.Tr s₁ μ s₂ ∧ lts.MTr s₂ μs s₃`
 
-Peel one step off an execution, or build one on. Use it to exhibit a concrete behavior one
-transition at a time.
+Splits the first step off an execution, or adds one in front. Use it to prove that a concrete
+sequence can be performed, by giving its execution one transition at a time.
 -/
 TheoremDoc Cslib.LTS.MTr.cons_iff as "MTr.cons_iff" in "Refinement & Equivalence"
 

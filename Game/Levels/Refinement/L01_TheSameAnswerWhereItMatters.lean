@@ -9,11 +9,8 @@ Title "The Same Answer, Where It Matters"
 
 Introduction
 "
-*Optional branch.* Nothing in the core path depends on this world, and you can come back to it
-whenever you like.
-
-The question it asks is the one that comes up every time a component is rewritten: **may I
-replace this with that?** The answer is almost never a plain yes, and the interesting part is
+The question this world asks comes up every time a component is rewritten: **may I replace
+this with that?** The answer is almost never a plain yes, and the interesting part is
 what qualifies it.
 
 Start with the smallest version. Two ways to read an element out of a list:
