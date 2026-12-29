@@ -21,7 +21,8 @@ observation model,观察模型,
 sorted,排好序,appears as 排好序的 and 已排好序
 permutation,排列,
 cost model,开销模型,costs are annotations, never measured runtime
-monad homomorphism,monad 同态,keep "monad" untranslated
+monad,单子,"introduced once as 单子（monad）, with a one-line explanation"
+monad homomorphism,单子同态,
 induction hypothesis,归纳假设,
 goal,目标,
 hypothesis,假设,
