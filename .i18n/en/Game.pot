@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: Game v4.36.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28\n"
+"POT-Creation-Date: 2026-12-29\n"
 "Last-Translator: \n"
 "Language-Team: none\n"
 "Language: en\n"
@@ -1372,8 +1372,8 @@ msgstr ""
 #: Game/Doc/Theorems.lean:242
 msgid "§0\n"
 "\n"
-"Peel one step off an execution, or build one on. Use it to exhibit a concrete behavior one\n"
-"transition at a time."
+"Splits the first step off an execution, or adds one in front. Use it to prove that a concrete\n"
+"sequence can be performed, by giving its execution one transition at a time."
 msgstr ""
 
 #. §0: `LTS.mem_traces_iff : μs ∈ lts.traces s ↔ ∃ s', lts.MTr s μs s'`
@@ -5232,11 +5232,8 @@ msgstr ""
 #. def lookupChecked (xs : List ℕ) (i : ℕ) : Option ℕ := xs[i]?
 #. ```
 #: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:10
-msgid "*Optional branch.* Nothing in the core path depends on this world, and you can come back to it\n"
-"whenever you like.\n"
-"\n"
-"The question it asks is the one that comes up every time a component is rewritten: **may I\n"
-"replace this with that?** The answer is almost never a plain yes, and the interesting part is\n"
+msgid "The question this world asks comes up every time a component is rewritten: **may I replace\n"
+"this with that?** The answer is almost never a plain yes, and the interesting part is\n"
 "what qualifies it.\n"
 "\n"
 "Start with the smallest version. Two ways to read an element out of a list:\n"
@@ -5253,23 +5250,23 @@ msgid "*Optional branch.* Nothing in the core path depends on this world, and yo
 msgstr ""
 
 #. §0: `lookupChecked_agrees : i < xs.length → lookupChecked xs i = some (lookupRaw xs i)`
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:35
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:32
 msgid "§0\n"
 "\n"
 "On indices that are in range, the checked lookup returns exactly the unchecked one's answer."
 msgstr ""
 
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:42
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:39
 msgid "Show that on in-range indices the checked lookup agrees with the unchecked one."
 msgstr ""
 
 #. §0: `simp [lookupChecked, lookupRaw, List.getD, List.getElem?_eq_getElem h]`
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:45
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:42
 msgid "Unfold both definitions and use the in-range assumption to evaluate the indexing:\n"
 "§0."
 msgstr ""
 
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:49
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:46
 msgid "On its domain, the replacement computes what the original computed.\n"
 "\n"
 "Say exactly that and no more. The theorem does not claim the two functions are the same — they\n"
@@ -5375,7 +5372,7 @@ msgid "Now two systems with state. The specification is an abstract counter — 
 "\n"
 "Their states are not the same type, so there is nothing to compare directly. What *can* be\n"
 "compared is what an outsider sees: the sequences of operations each system is able to perform.\n"
-"That set is §2, and §3 is the notation this game uses for the\n"
+"That set is §2, and §3 is this game's shorthand for the\n"
 "implementation's traces from state §4.\n"
 "\n"
 "A word is a trace exactly when some execution performs it — so proving membership means\n"
@@ -5544,14 +5541,16 @@ msgid "§0 turns §1 into a statement about lengths. The specification's pop\n"
 "§3."
 msgstr ""
 
+#. §0: `()`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:72
 msgid "A one-step condition, checked on two operations, between systems with different state types.\n"
 "\n"
-"Notice what the relation had to do. It is not a function from one state space to the other —\n"
-"it is a relation, and nothing requires it to be injective or surjective. Many lists stand for\n"
-"the same count. That freedom is what makes simulations usable: the implementation may carry\n"
-"information the specification does not, as long as every step it takes is one the\n"
-"specification permits.\n"
+"Notice what the relation had to do. It is not a function from one state space to the other — it\n"
+"is a relation, and nothing requires it to be injective or surjective. Here every item is §0,\n"
+"so each count has exactly one list, but had the stack stored real items, many lists would stand\n"
+"for the same count and a relation of the same shape would still work. That freedom is what makes\n"
+"simulations usable: the implementation may carry information the specification does not, as long\n"
+"as every step it takes is one the specification permits.\n"
 "\n"
 "The next level turns this into the statement about behaviors it was built for."
 msgstr ""
@@ -5620,17 +5619,14 @@ msgid "A refinement between two systems with different state representations, an
 "* **Trace inclusion is one-directional.** The specification here happens to permit exactly the\n"
 "  same behaviors, but in general it may permit more.\n"
 "* **Simulation implies trace inclusion and is strictly stronger.** It demands a step-by-step\n"
-"  correspondence; trace inclusion only compares sets of words. Two systems can have the same\n"
-"  traces with no simulation between them, because a trace set forgets *when* a choice was\n"
-"  made.\n"
+"  correspondence; trace inclusion only compares sets of words. One system's traces can be\n"
+"  included in another's with no simulation between them, because a trace set forgets *when* a\n"
+"  choice was made.\n"
 "* **A simulation in one direction says nothing about the other.** Levels 6 and 7 exhibit a\n"
 "  pair where one direction holds and the other provably does not.\n"
 "\n"
-"And a caution that applies to everything in this world. These are statements about the Lean\n"
-"models written here, and about nothing else. A proof that this list-based stack refines this\n"
-"counter is not a proof about any C or Rust program, and a model in which a bad operation\n"
-"simply has no transition says nothing about what a real language does when a program performs\n"
-"one."
+"And the caution from the world's introduction, which applies to everything here: these are\n"
+"statements about the Lean models written here, and about nothing else."
 msgstr ""
 
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:8
@@ -5931,10 +5927,9 @@ msgid "A **bisimulation** is a single relation that works in both directions at 
 "\n"
 "§0\n"
 "\n"
-"Note that it is not *a simulation whose converse is also a simulation* — it is one relation\n"
-"required to answer challenges from both sides. That is strictly stronger than mutual\n"
-"simulation by two unrelated relations, and it is the right notion of *these two systems are\n"
-"interchangeable*.\n"
+"Note that it is **one** relation required to answer challenges from both sides: a simulation\n"
+"whose converse is also a simulation. That is strictly stronger than a simulation each way by two\n"
+"unrelated relations, and it is the right notion of *these two systems are interchangeable*.\n"
 "\n"
 "Go back to the stack and the counter. In Level 4 you showed that a list standing for its\n"
 "length simulates. Show now that the **same relation** is a bisimulation: not only can the\n"
@@ -5946,7 +5941,7 @@ msgid "A **bisimulation** is a single relation that works in both directions at 
 msgstr ""
 
 #. §0: `stack_bisim_counter : LTS.IsBisimulation stackImpl counterSpec (fun l n => l.length = n)`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:35
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:34
 msgid "§0\n"
 "\n"
 "The list-based stack and the counter specification are bisimilar under the relation that a\n"
@@ -5955,32 +5950,32 @@ msgstr ""
 
 #. §0: `stackImpl`
 #. §1: `counterSpec`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:43
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:42
 msgid "Show that *a list stands for its length* is a bisimulation between §0 and\n"
 "§1."
 msgstr ""
 
 #. §0: `intro l n hr μ`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:47
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:46
 msgid "Introduce the related states and the label: §0."
 msgstr ""
 
 #. §0: `refine ⟨fun l' htr => stack_sim_counter «{hr}» «{μ}» l' htr, ?_⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:49
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:48
 msgid "The first half is exactly the simulation you already proved. Supply it and keep the\n"
 "second: §0."
 msgstr ""
 
 #. §0: `intro n' htr`
 #. §1: `cases «{μ}»`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:52
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:51
 msgid "Now the new direction: the specification steps, and the implementation must answer.\n"
 "§0, then §1."
 msgstr ""
 
 #. §0: `() :: «{l}»`
 #. §1: `refine ⟨() :: «{l}», rfl, ?_⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:56
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:55
 msgid "A push. The implementation can always push, producing §0:\n"
 "§1, and then the lengths match."
 msgstr ""
@@ -5988,7 +5983,7 @@ msgstr ""
 #. §0: `simp [counterSpec] at «{htr}»`
 #. §1: `0 < «{n}»`
 #. §2: `obtain ⟨hpos, rfl⟩ := «{htr}»`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:61
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:60
 msgid "A pop. §0 gives you §1 and what the new count is;\n"
 "§2 names them."
 msgstr ""
@@ -6000,7 +5995,7 @@ msgstr ""
 #. §4: `omega`
 #. §5: `head :: tail`
 #. §6: `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at «{hr}»; omega⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:63
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:62
 msgid "Then split with §0, since the implementation needs a\n"
 "non-empty list to pop. The empty case contradicts §1 together with §2:\n"
 "§3, then §4. In the case §5, pop the head:\n"
@@ -6012,13 +6007,13 @@ msgstr ""
 #. §2: `«{hpos}»`
 #. §3: `head :: tail`
 #. §4: `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at «{hr}»; omega⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:69
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:68
 msgid "To answer, the implementation needs a non-empty list. Split with §0. The\n"
 "empty case contradicts §1 together with §2, and the non-empty case §3\n"
 "supplies the tail: §4."
 msgstr ""
 
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:76
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:75
 msgid "The stack and the counter are bisimilar. Neither can be distinguished from the other by any\n"
 "observer, however it interacts.\n"
 "\n"
@@ -6027,11 +6022,11 @@ msgid "The stack and the counter are bisimilar. Neither can be distinguished fro
 "replacement does nothing the specification forbids. Bisimulation promises it does nothing\n"
 "different at all.\n"
 "\n"
-"Both were proved from a local, one-step condition, over states that are not even the same\n"
-"type. The list carries strictly more information than the count — the identity of the items —\n"
-"and the relation simply ignores it. That is the sense in which the counter is an *abstraction*\n"
-"of the stack, and it is the same idea you met in World 1, now between two systems rather than\n"
-"between a machine and a program."
+"Both were proved from a local, one-step condition, over states that are not even the same type.\n"
+"Had the stack stored real items, the list would carry strictly more information than the count,\n"
+"the identity of the items, and a relation of the same shape would simply ignore it. That is the\n"
+"sense in which the counter is an *abstraction* of the stack, and it is the same idea you met in\n"
+"World 1, now between two systems rather than between a machine and a program."
 msgstr ""
 
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:8
@@ -6204,7 +6199,7 @@ msgid "From §0 the §1 is immediate:\n"
 "§2, then §3."
 msgstr ""
 
-#. §0: `d0 ≈ n0`
+#. §0: `d0 ≈[delayed, direct] n0`
 #. §1: `IsSWBisimulation.isWeakBisimulation`
 #. §2: `τ`
 #. §3: `Divergence`
@@ -6221,8 +6216,7 @@ msgid "The implementation and the specification are weakly bisimilar: §0, via\n
 "that produces it immediately. If termination matters, weak bisimilarity is not the relation\n"
 "that establishes it, and CSlib's §3 and §4 are where to look instead.\n"
 "\n"
-"One relation left to discuss, which is the one you have been using all along without being\n"
-"asked to choose it."
+"One level left, and this time you are not told which relation to prove."
 msgstr ""
 
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:8
@@ -6239,11 +6233,11 @@ msgid "Every level so far told you which relation to prove. This one does not; i
 "need to know about two pairs of systems, and leaves you to notice that the answers come from\n"
 "different places.\n"
 "\n"
-"**First.** A caller of the stack wants to know it cannot tell the stack from the counter —\n"
-"that they are **trace equivalent**, §0. You could try to compute\n"
-"both trace sets and compare them. You should not: you proved a bisimulation in Level 8, and\n"
-"§1 says bisimilar states have the same traces. Picking the strong\n"
-"relation first made the weak one free.\n"
+"**First.** Someone who only watches a log of the stack's operations wants to know they cannot\n"
+"tell the stack from the counter — that they are **trace equivalent**,\n"
+"§0. You could try to compute both trace sets and compare them.\n"
+"You should not: you proved a bisimulation in Level 8, and §1 says\n"
+"bisimilar states have the same traces. Picking the strong relation first made the weak one free.\n"
 "\n"
 "**Second.** Someone proposes replacing §2 with §3, on the grounds that\n"
 "they have the same traces — which they do. Show that they are nevertheless **not bisimilar**.\n"
@@ -6318,10 +6312,11 @@ msgid "Four relations, and the discipline for choosing between them.\n"
 "on a response — trace equivalence is not enough, and proving it would be proving something true\n"
 "that does not mean what you wanted.\n"
 "\n"
-"And the caveat from Level 5 one last time, because it is the easiest thing in this world to\n"
-"overclaim. Everything here is about the Lean models on this page. A relation between two\n"
-"models is evidence about two programs only to the extent that the models are faithful, and\n"
-"establishing *that* is a different kind of work than anything this game has asked you to do."
+"And the caveat from the world's introduction one last time, because it is the easiest thing in\n"
+"this world to overclaim. Everything here is about the Lean models written in this world. A\n"
+"relation between two models is evidence about two programs only to the extent that the models\n"
+"are faithful, and establishing *that* is a different kind of work than anything this game has\n"
+"asked you to do."
 msgstr ""
 
 #: Game/Levels/Refinement.lean:4

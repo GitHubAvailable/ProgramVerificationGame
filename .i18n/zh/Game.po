@@ -889,7 +889,7 @@ msgstr "§0 表示 §1 是 §2 的一个排列：元素相同、重数相同，�
 #. §1: `StackOp.pop`
 #: Game/Doc/Definitions.lean:181
 msgid "The operations observable at the interface of a stack: §0 and §1."
-msgstr "在栈的接口上可观察到的操作：§0 与 §1。"
+msgstr "栈的接口上可以观察到的操作：§0 和 §1。"
 
 #. §0: `n`
 #. §1: `push`
@@ -900,8 +900,7 @@ msgstr "在栈的接口上可观察到的操作：§0 与 §1。"
 #: Game/Doc/Definitions.lean:186
 msgid "The *specification* of World 5: an abstract counter. From §0 it can always §1 to §2,\n"
 "and it can §3 to §4 exactly when §5 is positive."
-msgstr "第 5 世界的*规约*：一个抽象计数器。从 §0 出发它总能 §1 到 §2，\n"
-"而只有当 §5 为正时才能 §3 到 §4。"
+msgstr "世界 5 的规约：一个抽象的计数器。从 §0 出发，它总能通过 §1 到达 §2；只有当 §5 为正时，才能通过 §3 到达 §4。"
 
 #. §0: `l`
 #. §1: `push`
@@ -910,8 +909,7 @@ msgstr "第 5 世界的*规约*：一个抽象计数器。从 §0 出发它总�
 #: Game/Doc/Definitions.lean:192
 msgid "The *implementation* of World 5: a stack held as a list. From §0 it can always §1, and it\n"
 "can §2 exactly when §3 is non-empty. Note its state type differs from the specification's."
-msgstr "第 5 世界的*实现*：以列表保存的栈。从 §0 出发它总能 §1，\n"
-"而只有当 §3 非空时才能 §2。注意它的状态类型与规约的并不相同。"
+msgstr "世界 5 的实现：用列表保存的栈。从 §0 出发，它总能执行 §1；只有当 §3 非空时，才能执行 §2。注意它的状态类型与规约的不同。"
 
 #. §0: `Cslib.LTS.traces s`
 #. §1: `s`
@@ -919,22 +917,21 @@ msgstr "第 5 世界的*实现*：以列表保存的栈。从 §0 出发它总�
 msgid "§0 is the set of label sequences the system can actually perform starting\n"
 "from §1. It is the *observation model*: two states with the same traces are\n"
 "indistinguishable to someone who only watches the labels."
-msgstr "§0 是系统从 §1 出发实际能走出的标号序列之集合。\n"
-"它就是*观察模型*：两个迹相同的状态，对一个只看标号的观察者而言无从分辨。"
+msgstr "§0 是系统从 §1 出发实际能执行的标号序列构成的集合。它就是**观察模型**：两个迹相同的状态，对于只看标号的观察者来说无法区分。"
 
 #. §0: `implTraces l`
 #. §1: `l`
 #: Game/Doc/Definitions.lean:205
 msgid "§0 is the set of operation sequences the stack implementation can perform from\n"
 "stack §1."
-msgstr "§0 是栈的实现从栈 §1 出发能执行的操作序列之集合。"
+msgstr "§0 是栈的实现从栈 §1 出发能执行的操作序列构成的集合。"
 
 #. §0: `specTraces n`
 #. §1: `n`
 #: Game/Doc/Definitions.lean:211
 msgid "§0 is the set of operation sequences the counter specification permits from\n"
 "count §1."
-msgstr "§0 是计数器规约从计数 §1 出发所允许的操作序列之集合。"
+msgstr "§0 是计数器规约从计数 §1 出发允许的操作序列构成的集合。"
 
 #. §0: `Cslib.LTS.IsSimulation lts₁ lts₂ r`
 #. §1: `r`
@@ -953,11 +950,9 @@ msgid "§0 says §1 is a simulation: whenever §2 and §3\n"
 "\n"
 "The direction matters. A simulation says the *second* system can match the first, so it bounds\n"
 "the first system's behavior by the second's."
-msgstr "§0 表示 §1 是一个模拟关系：只要 §2 且 §3\n"
-"沿 §4 走一步到 §5，状态 §6 就能以一步 §7 应答，到达某个 §8，并且 §9 重新成立。\n"
+msgstr "§0 表示 §1 是一个模拟：只要 §2 成立，且 §3 经一步 §4 到达 §5，状态 §6 就能用一步 §7 来匹配，到达某个 §8，并且 §9 再次成立。\n"
 "\n"
-"方向很要紧。模拟关系说的是*第二个*系统能跟上第一个，因此它用第二个系统的行为\n"
-"界定了第一个系统的行为。"
+"方向很重要。模拟说的是第二个系统能跟上第一个，所以它用第二个系统的行为限制了第一个系统的行为。"
 
 #. §0: `Int`
 #. §1: `ℤ`
@@ -1084,9 +1079,7 @@ msgstr "§0 是直接写出的插入排序：先对尾部排序，再把首元�
 msgid "§0 reads the §1-th element of §2, returning §3 when the index is out of\n"
 "range — the behaviour of a language without bounds checks, modelled as a total Lean function\n"
 "with a documented default."
-msgstr "§0 读出 §2 的第 §1 个元素，下标越界时返回 §3——\n"
-"这是不做边界检查的语言的行为，这里建模成一个带有明确默认值的\n"
-"全函数。"
+msgstr "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3。这是没有边界检查的语言的行为，这里把它建模成一个处处有定义、默认值有明确说明的 Lean 函数。"
 
 #. §0: `lookupChecked xs i`
 #. §1: `i`
@@ -1095,15 +1088,14 @@ msgstr "§0 读出 §2 的第 §1 个元素，下标越界时返回 §3——\n"
 #: Game/Doc/Definitions.lean:325
 msgid "§0 reads the §1-th element of §2 and returns §3 when the index is out\n"
 "of range, so that a caller cannot mistake a failure for data."
-msgstr "§0 读出 §2 的第 §1 个元素，下标越界时返回 §3，\n"
-"这样调用方就不会把一次失败误当成数据。"
+msgstr "§0 读取 §2 的第 §1 个元素，下标越界时返回 §3，这样调用者就不会把失败误当成数据。"
 
 #. §0: `a`
 #. §1: `b`
 #. §2: `c`
 #: Game/Doc/Definitions.lean:331
 msgid "The observable actions of World 5's choice systems: §0, then one of §1 and §2."
-msgstr "第五世界两个选择系统的可观察动作：§0，然后是 §1 与 §2 之一。"
+msgstr "世界 5 中两个选择系统的可观察动作：§0，然后是 §1 或 §2。"
 
 #. §0: `a`
 #. §1: `l1`
@@ -1112,8 +1104,7 @@ msgstr "第五世界两个选择系统的可观察动作：§0，然后是 §1 �
 #: Game/Doc/Definitions.lean:336
 msgid "States of the system that chooses *after* its §0-step: from §1 both §2 and §3 are still\n"
 "available."
-msgstr "在 §0 步*之后*才做选择的那个系统的状态：从 §1 出发 §2 与 §3 都仍然\n"
-"可选。"
+msgstr "在 §0 步之后才做选择的系统的状态：在 §1 处，§2 和 §3 仍然都可以选。"
 
 #. §0: `a`
 #. §1: `a`
@@ -1123,14 +1114,13 @@ msgstr "在 §0 步*之后*才做选择的那个系统的状态：从 §1 出发
 #: Game/Doc/Definitions.lean:342
 msgid "States of the system that chooses *during* its §0-step: two different §1-transitions leave\n"
 "§2, one already committed to §3 and one to §4."
-msgstr "在 §0 步*之中*就做选择的那个系统的状态：有两条不同的 §1 转移离开\n"
-"§2，一条已经承诺 §3，另一条已经承诺 §4。"
+msgstr "在 §0 步当中就做选择的系统的状态：从 §2 出发有两个不同的 §1 转移，一个已经选定了 §3，另一个选定了 §4。"
 
 #. §0: `chooseLate`
 #. §1: `a`
 #: Game/Doc/Definitions.lean:348
 msgid "§0 keeps both continuations open until after the §1."
-msgstr "§0 把两条后续都保留到 §1 之后。"
+msgstr "§0 把两种后续都保留到 §1 之后。"
 
 #. §0: `chooseEarly`
 #. §1: `a`
@@ -1138,8 +1128,7 @@ msgstr "§0 把两条后续都保留到 §1 之后。"
 #: Game/Doc/Definitions.lean:353
 msgid "§0 commits to a continuation as part of the §1. It offers an observer the same\n"
 "words as §2 and is nevertheless not interchangeable with it."
-msgstr "§0 在 §1 的同时就承诺了一条后续。它提供给观察者的字符串\n"
-"与 §2 完全相同，却仍然不能与它互换。"
+msgstr "§0 在做 §1 的同时就选定了后续。它向观察者提供的序列与 §2 完全相同，却仍然不能与它互换。"
 
 #. §0: `matchEL`
 #. §1: `chooseEarly`
@@ -1147,31 +1136,29 @@ msgstr "§0 在 §1 的同时就承诺了一条后续。它提供给观察者的
 #: Game/Doc/Definitions.lean:359
 msgid "§0 relates each state of §1 to the state of §2 with the same\n"
 "remaining behavior. It is a simulation in that direction, and no relation is one in the other."
-msgstr "§0 把 §1 的每个状态与 §2 中剩余行为相同的状态关联起来。\n"
-"它在这个方向上是一个模拟，而反方向上没有任何关系是模拟。"
+msgstr "§0 把 §1 的每个状态与 §2 中剩余行为相同的状态关联起来。它在这个方向上是一个模拟，而在另一个方向上，没有任何关系是模拟。"
 
 #. §0: `Cslib.HasTau Label`
 #. §1: `τ`
 #: Game/Doc/Definitions.lean:365
 msgid "§0 marks one label §1 as internal — a step the system really takes that an\n"
 "observer cannot detect. Weak bisimilarity is bisimilarity that ignores such steps."
-msgstr "§0 把一个标号 §1 标记为内部的——系统确实迈出、但观察者\n"
-"无法察觉的一步。弱双模拟就是忽略这类步骤的双模拟。"
+msgstr "§0 把一个标号 §1 标记为内部标号：系统确实走了这一步，但观察者无法察觉。弱双模拟等价就是忽略这类步骤的双模拟等价。"
 
 #. §0: `tau`
 #. §1: `τ`
 #. §2: `out`
 #: Game/Doc/Definitions.lean:371
 msgid "Labels with an internal action: §0, which is §1, and the observable §2."
-msgstr "带有内部动作的标号：§0，也就是 §1，以及可观察的 §2。"
+msgstr "带有内部动作的标号：§0（即 §1）和可观察的 §2。"
 
 #: Game/Doc/Definitions.lean:376
 msgid "States of the implementation that does one invisible step before producing its output."
-msgstr "那个在产出输出之前先做一步不可见工作的实现的状态。"
+msgstr "先做一步不可见的工作、再产生输出的实现的状态。"
 
 #: Game/Doc/Definitions.lean:381
 msgid "States of the specification, which produces its output immediately."
-msgstr "那个立刻产出输出的规约的状态。"
+msgstr "规约的状态，规约会立即产生输出。"
 
 #. §0: `delayed`
 #. §1: `d0 -τ→ d1 -out→ d2`
@@ -1183,7 +1170,7 @@ msgstr "§0 执行 §1：先做内部准备，再给出可见的输出。"
 #. §1: `n0 -out→ n1`
 #: Game/Doc/Definitions.lean:391
 msgid "§0 performs §1: the output, with no preparation."
-msgstr "§0 执行 §1：直接输出，没有任何准备。"
+msgstr "§0 执行 §1：直接输出，不做任何准备。"
 
 #. §0: `matchDN`
 #. §1: `d0`
@@ -1192,8 +1179,7 @@ msgstr "§0 执行 §1：直接输出，没有任何准备。"
 #: Game/Doc/Definitions.lean:396
 msgid "§0 relates both §1 and §2 to §3, because the step between them is invisible. It\n"
 "is a weak bisimulation, not a bisimulation."
-msgstr "§0 把 §1 和 §2 都与 §3 关联，因为它们之间的那一步不可见。\n"
-"它是一个弱双模拟，而不是双模拟。"
+msgstr "§0 把 §1 和 §2 都与 §3 关联，因为它们之间的那一步看不见。它是弱双模拟，而不是双模拟。"
 
 #. §0: `Cslib.LTS.IsBisimulation lts₁ lts₂ r`
 #: Game/Doc/Definitions.lean:402
@@ -1201,10 +1187,7 @@ msgid "§0 requires one relation to answer challenges from **both**\n"
 "systems: every step of either side is matched by a step of the other on the same label,\n"
 "landing in related states. It is strictly stronger than a simulation each way by two unrelated\n"
 "relations."
-msgstr "§0 要求同一个关系应对**两边**系统的挑战：\n"
-"任一边的每一步，都被另一边同标号的一步所匹配，\n"
-"并落在仍然相关的状态上。它严格强于由两个互不相干的关系给出的\n"
-"双向模拟。"
+msgstr "§0 要求同一个关系应对**两边**系统的挑战：任何一边的每一步，都由另一边同一标号的一步来匹配，并到达相关的状态。它严格强于用两个互不相关的关系分别在两个方向上模拟。"
 
 #. §0: `Cslib.LTS.Bisimilarity lts₁ lts₂ s₁ s₂`
 #. §1: `s₁`
@@ -1212,17 +1195,14 @@ msgstr "§0 要求同一个关系应对**两边**系统的挑战：\n"
 #: Game/Doc/Definitions.lean:410
 msgid "§0 says *some* bisimulation relates §1 and §2. It is\n"
 "the largest bisimulation, so exhibiting any one of them establishes it."
-msgstr "§0 说*存在某个*双模拟关联 §1 与 §2。它是\n"
-"最大的双模拟，所以给出其中任何一个就足以确立它。"
+msgstr "§0 说存在某个双模拟把 §1 和 §2 关联起来。它是最大的双模拟，所以给出任意一个双模拟就能确立它。"
 
 #. §0: `Cslib.LTS.TraceEq lts₁ lts₂ s₁ s₂`
 #: Game/Doc/Definitions.lean:416
 msgid "§0 says the two states offer an observer exactly the same\n"
 "words. Bisimilarity implies it; it does not imply bisimilarity, because a trace set forgets\n"
 "*when* a choice was made."
-msgstr "§0 说这两个状态提供给观察者的字符串完全相同。\n"
-"双模拟蕴涵它；它不蕴涵双模拟，因为迹集合会忘掉\n"
-"选择是*何时*做出的。"
+msgstr "§0 说这两个状态向观察者提供的序列完全相同。由双模拟等价可以推出它，但由它推不出双模拟等价，因为迹集合丢掉了选择是在什么时候做出的。"
 
 #. §0: `Cslib.LTS.STr lts s μ s'`
 #. §1: `μ`
@@ -1230,8 +1210,7 @@ msgstr "§0 说这两个状态提供给观察者的字符串完全相同。\n"
 #: Game/Doc/Definitions.lean:423
 msgid "§0 is the *saturated* transition relation: a §1-step with any amount\n"
 "of internal work allowed before and after, and §2 itself answerable by standing still."
-msgstr "§0 是*饱和*转移关系：一步 §1，前后允许夹杂任意多的\n"
-"内部工作，而 §2 本身可以用原地不动来应答。"
+msgstr "§0 是**饱和**转移关系：一步 §1，前后允许有任意多的内部工作，而 §2 步本身可以用原地不动来匹配。"
 
 #. §0: `Cslib.LTS.IsSWBisimulation`
 #. §1: `IsSWBisimulation.isWeakBisimulation`
@@ -1240,9 +1219,7 @@ msgstr "§0 是*饱和*转移关系：一步 §1，前后允许夹杂任意多�
 msgid "§0 is CSlib's convenient form of weak bisimulation: the challenge is\n"
 "a single transition and the answer is a saturated one. §1\n"
 "turns it into §2."
-msgstr "§0 是 CSlib 给出的便于使用的弱双模拟形式：挑战是\n"
-"单独一个转移，而应答是一个饱和转移。§1\n"
-"把它转成 §2。"
+msgstr "§0 是 CSlib 中方便使用的弱双模拟形式：挑战是单个转移，用来应对的是一个饱和转移。§1 把它转换成 §2。"
 
 #. §0: `FLTS.mtr_nil_eq : flts.mtr s [] = s`
 #: Game/Doc/Theorems.lean:21
@@ -1367,8 +1344,7 @@ msgid "§0\n"
 msgstr "§0\n"
 "§1\n"
 "\n"
-"**白得的精化。** 一旦你给出了一个把实现状态与规约状态关联起来的模拟关系，\n"
-"实现的每一个行为就都是规约所允许的行为。你从不需要直接对整条迹做推理。"
+"**白得的精化。**一旦给出一个把实现状态和规约状态关联起来的模拟，实现的每种行为就都是规约允许的行为。你从来不需要直接对整个迹进行推理。"
 
 #. §0: `le_total : a ≤ b ∨ b ≤ a`
 #: Game/Doc/Theorems.lean:122
@@ -1542,12 +1518,11 @@ msgstr "§0\n"
 #: Game/Doc/Theorems.lean:242
 msgid "§0\n"
 "\n"
-"Peel one step off an execution, or build one on. Use it to exhibit a concrete behavior one\n"
-"transition at a time."
+"Splits the first step off an execution, or adds one in front. Use it to prove that a concrete\n"
+"sequence can be performed, by giving its execution one transition at a time."
 msgstr "§0\n"
 "\n"
-"从一段执行上剥下一步，或者往上搭一步。用它可以一个转移一个转移地\n"
-"给出一条具体的行为。"
+"从一段执行的开头取下第一步，或在开头加上一步。要证明某个具体序列能被执行，用它逐步给出这段执行即可。"
 
 #. §0: `LTS.mem_traces_iff : μs ∈ lts.traces s ↔ ∃ s', lts.MTr s μs s'`
 #: Game/Doc/Theorems.lean:250
@@ -1557,8 +1532,7 @@ msgid "§0\n"
 "producing the execution."
 msgstr "§0\n"
 "\n"
-"一个字符串是迹，当且仅当某段执行把它走完。因此证明它属于迹集合，就意味着\n"
-"把那段执行拿出来。"
+"能由某段执行走完的序列就是迹。因此要证明某个序列属于迹集合，就要给出这段执行。"
 
 #. §0: `List.pairwise_cons : (x :: xs).Pairwise r ↔ (∀ y ∈ xs, r x y) ∧ xs.Pairwise r`
 #: Game/Doc/Theorems.lean:260
@@ -1673,7 +1647,7 @@ msgid "§0\n"
 "A §1-challenge may be answered by standing still: doing nothing is a saturated §2-step."
 msgstr "§0\n"
 "\n"
-"一个 §1 挑战可以用原地不动来应答：什么都不做就是一步饱和的 §2。"
+"一个 §1 挑战可以用原地不动来应对：什么都不做，就是一个饱和的 §2 步。"
 
 #. §0: `LTS.STr.single : lts.Tr s μ s' → lts.STr s μ s'`
 #: Game/Doc/Theorems.lean:345
@@ -1682,7 +1656,7 @@ msgid "§0\n"
 "Any real transition is in particular a saturated one, with no internal work around it."
 msgstr "§0\n"
 "\n"
-"任何真实的转移本身就是一个饱和转移，只是前后没有夹杂内部工作。"
+"任何真实的转移都是一个饱和转移，只是前后没有内部工作。"
 
 #. §0: `delayed_out_step : delayed.STr d0 out d2`
 #. §1: `d0`
@@ -1694,8 +1668,7 @@ msgid "§0\n"
 "composite with which the delayed implementation answers the specification's immediate output."
 msgstr "§0\n"
 "\n"
-"§1 可以走出一步饱和的 §2：先是那步不可见的，再是可见的。延迟实现\n"
-"正是用这个复合步骤来应答规约那一下立即的输出。"
+"§1 可以走一个饱和的 §2 转移：先走不可见的一步，再走可见的一步。延迟的实现正是用这个组合步骤，来匹配规约立即给出的输出。"
 
 #. §0: `LTS.IsBisimulation.isSimulation : IsBisimulation lts₁ lts₂ r → IsSimulation lts₁ lts₂ r`
 #: Game/Doc/Theorems.lean:360
@@ -1705,8 +1678,7 @@ msgid "§0\n"
 "This is how a proof that no simulation exists rules out bisimulation too."
 msgstr "§0\n"
 "\n"
-"双模拟能应答两个方向的挑战，所以特别地也能应答一个方向的。\n"
-"一个「不存在模拟」的证明，正是这样同时排除掉双模拟的。"
+"双模拟能应对两个方向的挑战，所以当然也能应对其中一个方向的挑战。证明不存在模拟，正是这样同时排除了双模拟。"
 
 #. §0: `LTS.IsBisimulation.traceEq : IsBisimulation lts₁ lts₂ r → r s₁ s₂ → s₁ ~tr[lts₁,lts₂] s₂`
 #: Game/Doc/Theorems.lean:369
@@ -1716,7 +1688,7 @@ msgid "§0\n"
 "weak one free."
 msgstr "§0\n"
 "\n"
-"双模拟的状态提供给观察者的字符串相同。先证明那个强关系，弱的那个就白得了。"
+"双模拟等价的状态向观察者提供相同的序列。先证明强的关系，弱的关系就自然得到了。"
 
 #: Game/Levels/Behavior/L01_ReadingAWord.lean:8
 msgid "Reading a Word"
@@ -6031,18 +6003,15 @@ msgstr "到目前为止，每次只用一种方法。本世界把它们用在同
 
 #: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:8
 msgid "The Same Answer, Where It Matters"
-msgstr "在要紧的地方给出同样的答案"
+msgstr "要紧之处，答案相同"
 
 #. §0: ```
 #. def lookupRaw     (xs : List ℕ) (i : ℕ) : ℕ        := xs.getD i 0
 #. def lookupChecked (xs : List ℕ) (i : ℕ) : Option ℕ := xs[i]?
 #. ```
 #: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:10
-msgid "*Optional branch.* Nothing in the core path depends on this world, and you can come back to it\n"
-"whenever you like.\n"
-"\n"
-"The question it asks is the one that comes up every time a component is rewritten: **may I\n"
-"replace this with that?** The answer is almost never a plain yes, and the interesting part is\n"
+msgid "The question this world asks comes up every time a component is rewritten: **may I replace\n"
+"this with that?** The answer is almost never a plain yes, and the interesting part is\n"
 "what qualifies it.\n"
 "\n"
 "Start with the smallest version. Two ways to read an element out of a list:\n"
@@ -6056,42 +6025,37 @@ msgid "*Optional branch.* Nothing in the core path depends on this world, and yo
 "a claim about the inputs where both behave: **when the index is in range, the checked version\n"
 "returns exactly what the raw version returns.** That is **conditional functional equivalence**,\n"
 "and the condition is the whole content of it."
-msgstr "*可选分支。*核心路线没有任何部分依赖本世界，你可以随时再回来。\n"
+msgstr "本世界的问题，每次重写组件时都会遇到：**能不能用这个替换那个？**答案几乎从来不是一句简单的“能”，有意思的是答案附带的限定条件。\n"
 "\n"
-"它问的问题，是每次有组件被重写时都会冒出来的那个：**我可以拿这个替换那个吗？**\n"
-"答案几乎从来不是一句干脆的「可以」，而有意思的部分正是那些限定条件。\n"
-"\n"
-"从最小的版本开始。从列表里读出一个元素的两种办法：\n"
+"先看最小的例子。从列表中读取元素的两种方式：\n"
 "\n"
 "§0\n"
 "\n"
-"第一种是不做边界检查的语言给你的：越界时它悄悄递回一个默认值。第二种则报告这次失败。\n"
+"第一种是没有边界检查的语言提供的：下标越界时，它悄悄返回一个默认值。第二种则会报告失败。\n"
 "\n"
-"它们连返回类型都不相同，所以*相等*这个说法用不上。用得上的是一个关于两者都正常工作的\n"
-"那些输入的论断：**当下标在范围内时，带检查的版本返回的恰好就是不带检查的版本所返回的。**\n"
-"这就是**条件函数等价**，而那个条件就是它的全部内容。"
+"两者连返回类型都不同，所以谈不上“相等”。能谈的是关于两者都正常工作的那些输入的论断：**下标在范围内时，带检查的版本返回的恰好就是不带检查的版本返回的值。**这就是**有条件的函数等价**，而条件就是它的全部内容。"
 
 #. §0: `lookupChecked_agrees : i < xs.length → lookupChecked xs i = some (lookupRaw xs i)`
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:35
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:32
 msgid "§0\n"
 "\n"
 "On indices that are in range, the checked lookup returns exactly the unchecked one's answer."
 msgstr "§0\n"
 "\n"
-"在范围内的下标上，带检查的读取返回的恰好是不带检查那个的答案。"
+"下标在范围内时，带检查的读取返回的恰好是不带检查的读取给出的答案。"
 
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:42
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:39
 msgid "Show that on in-range indices the checked lookup agrees with the unchecked one."
-msgstr "证明在范围内的下标上，带检查的读取与不带检查的一致。"
+msgstr "证明下标在范围内时，带检查的读取与不带检查的读取结果一致。"
 
 #. §0: `simp [lookupChecked, lookupRaw, List.getD, List.getElem?_eq_getElem h]`
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:45
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:42
 msgid "Unfold both definitions and use the in-range assumption to evaluate the indexing:\n"
 "§0."
-msgstr "把两个定义都展开，并用「在范围内」这条假设把取下标求值出来：\n"
+msgstr "展开两个定义，并用“下标在范围内”这个假设算出取下标的结果：\n"
 "§0。"
 
-#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:49
+#: Game/Levels/Refinement/L01_TheSameAnswerWhereItMatters.lean:46
 msgid "On its domain, the replacement computes what the original computed.\n"
 "\n"
 "Say exactly that and no more. The theorem does not claim the two functions are the same — they\n"
@@ -6100,12 +6064,11 @@ msgid "On its domain, the replacement computes what the original computed.\n"
 "\n"
 "That qualified form is what *equivalence* almost always means in practice, and the next level\n"
 "is about the part the qualification leaves out."
-msgstr "在它的定义域上，替换者算出的正是原来那个所算出的。\n"
+msgstr "在它的定义域上，替换后的函数计算出的正是原函数计算出的结果。\n"
 "\n"
-"就说这么多，不要多说。这个定理并没有论断两个函数相同——它们不相同，也不可能相同，\n"
-"因为其中一个能报告失败。它论断的是：一个只会传入范围内下标的调用方，分辨不出它们。\n"
+"只说这些，不多说。这个定理并没有说两个函数相同：它们不相同，也不可能相同，因为其中一个会报告失败。它说的是，只传入范围内下标的调用者无法区分它们。\n"
 "\n"
-"这种带限定的形式，几乎就是实践中*等价*一词的含义，而下一关讲的是这份限定所留在外面的那部分。"
+"这种带限定的形式，几乎就是实践中“等价”的意思。下一关讲的是这个限定没有覆盖的部分。"
 
 #: Game/Levels/Refinement/L02_SafetyIsADifferentClaim.lean:8
 msgid "Safety Is a Different Claim"
@@ -6134,20 +6097,13 @@ msgid "Level 1 said the checked lookup behaves like the raw one **where the raw 
 "the compiler inferred could never happen. It is not an error return that can be compared with\n"
 "§1, and §2 is not a model of it. §3 is a total Lean function with a\n"
 "documented default, and the theorems here are about that."
-msgstr "第一关说的是带检查的读取在**不带检查那个有意义的地方**与它表现一致。\n"
-"它对其他那些下标什么也没说——而其他那些下标正是有人要做这次更改的原因。\n"
+msgstr "第 1 关说的是，带检查的读取**在不带检查的读取有意义的地方**与它表现一致。对于其他下标，它什么也没说，而这些下标正是人们做这个改动的原因。\n"
 "\n"
-"所以这是第二个论断，它独立于第一个：越界时，带检查的读取返回 §0。\n"
-"它不编造一个值，也不返回某种调用方可能误当成数据的东西。\n"
+"所以这里是第二个论断，它与第一个相互独立：越界时，带检查的读取返回 §0。它不会编造一个值，也不会返回调用者可能误当成数据的东西。\n"
 "\n"
-"两条分开的性质，而它们为什么不能合并，值得说准确。*前置条件之下的行为保持*讲的是与你所替换掉的\n"
-"那个东西保持一致。*安全性*讲的是在你所替换掉的那个东西本来就无事可做的地方你做什么。\n"
-"一个替换者可以有前者而无后者，也可以有后者而无前者。\n"
+"这是两条不同的性质，值得把它们为什么不能合并说清楚。“前置条件下保持行为”讲的是与被替换的东西保持一致。“安全性”讲的是在被替换的东西本来就无法给出合理结果的地方，你会怎么做。一个替换可以有前者而没有后者，也可以有后者而没有前者。\n"
 "\n"
-"一句提醒，因为这个例子是对一个真实情形的建模。在 C 里，读到数组末尾之外是**未定义行为**：\n"
-"程序可能返回一个值，可能崩溃，也可能做出编译器推断永远不会发生的事。它不是一个可以拿来与\n"
-"§1 作比较的错误返回，而 §2 也不是它的模型。§3 是一个带有明确默认值的全 Lean 函数，\n"
-"而这里的定理讲的是那个。"
+"提醒一句，因为这个例子模拟的是真实情形。在 C 中，读取数组末尾之后的位置是**未定义行为**：程序可能返回一个值，可能崩溃，也可能做出编译器认为永远不会发生的事。它不是一个可以拿来和 §1 比较的错误返回值，§2 也不是它的模型。§3 是一个处处有定义、默认值有明确说明的 Lean 函数，这里的定理讲的就是它。"
 
 #. §0: `lookupChecked_none : xs.length ≤ i → lookupChecked xs i = none`
 #: Game/Levels/Refinement/L02_SafetyIsADifferentClaim.lean:32
@@ -6161,7 +6117,7 @@ msgstr "§0\n"
 #. §0: `none`
 #: Game/Levels/Refinement/L02_SafetyIsADifferentClaim.lean:39
 msgid "Show that the checked lookup returns §0 on every out-of-range index."
-msgstr "证明带检查的读取在每个越界下标上都返回 §0。"
+msgstr "证明对每个越界的下标，带检查的读取都返回 §0。"
 
 #. §0: `simp [lookupChecked]`
 #. §1: `omega`
@@ -6169,7 +6125,7 @@ msgstr "证明带检查的读取在每个越界下标上都返回 §0。"
 #: Game/Levels/Refinement/L02_SafetyIsADifferentClaim.lean:42
 msgid "Unfold the definition: §0. What is left is the arithmetic side\n"
 "condition, which §1 discharges from §2."
-msgstr "把定义展开：§0。剩下的是那个算术旁条件，由 §1 从 §2 把它了结。"
+msgstr "展开定义：§0。剩下的是一个算术附加条件，§1 可以用 §2 完成它。"
 
 #: Game/Levels/Refinement/L02_SafetyIsADifferentClaim.lean:47
 msgid "The replacement is safe, and that is a different theorem from the replacement being faithful.\n"
@@ -6180,12 +6136,11 @@ msgid "The replacement is safe, and that is a different theorem from the replace
 "\n"
 "From here on the systems have state, the observations are sequences rather than single\n"
 "answers, and *behaves the same* needs a much more careful definition."
-msgstr "替换者是安全的，而这与「替换者是忠实的」是两个不同的定理。\n"
+msgstr "替换是安全的，而这与替换是忠实的是两个不同的定理。\n"
 "\n"
-"每当你论证某个组件可以顶替另一个时，都把这两件事分开。*它表现相同*和*它失败得体面*都值得拥有，\n"
-"两者谁也不蕴涵谁，而把它们混为一谈，正是一次迁移凭一半证据就被签字放行的来由。\n"
+"每当你论证一个组件可以代替另一个时，都要把这两件事分开。“行为相同”和“出错时处理得当”都很有价值，两者谁也推不出谁；把它们混为一谈，就会让一次迁移只凭一半证据就获得批准。\n"
 "\n"
-"从这里起，系统带有状态，观察结果是序列而不是单个答案，而*表现相同*需要一个仔细得多的定义。"
+"从这里开始，系统有了状态，观察到的是序列而不是单个答案，“行为相同”也需要更仔细的定义。"
 
 #: Game/Levels/Refinement/L03_WhatAnObserverSees.lean:8
 msgid "What an Observer Sees"
@@ -6222,7 +6177,7 @@ msgid "Now two systems with state. The specification is an abstract counter — 
 "\n"
 "Their states are not the same type, so there is nothing to compare directly. What *can* be\n"
 "compared is what an outsider sees: the sequences of operations each system is able to perform.\n"
-"That set is §2, and §3 is the notation this game uses for the\n"
+"That set is §2, and §3 is this game's shorthand for the\n"
 "implementation's traces from state §4.\n"
 "\n"
 "A word is a trace exactly when some execution performs it — so proving membership means\n"
@@ -6231,24 +6186,21 @@ msgid "Now two systems with state. The specification is an abstract counter — 
 "§6\n"
 "\n"
 "Show that pushing twice and popping once is something the empty stack can do."
-msgstr "现在是两个带状态的系统。规约是一个抽象的计数器——它只记住存了多少件东西：\n"
+msgstr "现在来看两个有状态的系统。规约是一个抽象的计数器，它只记住存了多少个元素：\n"
 "\n"
 "§0\n"
 "\n"
-"实现把这些东西放在一个列表里：\n"
+"实现把这些元素存在一个列表里：\n"
 "\n"
 "§1\n"
 "\n"
-"它们的状态不是同一个类型，所以没有什么可以直接比较。*可以*比较的是外部看到的东西：\n"
-"每个系统有能力执行的操作序列。那个集合是 §2，而 §3 是本游戏用来表示实现从状态 §4\n"
-"出发的迹的记号。\n"
+"它们的状态不是同一个类型，所以没法直接比较。能比较的是外部看到的东西：每个系统能够执行的操作序列。这个集合就是 §2，§3 是本游戏对实现从状态 §4 出发的迹的简写。\n"
 "\n"
-"一个字符串是迹，当且仅当某段执行把它走完——所以证明它属于迹集合，意味着把那段执行拿出来。\n"
-"§5 让你一步一步地给出它：\n"
+"能由某段执行走完的序列就是迹。所以要证明某个序列属于迹集合，就要给出这段执行。§5 让你一步一步地给出它：\n"
 "\n"
 "§6\n"
 "\n"
-"表明「压入两次、弹出一次」是空栈做得到的事。"
+"证明“压入两次、弹出一次”是空栈能做到的。"
 
 #. §0: `stack_trace_example : [StackOp.push, StackOp.push, StackOp.pop] ∈ implTraces []`
 #: Game/Levels/Refinement/L03_WhatAnObserverSees.lean:46
@@ -6257,12 +6209,12 @@ msgid "§0\n"
 "A concrete behavior of the list-based stack, exhibited by the execution that performs it."
 msgstr "§0\n"
 "\n"
-"基于列表的栈的一条具体行为，由执行它的那段运行给出。"
+"用列表实现的栈的一种具体行为，由产生它的执行给出。"
 
 #. §0: `push, push, pop`
 #: Game/Levels/Refinement/L03_WhatAnObserverSees.lean:53
 msgid "Show that §0 is a behavior the empty list-based stack can exhibit."
-msgstr "表明 §0 是空的、基于列表的栈能表现出的一条行为。"
+msgstr "证明 §0 是用列表实现的空栈能表现出的一种行为。"
 
 #. §0: `traces`
 #. §1: `rw [Cslib.LTS.mem_traces_iff]`
@@ -6271,8 +6223,7 @@ msgstr "表明 §0 是空的、基于列表的栈能表现出的一条行为。"
 msgid "Membership in §0 means some execution performs the word.\n"
 "§1 turns the goal into that existential, and the state it ends\n"
 "in is a one-element stack: §2."
-msgstr "属于 §0 意味着某段执行把这个字符串走完。§1 把目标变成那个存在陈述，\n"
-"而它停在的状态是一个单元素的栈：§2。"
+msgstr "属于 §0 意味着有某段执行走完了这个序列。§1 把目标变成这个存在命题，而执行停在一个只有一个元素的栈上：§2。"
 
 #. §0: `rw [Cslib.LTS.MTr.cons_iff]`
 #. §1: `[()]`
@@ -6280,19 +6231,19 @@ msgstr "属于 §0 意味着某段执行把这个字符串走完。§1 把目标
 #: Game/Levels/Refinement/L03_WhatAnObserverSees.lean:61
 msgid "Now peel off the steps. §0 asks for the state after the\n"
 "first push, which is §1: §2."
-msgstr "现在把那些步骤一步步剥下来。§0 问的是第一次压入之后的状态，也就是 §1：§2。"
+msgstr "现在一步一步剥开。§0 要求给出第一次压入后的状态，也就是 §1：§2。"
 
 #. §0: `[(), ()]`
 #: Game/Levels/Refinement/L03_WhatAnObserverSees.lean:65
 msgid "The second push takes it to §0."
-msgstr "第二次压入把它带到 §0。"
+msgstr "第二次压入到达 §0。"
 
 #. §0: `[()]`
 #. §1: `exact ⟨[()], ⟨[()], rfl, rfl⟩, Cslib.LTS.MTr.refl⟩`
 #: Game/Levels/Refinement/L03_WhatAnObserverSees.lean:68
 msgid "And the pop takes it back to §0, where the execution stops. A pop needs a witness\n"
 "for the tail: §1."
-msgstr "而弹出把它带回 §0，执行就在那里停下。一次弹出需要给出尾部的见证：§1。"
+msgstr "弹出回到 §0，执行在这里停止。弹出需要给出尾部作为实例：§1。"
 
 #: Game/Levels/Refinement/L03_WhatAnObserverSees.lean:73
 msgid "One behavior, and the run that produces it.\n"
@@ -6304,18 +6255,15 @@ msgid "One behavior, and the run that produces it.\n"
 "One warning about traces, which the end of this world returns to. A trace set records *which*\n"
 "sequences are possible and forgets *when* the system committed to them. Two systems can offer\n"
 "an observer exactly the same words and still differ in a way that matters."
-msgstr "一条行为，以及产生它的那次运行。\n"
+msgstr "一种行为，以及产生它的那次运行。\n"
 "\n"
-"所有这类字符串构成的集合，是一个能看见操作却看不见状态的观察者所能接触到的全部，\n"
-"所以它是比较两个状态类型不同的系统时自然的通货。接下来两关就是拿它来做事。\n"
+"所有这样的序列构成的集合，是只能看到操作、看不到状态的观察者所能得到的全部信息，所以用它来比较状态类型不同的系统再自然不过。接下来两关就用它来做这件事。\n"
 "\n"
-"关于迹有一句警告，本世界结尾会回到它。一个迹集合记录的是*哪些*序列是可能的，\n"
-"却忘掉了系统是*何时*对它们做出承诺的。两个系统可以提供给观察者完全相同的字符串，\n"
-"却仍然在要紧的地方不同。"
+"关于迹有一点要注意，本世界最后还会回到这一点。迹集合记录的是哪些序列是可能的，却丢掉了系统是在什么时候做出选择的。两个系统可以向观察者提供完全相同的序列，却仍然在要紧的地方不同。"
 
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:8
 msgid "One Step Answered by One Step"
-msgstr "一步由一步应答"
+msgstr "一步对一步"
 
 #. §0: ```
 #. LTS.IsSimulation lts₁ lts₂ r
@@ -6338,19 +6286,17 @@ msgid "Comparing trace sets directly means reasoning about words of arbitrary le
 "\n"
 "Prove that it is a simulation. There are two cases, one per operation, and neither mentions\n"
 "words at all — which is the point."
-msgstr "直接比较迹集合，意味着要对任意长度的字符串做推理——这和第三世界在执行上遇到的是同一个问题，\n"
-"而它也有同一个解法：找一个局部条件，让一条一般的定理去做归纳。\n"
+msgstr "直接比较迹集合，意味着要对任意长度的序列进行推理。这和世界 3 中执行遇到的问题一样，解决办法也一样：找一个局部条件，让一条一般定理去完成归纳。\n"
 "\n"
-"那个局部条件就是**模拟**。把两个系统的状态关联起来，并要求：只要给定一对相关的状态、\n"
-"而第一个迈出一步，第二个就能用同标号的一步来应答，并重新落在一对相关的状态上：\n"
+"这个局部条件就是**模拟**。把两个系统的状态关联起来，并要求：对任意一对相关的状态，只要第一个系统走一步，第二个系统就能用同一标号的一步来匹配，并且再次到达一对相关的状态：\n"
 "\n"
-"![实现的一步由规约的一步应答](images/zh/simulation.svg)\n"
+"![实现的每一步都对应规约同标号的一步](images/zh/simulation.svg)\n"
 "\n"
 "§0\n"
 "\n"
-"对栈和计数器而言，这个关系是显然的那个：一个列表代表它的长度。\n"
+"对于栈和计数器，关系是显而易见的那个：列表对应它的长度。\n"
 "\n"
-"证明它是一个模拟。有两种情形，每个操作一种，而且两者都完全没有提到字符串——这正是要点。"
+"证明它是一个模拟。按操作分为两种情形，两种情形都完全不涉及序列，这正是关键所在。"
 
 #. §0: `stack_sim_counter : LTS.IsSimulation stackImpl counterSpec (fun l n => l.length = n)`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:33
@@ -6360,25 +6306,25 @@ msgid "§0\n"
 "stack."
 msgstr "§0\n"
 "\n"
-"把一个列表与它的长度关联起来，是基于列表的栈对计数器规约的一个模拟。"
+"把列表与它的长度关联起来，得到用列表实现的栈对计数器规约的一个模拟。"
 
 #. §0: `counterSpec`
 #. §1: `stackImpl`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:41
 msgid "Show that *a list stands for its length* is a simulation of §0 by\n"
 "§1."
-msgstr "证明*一个列表代表它的长度*是 §1 对 §0 的一个模拟。"
+msgstr "证明“列表对应它的长度”是 §1 对 §0 的一个模拟。"
 
 #. §0: `intro l n hr μ l' htr`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:45
 msgid "Introduce the related states, the label, the implementation's step, and the evidence\n"
 "that it is one: §0."
-msgstr "把相关的两个状态、标号、实现的那一步，以及它确实是一步的证据都引入进来：§0。"
+msgstr "引入这对相关的状态、标号、实现走的一步，以及它确实是一步的证明：§0。"
 
 #. §0: `«{μ}»`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:48
 msgid "Split on the operation §0: a push and a pop are answered differently."
-msgstr "就操作 §0 分情况：入栈与出栈的应答方式不同。"
+msgstr "按操作 §0 分类讨论：压入和弹出的匹配方式不同。"
 
 #. §0: `«{n}» + 1`
 #. §1: `refine ⟨«{n}» + 1, rfl, ?_⟩`
@@ -6386,8 +6332,7 @@ msgstr "就操作 §0 分情况：入栈与出栈的应答方式不同。"
 msgid "A push. The specification can always push, so the state it moves to is §0.\n"
 "Supply it and the proof that it is a legal step, and leave the relation:\n"
 "§1."
-msgstr "一次压入。规约总是可以压入，所以它转移到的状态是 §0。把它和「这是合法的一步」的证明供上，\n"
-"把关系留下来：§1。"
+msgstr "压入。规约总能压入，所以它到达的状态是 §0。给出这个状态和“这一步合法”的证明，把关系留到后面：§1。"
 
 #. §0: `refine`
 #. §1: `simp [stackImpl] at «{htr}»`
@@ -6402,7 +6347,7 @@ msgstr "做完 §0 之后，§1 会告诉你 §2 是什么，§3 会让长度对
 #. §1: `«{l'}»`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:56
 msgid "§0 tells you what §1 is, and then the lengths match."
-msgstr "§0 告诉你 §1 是什么，然后长度就对上了。"
+msgstr "§0 会告诉你 §1 是什么，然后长度就一致了。"
 
 #. §0: `simp [stackImpl] at «{htr}»`
 #. §1: `«{l}»`
@@ -6410,7 +6355,7 @@ msgstr "§0 告诉你 §1 是什么，然后长度就对上了。"
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:59
 msgid "A pop. §0 tells you exactly what §1 looked like; then\n"
 "§2 replaces it."
-msgstr "出栈。§0 会原原本本告诉你 §1 长什么样；随后 §2 把它替换掉。"
+msgstr "弹出。§0 会告诉你 §1 的具体形状；然后用 §2 把它替换掉。"
 
 #. §0: `subst «{htr}»`
 #. §1: `simp at «{hr}»`
@@ -6431,30 +6376,29 @@ msgstr "做完 §0 之后，§1 会把 §2 变成关于长度的命题，§3 完
 msgid "§0 turns §1 into a statement about lengths. The specification's pop\n"
 "needs §2, which now follows by arithmetic — as does the new length.\n"
 "§3."
-msgstr "§0 把 §1 变成一个关于长度的陈述。规约的弹出需要 §2，\n"
-"而它现在由算术推出——新的长度也一样。§3。"
+msgstr "§0 把 §1 变成关于长度的命题。规约的弹出需要 §2，现在它可以由算术得到，新的长度也一样。§3。"
 
+#. §0: `()`
 #: Game/Levels/Refinement/L04_OneStepAnsweredByOneStep.lean:72
 msgid "A one-step condition, checked on two operations, between systems with different state types.\n"
 "\n"
-"Notice what the relation had to do. It is not a function from one state space to the other —\n"
-"it is a relation, and nothing requires it to be injective or surjective. Many lists stand for\n"
-"the same count. That freedom is what makes simulations usable: the implementation may carry\n"
-"information the specification does not, as long as every step it takes is one the\n"
-"specification permits.\n"
+"Notice what the relation had to do. It is not a function from one state space to the other — it\n"
+"is a relation, and nothing requires it to be injective or surjective. Here every item is §0,\n"
+"so each count has exactly one list, but had the stack stored real items, many lists would stand\n"
+"for the same count and a relation of the same shape would still work. That freedom is what makes\n"
+"simulations usable: the implementation may carry information the specification does not, as long\n"
+"as every step it takes is one the specification permits.\n"
 "\n"
 "The next level turns this into the statement about behaviors it was built for."
-msgstr "一个单步条件，在两个操作上检查了一遍，连接的是两个状态类型不同的系统。\n"
+msgstr "一个单步条件，在两个操作上检查一遍，连接起两个状态类型不同的系统。\n"
 "\n"
-"注意这个关系必须做到什么。它不是从一个状态空间到另一个的函数——它是一个关系，\n"
-"而且没有什么要求它是单射或满射。很多个列表代表同一个计数。正是这份自由让模拟可用：\n"
-"实现可以携带规约所没有的信息，只要它迈出的每一步都是规约所允许的。\n"
+"注意这个关系需要做什么。它不是从一个状态空间到另一个状态空间的函数，而是一个关系，并不要求它是单射或满射。这里每个元素都是 §0，所以每个计数只对应一个列表；但如果栈存储的是真实的元素，就会有许多列表对应同一个计数，而同样形式的关系仍然成立。正是这种自由让模拟好用：实现可以携带规约没有的信息，只要它走的每一步都是规约允许的。\n"
 "\n"
-"下一关把它变成它本来要服务的那个关于行为的陈述。"
+"下一关把它变成最初想要的那个关于行为的结论。"
 
 #: Game/Levels/Refinement/L05_ImplementationRefinesSpec.lean:8
 msgid "An Implementation Refines Its Specification"
-msgstr "一个实现精化了它的规约"
+msgstr "实现精化规约"
 
 #. §0: ```
 #. implTraces l ⊆ specTraces n
@@ -6480,19 +6424,17 @@ msgid "**Refinement** is the claim that every behavior the implementation can ex
 "§2\n"
 "\n"
 "That theorem contains the induction over words that you did not have to do."
-msgstr "**精化**是这样一个论断：实现能表现出的每条行为，都是规约已经允许的：\n"
+msgstr "**精化**是这样一个论断：实现能表现出的每种行为，都是规约已经允许的：\n"
 "\n"
 "§0\n"
 "\n"
-"注意方向，因为这就是这个想法的全部内容。它**没有**说两者做同样的事情。规约可以允许实现从不产生的\n"
-"行为，而这不是缺陷——正是它让一个规约可以宽松，同时仍然是一份承诺。规约是对行为的一个界，\n"
-"不是对行为的一份描述。\n"
+"注意方向，因为这就是这个概念的全部内容。它**并不是**说两者做同样的事。规约可以允许实现从不产生的行为，这不是缺陷：正因如此，规约才可以宽松，同时仍然是一个承诺。规约是行为的上限，而不是对行为的描述。\n"
 "\n"
-"模拟你已经有了。§1 把它变成迹包含，前提是起始状态是相关的：\n"
+"模拟已经有了。只要起始状态相关，§1 就能把它变成迹包含：\n"
 "\n"
 "§2\n"
 "\n"
-"那条定理里面装着你不必自己做的、对字符串的归纳。"
+"这条定理里包含了你不必亲自做的、对序列的归纳。"
 
 #. §0: `stack_refines_counter : l.length = n → implTraces l ⊆ specTraces n`
 #: Game/Levels/Refinement/L05_ImplementationRefinesSpec.lean:34
@@ -6502,14 +6444,13 @@ msgid "§0\n"
 "specification permits."
 msgstr "§0\n"
 "\n"
-"基于列表的栈能执行的每一个操作序列，都是计数器规约所允许的。"
+"用列表实现的栈能执行的每个操作序列，都是计数器规约允许的。"
 
 #. §0: `n`
 #: Game/Levels/Refinement/L05_ImplementationRefinesSpec.lean:42
 msgid "Show the list-based stack refines the counter specification: when the list has length §0,\n"
 "every operation sequence the implementation can perform is permitted by the specification."
-msgstr "证明基于列表的栈精化了计数器规约：当列表长度为 §0 时，\n"
-"实现能执行的每一个操作序列都为规约所允许。"
+msgstr "证明用列表实现的栈精化了计数器规约：当列表长度为 §0 时，实现能执行的每个操作序列都是规约允许的。"
 
 #. §0: `Cslib.LTS.IsSimulation.traces_subset`
 #. §1: `stack_sim_counter`
@@ -6519,7 +6460,7 @@ msgstr "证明基于列表的栈精化了计数器规约：当列表长度为 §
 msgid "The hard part is already a theorem. §0 converts\n"
 "§1 into the trace inclusion, given that the starting states are related by\n"
 "§2: §3."
-msgstr "难的部分已经是一条定理了。§0 把 §1 转成迹包含，前提是起始状态由 §2 关联：§3。"
+msgstr "难的部分已经是一条定理了。只要起始状态由 §2 关联，§0 就能把 §1 变成迹包含：§3。"
 
 #: Game/Levels/Refinement/L05_ImplementationRefinesSpec.lean:51
 msgid "A refinement between two systems with different state representations, and the only thing you\n"
@@ -6531,34 +6472,27 @@ msgid "A refinement between two systems with different state representations, an
 "* **Trace inclusion is one-directional.** The specification here happens to permit exactly the\n"
 "  same behaviors, but in general it may permit more.\n"
 "* **Simulation implies trace inclusion and is strictly stronger.** It demands a step-by-step\n"
-"  correspondence; trace inclusion only compares sets of words. Two systems can have the same\n"
-"  traces with no simulation between them, because a trace set forgets *when* a choice was\n"
-"  made.\n"
+"  correspondence; trace inclusion only compares sets of words. One system's traces can be\n"
+"  included in another's with no simulation between them, because a trace set forgets *when* a\n"
+"  choice was made.\n"
 "* **A simulation in one direction says nothing about the other.** Levels 6 and 7 exhibit a\n"
 "  pair where one direction holds and the other provably does not.\n"
 "\n"
-"And a caution that applies to everything in this world. These are statements about the Lean\n"
-"models written here, and about nothing else. A proof that this list-based stack refines this\n"
-"counter is not a proof about any C or Rust program, and a model in which a bad operation\n"
-"simply has no transition says nothing about what a real language does when a program performs\n"
-"one."
-msgstr "两个状态表示不同的系统之间的一次精化，而你所推理的只有单独一步。\n"
+"And the caution from the world's introduction, which applies to everything here: these are\n"
+"statements about the Lean models written here, and about nothing else."
+msgstr "两个状态表示不同的系统之间的精化，而你推理的只有单独一步。\n"
 "\n"
-"有三个区分值得保持清楚，因为它们很容易被混淆，而本世界余下的部分会一个一个把它们拆开：\n"
+"有三个区别值得分清，因为它们很容易混淆，而本世界剩下的部分会逐一把它们讲清楚：\n"
 "\n"
-"* **迹包含是单向的。**这里的规约恰好允许完全相同的行为，但一般而言它可以允许更多。\n"
-"* **模拟蕴涵迹包含，而且严格更强。**它要求一步一步的对应；迹包含只比较字符串的集合。\n"
-"  两个系统可以有相同的迹而它们之间没有模拟，因为迹集合忘掉了选择是*何时*做出的。\n"
-"* **一个方向上的模拟对另一个方向什么也没说。**第六、第七关给出一对系统，\n"
-"  一个方向成立而另一个方向可证地不成立。\n"
+"* **迹包含是单向的。**这里的规约恰好允许完全相同的行为，但一般来说它可以允许更多。\n"
+"* **由模拟可以推出迹包含，而且模拟严格更强。**模拟要求逐步对应，迹包含只比较序列的集合。一个系统的迹可以包含在另一个系统的迹中，而两者之间没有模拟，因为迹集合丢掉了选择是在什么时候做出的。\n"
+"* **一个方向上的模拟，对另一个方向什么也没说。**第 6 关和第 7 关给出一对系统，一个方向成立，另一个方向可以证明不成立。\n"
 "\n"
-"还有一句适用于本世界一切内容的提醒。这些都是关于写在这里的 Lean 模型的陈述，不关于别的任何东西。\n"
-"「这个基于列表的栈精化这个计数器」的证明，不是关于任何 C 或 Rust 程序的证明；\n"
-"而一个「坏操作干脆没有转移」的模型，对真实语言在程序执行这种操作时会做什么只字未言。"
+"还有本世界开头的提醒，它适用于这里的一切：这些都是关于这里写出的 Lean 模型的结论，与其他任何东西无关。"
 
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:8
 msgid "Simulation in One Direction"
-msgstr "一个方向上的模拟"
+msgstr "单向的模拟"
 
 #. §0: `chooseLate`
 #. §1: `a`
@@ -6614,26 +6548,23 @@ msgid "Two systems that offer an observer exactly the same words, and differ in 
 "Prove it is a simulation. Both systems are finite, so splitting on every state, label and\n"
 "target settles most of it outright; the handful of goals that survive are the real steps, and\n"
 "each needs the state §19 answers with."
-msgstr "两个系统提供给观察者完全相同的字符串，区别在于它们何时做决定。\n"
+msgstr "两个系统向观察者提供完全相同的序列，区别在于它们什么时候做决定。\n"
 "\n"
-"§0 先做一个 §1，*然后*做 §2 或 §3 之一：\n"
+"§0 先做 §1，然后再做 §2 或 §3：\n"
 "\n"
 "§4\n"
 "\n"
-"§5 有两条不同的 §6 步，其中一条已经承诺 §7，另一条已经承诺 §8：\n"
+"§5 有两个不同的 §6 步，其中一个已经选定了 §7，另一个选定了 §8：\n"
 "\n"
 "§9\n"
 "\n"
-"观察者从任一个系统看到的都是 §10，然后是 §11 或 §12。但这两个系统不可互换，\n"
-"而本关和下一关会表明它们在哪个方向上不可互换。\n"
+"无论看哪个系统，观察者看到的都是 §10，然后是 §11 或 §12。但这两个系统不能互换，本关和下一关会说明它们在哪个方向上不能互换。\n"
 "\n"
-"从行得通的那个方向开始。§13 所做的每一步都能被 §14 应答，因为 §15 仍然能做\n"
-"§16 或 §17 能做的任何事。关系是\n"
+"先看行得通的方向。§13 的每一步都能由 §14 匹配，因为 §15 仍然能做 §16 或 §17 能做的任何事。关系是\n"
 "\n"
 "§18\n"
 "\n"
-"证明它是一个模拟。两个系统都是有限的，所以对每个状态、标号和目标做分情形，大部分就直接了结了；\n"
-"活下来的那几个目标是真正的步骤，每一个都需要给出 §19 用来应答的那个状态。"
+"证明它是一个模拟。两个系统都是有限的，所以对每个状态、标号和目标状态分类讨论，大部分情形会直接解决；剩下的几个目标就是真正的转移，每个都需要给出 §19 用来匹配的状态。"
 
 #. §0: `early_sim_late : LTS.IsSimulation chooseEarly chooseLate matchEL`
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:47
@@ -6642,7 +6573,7 @@ msgid "§0\n"
 "The system that chooses early is simulated by the one that chooses late."
 msgstr "§0\n"
 "\n"
-"早做选择的那个系统被晚做选择的那个所模拟。"
+"早做选择的系统被晚做选择的系统模拟。"
 
 #. §0: `matchEL`
 #. §1: `chooseLate`
@@ -6654,7 +6585,7 @@ msgstr "证明 §0 是 §2 对 §1 的一个模拟。"
 #. §0: `intro e l hr μ e' htr`
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:56
 msgid "Introduce the related states, the label and the step: §0."
-msgstr "把相关的两个状态、标号和那一步引入进来：§0。"
+msgstr "引入这对相关的状态、标号和这一步：§0。"
 
 #. §0: `simp_all`
 #. §1: `cases «{e}» <;> cases «{l}» <;> cases «{μ}» <;> cases «{e'}» <;> simp_all [chooseEarly, chooseLate, matchEL]`
@@ -6662,8 +6593,7 @@ msgstr "把相关的两个状态、标号和那一步引入进来：§0。"
 msgid "Both state spaces are finite, so split on all four and let §0 discard every\n"
 "combination that is not a real transition of a related pair:\n"
 "§1."
-msgstr "两个状态空间都是有限的，所以对这四样都做分情形，让 §0 把每个「不是一对相关状态的真实转移」的\n"
-"组合都丢掉：§1。"
+msgstr "两个状态空间都是有限的，所以对这四个变量都分类讨论，让 §0 去掉所有不是相关状态之间真实转移的组合：§1。"
 
 #. §0: `e0 -a→ e1`
 #. §1: `l0 -a→ l1`
@@ -6673,23 +6603,21 @@ msgstr "两个状态空间都是有限的，所以对这四样都做分情形，
 msgid "§0, answered by §1. Name the answering state and let §2\n"
 "discharge both the transition and the relation:\n"
 "§3."
-msgstr "§0，由 §1 应答。把用来应答的那个状态命名出来，再让 §2\n"
-"把转移和关系两边都了结：\n"
-"§3。"
+msgstr "§0，由 §1 匹配。给出用来匹配的状态，再让 §2 同时完成转移和关系两部分：§3。"
 
 #. §0: `e0 -a→ e3`
 #. §1: `l0 -a→ l1`
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:67
 msgid "§0, answered by the same step §1 — which is exactly why this\n"
 "direction works."
-msgstr "§0，由同一步 §1 应答——而这恰恰就是这个方向行得通的原因。"
+msgstr "§0，由同一步 §1 匹配，这正是这个方向行得通的原因。"
 
 #. §0: `e1 -b→ e2`
 #. §1: `l1 -b→ l2`
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:70
 #: Game/Levels/Refinement/L06_SimulationInOneDirection.lean:72
 msgid "§0, answered by §1."
-msgstr "§0，由 §1 应答。"
+msgstr "§0，由 §1 匹配。"
 
 #. §0: `chooseEarly`
 #. §1: `chooseLate`
@@ -6715,17 +6643,15 @@ msgid "§0 is simulated by §1, so by §2 every behavior of the early\n"
 "Which should make you suspicious about the other direction, where the single state §8 would\n"
 "have to be matched by a single state of §9 — and neither §10 nor §11 can do\n"
 "everything §12 can."
-msgstr "§0 被 §1 所模拟，所以由 §2，早做选择者的每条行为都是晚做选择者的一条行为。\n"
+msgstr "§0 被 §1 模拟，所以由 §2，早做选择的系统的每种行为，都是晚做选择的系统的行为。\n"
 "\n"
-"看看那两条 §3 步去了哪里。§4 和 §5 都被*同一个*状态 §6 应答，\n"
-"因为 §7 把两个选项都留着，因而能匹配任何一种承诺。模拟是允许这样多对一的。\n"
+"看看两个 §3 步到了哪里。§4 和 §5 都由同一个状态 §6 匹配，因为 §7 两个选项都还留着，所以无论对方选定哪一个，它都能跟上。模拟允许这样多对一。\n"
 "\n"
-"而这该让你对另一个方向起疑：在那边，单个状态 §8 得被 §9 的单个状态匹配——\n"
-"而 §10 和 §11 谁也做不到 §12 能做的一切。"
+"这应该让你对另一个方向起疑：在那个方向上，单个状态 §8 必须由 §9 的单个状态来匹配，而 §10 和 §11 都做不到 §12 能做的所有事。"
 
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:8
 msgid "And Not the Other"
-msgstr "而另一个方向不行"
+msgstr "反过来不行"
 
 #. §0: `Cslib.LTS.Similarity lts₁ lts₂ s₁ s₂`
 #. §1: `s₁`
@@ -6762,17 +6688,13 @@ msgid "Now show that there is **no** simulation the other way.\n"
 "\n"
 "§19 takes the supposed simulation apart. Applying §20 to a step produces\n"
 "the answering state, which you then split on."
-msgstr "现在表明反方向上**没有**模拟。\n"
+msgstr "现在证明反方向**没有**模拟。\n"
 "\n"
-"§0 说*存在某个*模拟把 §1 与 §2 关联起来。要否证它，就得一次否证所有的模拟，\n"
-"所以你没得挑那个关系——别人把一个交给你，而你必须找出它的矛盾。\n"
+"§0 说的是存在某个模拟把 §1 和 §2 关联起来。要否定它，就要一次否定所有的模拟，所以关系不由你挑：你拿到的是任意一个关系，必须从中推出矛盾。\n"
 "\n"
-"论证就是上一关结语所预告的那个。假设某个模拟 §3 把 §4 与 §5 关联起来。那么 §6 必须被应答，\n"
-"所以 §7 把 §8 与 §9 或 §10 之一关联起来。但 §11 既能做 §12 **又**能做 §13，\n"
-"而 §14 只能做 §15，§16 只能做 §17。两种情形下 §18 都被迫去应答一步，\n"
-"而它的伙伴迈不出那一步。\n"
+"论证就是上一关结尾预告的那个。假设某个模拟 §3 把 §4 和 §5 关联起来。那么 §6 必须得到匹配，所以 §7 会把 §8 和 §9 或 §10 之一关联起来。但 §11 既能做 §12 **又**能做 §13，而 §14 只能做 §15，§16 只能做 §17。无论哪种情形，§18 都会要求对方匹配一步它走不了的转移。\n"
 "\n"
-"§19 把那个假想的模拟拆开。把 §20 用到一步上会产出那个应答的状态，接着你对它做分情形。"
+"§19 把假设的模拟拆开。把 §20 用在某一步上，会得到用来匹配的状态，然后对它分类讨论。"
 
 #. §0: `late_not_sim_early : ¬LTS.Similarity chooseLate chooseEarly Late.l0 Early.e0`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:27
@@ -6782,26 +6704,26 @@ msgid "§0\n"
 "directional."
 msgstr "§0\n"
 "\n"
-"没有模拟把晚做选择者与早做选择者关联起来：模拟确实是有方向的。"
+"没有任何模拟把晚做选择的系统与早做选择的系统关联起来：模拟确实是有方向的。"
 
 #. §0: `chooseLate`
 #. §1: `chooseEarly`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:35
 msgid "Show that no simulation relates §0's initial state to §1's, so the\n"
 "simulation of the previous level has no converse."
-msgstr "证明没有模拟把 §0 的初始状态与 §1 的初始状态关联起来，所以上一关的模拟没有逆命题。"
+msgstr "证明没有任何模拟把 §0 的初始状态和 §1 的初始状态关联起来，因此上一关的模拟反过来不成立。"
 
 #. §0: `rintro ⟨r, hr, hsim⟩`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:39
 msgid "Assume one exists and name its parts: §0."
-msgstr "假设存在一个，并给它的各部分命名：§0。"
+msgstr "假设存在这样一个模拟，并给它的各部分命名：§0。"
 
 #. §0: `l0 -a→ l1`
 #. §1: `obtain ⟨e', htr, hr'⟩ := «{hsim}» «{hr}» Act.a Late.l1 (by trivial)`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:41
 msgid "The step §0 has to be answered. Ask the simulation for the answer:\n"
 "§1."
-msgstr "那一步 §0 必须被应答。向模拟索要这个应答：§1。"
+msgstr "§0 这一步必须得到匹配。让模拟给出匹配的一步：§1。"
 
 #. §0: `«{e'}»`
 #. §1: `cases «{e'}»`
@@ -6812,8 +6734,7 @@ msgstr "那一步 §0 必须被应答。向模拟索要这个应答：§1。"
 msgid "Now split on which state §0 is: §1. Three of the five cannot be reached by\n"
 "an §2 from §3 at all; the other two each lack one of §4's continuations. Take the five\n"
 "goals in constructor order with focus dots."
-msgstr "现在对 §0 是哪个状态做分情形：§1。五个里有三个根本不可能由从 §3 出发的 §2 抵达；\n"
-"另外两个各自缺少 §4 的一条后续。用聚焦点按构造子顺序取这五个目标。"
+msgstr "现在对 §0 是哪个状态分类讨论：§1。五个状态中有三个根本无法从 §3 经 §2 到达；另外两个各缺少 §4 的一种后续。按构造子顺序，用聚焦点依次处理这五个目标。"
 
 #. §0: `e0`
 #. §1: `a`
@@ -6824,7 +6745,7 @@ msgstr "现在对 §0 是哪个状态做分情形：§1。五个里有三个根�
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:48
 msgid "§0. There is no §1-transition from §2 to §3, so §4 is already false:\n"
 "§5."
-msgstr "§0。从 §2 到 §3 没有 §1 转移，所以 §4 本身就是假的：§5。"
+msgstr "§0。从 §2 到 §3 没有 §1 转移，所以 §4 本身就不成立：§5。"
 
 #. §0: `e1`
 #. §1: `b`
@@ -6836,14 +6757,14 @@ msgstr "§0。从 §2 到 §3 没有 §1 转移，所以 §4 本身就是假的�
 msgid "§0 can do §1 but not §2. Ask the simulation to answer §3 and there is\n"
 "nowhere for it to go: §4, then\n"
 "§5."
-msgstr "§0 能做 §1 但不能做 §2。让模拟去应答 §3，它无处可去：§4，然后 §5。"
+msgstr "§0 能做 §1，但不能做 §2。让模拟去匹配 §3，它无处可去：§4，然后 §5。"
 
 #. §0: `e2`
 #. §1: `a`
 #. §2: `e0`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:56
 msgid "§0 is not reachable by an §1 from §2 either."
-msgstr "§0 同样不是从 §2 出发经一个 §1 可达的。"
+msgstr "§0 同样不可达：从 §2 出发走一步 §1 到不了它。"
 
 #. §0: `e3`
 #. §1: `c`
@@ -6851,12 +6772,12 @@ msgstr "§0 同样不是从 §2 出发经一个 §1 可达的。"
 #. §3: `e1`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:58
 msgid "§0 can do §1 but not §2. The mirror image of the §3 case."
-msgstr "§0 能做 §1 但不能做 §2。§3 那一情形的镜像。"
+msgstr "§0 能做 §1，但不能做 §2。和 §3 的情形对称。"
 
 #. §0: `e4`
 #: Game/Levels/Refinement/L07_AndNotTheOther.lean:61
 msgid "Nor §0."
-msgstr "§0 也不行。"
+msgstr "§0 也一样。"
 
 #. §0: `A`
 #. §1: `B`
@@ -6879,20 +6800,17 @@ msgid "One direction holds, the other is impossible. Similarity is not symmetric
 "chosen §5 and be stuck. §6 never is.\n"
 "\n"
 "The relation that rules this out is **bisimulation**, and the next level builds one."
-msgstr "一个方向成立，另一个不可能。相似性不是对称的，而一个单向的模拟不是两个系统可互换的证据。\n"
+msgstr "一个方向成立，另一个方向不可能成立。“能被模拟”不是对称的，单向的模拟并不能说明两个系统可以互换。\n"
 "\n"
-"这就是第五关那句警告背后的事实。如果你证明了 §0 被 §1 所模拟，就下结论说*A 与 B 表现相同*，\n"
-"那你断言了你没有证明的东西，有时还是错的东西。\n"
+"这就是第 5 关那条提醒背后的事实。如果你证明了 §0 被 §1 模拟，就断定“A 和 B 行为相同”，那你就断言了自己没有证明的东西，有时甚至是错误的东西。\n"
 "\n"
-"让这两个系统不同的，不是它们能产生*哪些*字符串——那两个集合是一样的——而是它们*何时*做承诺。\n"
-"一个能交互而不只是旁观的观察者分辨得出来：给 §2 一个 §3，然后坚持要 §4，\n"
-"而它可能已经选了 §5 从而卡住。§6 则从不会。\n"
+"让两个系统不同的，不是它们能产生哪些序列（这两个集合是相同的），而是它们在什么时候做出选择。一个能够交互、而不只是旁观的观察者可以区分它们：让 §2 做 §3，然后坚持要求 §4，它可能已经选定了 §5 而卡住。§6 永远不会这样。\n"
 "\n"
-"排除掉这种情况的关系是**双模拟**，而下一关搭一个出来。"
+"能排除这种情况的关系是**双模拟**，下一关就来构造一个。"
 
 #: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:8
 msgid "Bisimulation Across Representations"
-msgstr "跨表示的双模拟"
+msgstr "不同表示之间的双模拟"
 
 #. §0: ```
 #. LTS.IsBisimulation lts₁ lts₂ r ↔ ∀ s₁ s₂, r s₁ s₂ → ∀ μ,
@@ -6906,10 +6824,9 @@ msgid "A **bisimulation** is a single relation that works in both directions at 
 "\n"
 "§0\n"
 "\n"
-"Note that it is not *a simulation whose converse is also a simulation* — it is one relation\n"
-"required to answer challenges from both sides. That is strictly stronger than mutual\n"
-"simulation by two unrelated relations, and it is the right notion of *these two systems are\n"
-"interchangeable*.\n"
+"Note that it is **one** relation required to answer challenges from both sides: a simulation\n"
+"whose converse is also a simulation. That is strictly stronger than a simulation each way by two\n"
+"unrelated relations, and it is the right notion of *these two systems are interchangeable*.\n"
 "\n"
 "Go back to the stack and the counter. In Level 4 you showed that a list standing for its\n"
 "length simulates. Show now that the **same relation** is a bisimulation: not only can the\n"
@@ -6918,68 +6835,65 @@ msgid "A **bisimulation** is a single relation that works in both directions at 
 "The new half is the pop. The specification's pop requires only §1. To answer it the\n"
 "implementation must produce an actual list to pop, so you have to get from *the length is\n"
 "positive* to *the list is non-empty* — which means splitting on the list."
-msgstr "**双模拟**是一个同时在两个方向上都奏效的单一关系：\n"
+msgstr "**双模拟**是一个同时在两个方向上都成立的关系：\n"
 "\n"
 "§0\n"
 "\n"
-"注意它不是*一个逆也是模拟的模拟*——它是一个被要求应答两边挑战的关系。\n"
-"这严格强于由两个互不相干的关系给出的相互模拟，而它才是*这两个系统可互换*的正确概念。\n"
+"注意它是要求应对两边挑战的**同一个**关系，也就是一个逆关系也是模拟的模拟。这比用两个互不相关的关系分别在两个方向上模拟严格更强，它才是“这两个系统可以互换”的正确概念。\n"
 "\n"
-"回到栈和计数器。第四关里你表明了「列表代表它的长度」构成一个模拟。现在表明**同一个关系**\n"
-"是一个双模拟：不仅规约能应答实现，实现也能应答规约。\n"
+"回到栈和计数器。第 4 关中你证明了“列表对应它的长度”是一个模拟。现在证明**同一个关系**是双模拟：不仅规约能匹配实现，实现也能匹配规约。\n"
 "\n"
-"新的那一半是弹出。规约的弹出只要求 §1。要应答它，实现必须拿出一个真实的列表来弹，\n"
-"所以你得从*长度为正*走到*列表非空*——这意味着对列表做分情形。"
+"新的一半是弹出。规约的弹出只要求 §1。要匹配它，实现必须拿出一个真实的列表来弹出，所以你得从“长度为正”推出“列表非空”，这就需要对列表分类讨论。"
 
 #. §0: `stack_bisim_counter : LTS.IsBisimulation stackImpl counterSpec (fun l n => l.length = n)`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:35
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:34
 msgid "§0\n"
 "\n"
 "The list-based stack and the counter specification are bisimilar under the relation that a\n"
 "list stands for its length."
 msgstr "§0\n"
 "\n"
-"在「一个列表代表它的长度」这个关系之下，基于列表的栈与计数器规约是双模拟的。"
+"在“列表对应它的长度”这个关系下，用列表实现的栈与计数器规约是双模拟等价的。"
 
 #. §0: `stackImpl`
 #. §1: `counterSpec`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:43
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:42
 msgid "Show that *a list stands for its length* is a bisimulation between §0 and\n"
 "§1."
-msgstr "证明*一个列表代表它的长度*是 §0 与 §1 之间的一个双模拟。"
+msgstr "证明“列表对应它的长度”是 §0 和 §1 之间的双模拟。"
 
 #. §0: `intro l n hr μ`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:47
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:46
 msgid "Introduce the related states and the label: §0."
-msgstr "把相关的两个状态和标号引入进来：§0。"
+msgstr "引入这对相关的状态和标号：§0。"
 
 #. §0: `refine ⟨fun l' htr => stack_sim_counter «{hr}» «{μ}» l' htr, ?_⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:49
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:48
 msgid "The first half is exactly the simulation you already proved. Supply it and keep the\n"
 "second: §0."
-msgstr "前一半恰好就是你已经证过的那个模拟。把它供上，留下后一半：§0。"
+msgstr "前一半正是你已经证明过的模拟。给出它，把后一半留下：§0。"
 
 #. §0: `intro n' htr`
 #. §1: `cases «{μ}»`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:52
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:51
 msgid "Now the new direction: the specification steps, and the implementation must answer.\n"
 "§0, then §1."
-msgstr "现在是新的方向：规约迈出一步，而实现必须应答。先 §0，再 §1。"
+msgstr "现在是新的方向：实现要匹配规约的每一步。先用 §0，再用 §1。"
 
 #. §0: `() :: «{l}»`
 #. §1: `refine ⟨() :: «{l}», rfl, ?_⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:56
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:55
 msgid "A push. The implementation can always push, producing §0:\n"
 "§1, and then the lengths match."
-msgstr "一次压入。实现总是可以压入，产出 §0：§1，然后长度就对上了。"
+msgstr "压入。实现总能压入，得到 §0：§1，然后长度就一致了。"
 
 #. §0: `simp [counterSpec] at «{htr}»`
 #. §1: `0 < «{n}»`
 #. §2: `obtain ⟨hpos, rfl⟩ := «{htr}»`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:61
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:60
 msgid "A pop. §0 gives you §1 and what the new count is;\n"
 "§2 names them."
-msgstr "一次弹出。§0 给你 §1 以及新的计数是什么；§2 把它们命名。"
+msgstr "弹出。§0 会给出 §1 以及新的计数；§2 给它们命名。"
 
 #. §0: `cases «{l}»`
 #. §1: `«{hr}»`
@@ -6988,25 +6902,25 @@ msgstr "一次弹出。§0 给你 §1 以及新的计数是什么；§2 把它�
 #. §4: `omega`
 #. §5: `head :: tail`
 #. §6: `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at «{hr}»; omega⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:63
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:62
 msgid "Then split with §0, since the implementation needs a\n"
 "non-empty list to pop. The empty case contradicts §1 together with §2:\n"
 "§3, then §4. In the case §5, pop the head:\n"
 "§6."
-msgstr "然后用 §0 分情形，因为实现需要一个非空列表才能弹出。空列表的情形与 §1 和 §2 矛盾：先用 §3，再用 §4。在 §5 的情形中，弹出表头：§6。"
+msgstr "然后用 §0 分情形，因为实现需要一个非空列表才能弹出。空列表的情形与 §1 和 §2 矛盾：先用 §3，再用 §4。在 §5 的情形中，弹出首元素：§6。"
 
 #. §0: `cases «{l}»`
 #. §1: `«{hr}»`
 #. §2: `«{hpos}»`
 #. §3: `head :: tail`
 #. §4: `exact ⟨tail, ⟨tail, rfl, rfl⟩, by simp at «{hr}»; omega⟩`
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:69
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:68
 msgid "To answer, the implementation needs a non-empty list. Split with §0. The\n"
 "empty case contradicts §1 together with §2, and the non-empty case §3\n"
 "supplies the tail: §4."
-msgstr "要应答，实现需要一个非空列表。用 §0 分情形。空列表的情形与 §1 和 §2 矛盾，非空的情形 §3 给出尾部：§4。"
+msgstr "要匹配这一步，实现需要一个非空列表。用 §0 分类讨论。空列表的情形与 §1 和 §2 矛盾，非空的情形 §3 给出尾部：§4。"
 
-#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:76
+#: Game/Levels/Refinement/L08_BisimulationAcrossRepresentations.lean:75
 msgid "The stack and the counter are bisimilar. Neither can be distinguished from the other by any\n"
 "observer, however it interacts.\n"
 "\n"
@@ -7015,23 +6929,20 @@ msgid "The stack and the counter are bisimilar. Neither can be distinguished fro
 "replacement does nothing the specification forbids. Bisimulation promises it does nothing\n"
 "different at all.\n"
 "\n"
-"Both were proved from a local, one-step condition, over states that are not even the same\n"
-"type. The list carries strictly more information than the count — the identity of the items —\n"
-"and the relation simply ignores it. That is the sense in which the counter is an *abstraction*\n"
-"of the stack, and it is the same idea you met in World 1, now between two systems rather than\n"
-"between a machine and a program."
-msgstr "栈与计数器是双模拟的。任何观察者，不论如何交互，都无法把其中一个与另一个区分开。\n"
+"Both were proved from a local, one-step condition, over states that are not even the same type.\n"
+"Had the stack stored real items, the list would carry strictly more information than the count,\n"
+"the identity of the items, and a relation of the same shape would simply ignore it. That is the\n"
+"sense in which the counter is an *abstraction* of the stack, and it is the same idea you met in\n"
+"World 1, now between two systems rather than between a machine and a program."
+msgstr "栈和计数器是双模拟等价的。无论观察者怎样交互，都无法把它们区分开。\n"
 "\n"
-"这比第五关的精化强得多，而且正是你在替换一个你无法掌控的系统里的组件之前会想要的那个。\n"
-"精化承诺的是替换者不做规约所禁止的事。双模拟承诺的是它根本不做任何不同的事。\n"
+"这比第 5 关的精化强得多，也正是在一个你无法掌控的系统中替换组件之前你想要的结论。精化保证替换后的组件不做规约禁止的事；双模拟保证它的行为完全没有不同。\n"
 "\n"
-"两者都是从一个局部的单步条件证出来的，而所涉的状态连类型都不相同。列表携带的信息严格多于计数——\n"
-"那些东西各自的身份——而关系干脆忽略它。正是在这个意义上计数器是栈的一个*抽象*，\n"
-"而这与你在第一世界遇到的是同一个想法，只是现在发生在两个系统之间，而不是机器与程序之间。"
+"两者都是由一个局部的单步条件证明的，而且两边的状态连类型都不同。如果栈存储的是真实的元素，列表携带的信息就会严格多于计数，即各个元素是什么，而同样形式的关系会直接忽略它们。正是在这个意义上，计数器是栈的一个“抽象”。这和你在世界 1 中遇到的是同一个想法，只是现在是在两个系统之间，而不是在机器和程序之间。"
 
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:8
 msgid "A Step Nobody Can See"
-msgstr "一个谁也看不见的步骤"
+msgstr "谁也看不见的一步"
 
 #. §0: `Cslib.HasTau`
 #. §1: ```
@@ -7091,28 +7002,21 @@ msgid "Real implementations do work that is not part of their interface: a cache
 "For the challenge §15, the implementation must answer from §16 with a saturated\n"
 "§17-transition: a §18 to §19, then the real §20. That composite is §21,\n"
 "built for you from §22."
-msgstr "真实的实现会做一些不属于其接口的工作：一次缓存查找、一次重新分配、一次记账更新。\n"
-"那些步骤是真实的，而接口处的观察者看不见它们。\n"
+msgstr "真实的实现会做一些不属于接口的工作：查一次缓存、重新分配一次内存、更新一次记录。这些步骤真实存在，但在接口处的观察者看不见它们。\n"
 "\n"
-"CSlib 用类 §0 把一个标号标记为内部的。这里的实现在产出输出之前做一步不可见的工作；\n"
-"规约则直接产出输出：\n"
+"CSlib 用类 §0 把一个标号标记为内部标号。这里的实现在产生输出之前先做一步不可见的工作；规约则直接产生输出：\n"
 "\n"
 "§1\n"
 "\n"
-"按第八关那种严格意义，它们**不是**双模拟的：§2 能迈出一步 §3，而 §4 没法用自己的一步 §5 来匹配。\n"
-"在一个把不可见工作也算进去的等价概念之下，每一点内部记账都会让实现与它的规约不等价，\n"
-"那是没用的。\n"
+"按第 8 关的严格意义，它们**不是**双模拟等价的：§2 能走一步 §3，而 §4 无法用自己的一步 §5 来匹配。如果等价概念把不可见的工作也算进去，那么每一点内部记录都会让实现与规约不等价，这样的概念没有用处。\n"
 "\n"
-"**弱双模拟**是这个修补。挑战仍然必须被应答，但应答前后可以垫上任意多的 §6 步——\n"
-"而一个 §7 挑战可以用什么都不做来应答。CSlib 便于使用的表述是 §8，\n"
-"其中挑战是单独一个转移，而应答是一个*饱和*转移 §9：\n"
+"**弱双模拟等价**就是补救办法。挑战仍然必须得到应对，但应对时前后可以加上任意多个 §6 步，而一个 §7 挑战可以什么都不做来应对。CSlib 中方便使用的表述是 §8：挑战是单个转移，而用来应对的是一个“饱和”转移 §9：\n"
 "\n"
 "§10\n"
 "\n"
-"关系是 §11，它把 §12 和 §13 都映到 §14，恰恰因为它们之间那一步看不见。\n"
+"关系是 §11，它把 §12 和 §13 都对应到 §14，正是因为它们之间的那一步看不见。\n"
 "\n"
-"对挑战 §15，实现必须从 §16 用一个饱和的 §17 转移来应答：先一个 §18 到 §19，\n"
-"再是真正的 §20。那个复合步骤是 §21，已经用 §22 为你搭好了。"
+"对于挑战 §15，实现必须从 §16 出发用一个饱和的 §17 转移来应对：先走 §18 到 §19，再走真正的 §20。这个组合步骤就是 §21，已经用 §22 为你构造好了。"
 
 #. §0: `delayed_sw_direct : LTS.IsSWBisimulation delayed direct matchDN`
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:48
@@ -7122,20 +7026,20 @@ msgid "§0\n"
 "other's visible challenges, up to invisible work."
 msgstr "§0\n"
 "\n"
-"带一步内部工作的实现与不带内部工作的规约，在容许不可见工作的意义下互相应答对方的可见挑战。"
+"有内部步骤的实现和没有内部步骤的规约，在忽略不可见工作的意义下，能互相应对对方的可见挑战。"
 
 #. §0: `matchDN`
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:56
 msgid "Show that §0 is a weak bisimulation (in CSlib's single-challenge form) between the\n"
 "implementation that does internal work and the specification that does not."
-msgstr "证明 §0 是那个做内部工作的实现与那个不做内部工作的规约之间的一个弱双模拟（用 CSlib 的单挑战形式）。"
+msgstr "证明 §0 是做内部工作的实现与不做内部工作的规约之间的弱双模拟（采用 CSlib 的单步挑战形式）。"
 
 #. §0: `intro d n hr μ`
 #. §1: `constructor`
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:59
 msgid "Introduce the related states and the label, then split the two directions:\n"
 "§0, then §1."
-msgstr "把相关的两个状态和标号引入进来，然后把两个方向分开：先 §0，再 §1。"
+msgstr "引入这对相关的状态和标号，然后把两个方向分开：先用 §0，再用 §1。"
 
 #. §0: `intro d' htr`
 #. §1: `simp_all`
@@ -7144,7 +7048,7 @@ msgstr "把相关的两个状态和标号引入进来，然后把两个方向分
 msgid "The implementation challenges. §0, then split on everything and let\n"
 "§1 discard the impossible combinations:\n"
 "§2."
-msgstr "实现发起挑战。先 §0，然后对一切做分情形，让 §1 把不可能的组合丢掉：§2。"
+msgstr "第一个方向：规约要匹配实现的每一步。先用 §0，然后对所有变量分类讨论，让 §1 去掉不可能的组合：§2。"
 
 #. §0: `d0 -τ→ d1`
 #. §1: `refine ⟨Direct.n0, Cslib.LTS.STr.refl, ?_⟩`
@@ -7158,7 +7062,7 @@ msgid "Two combinations survive. For §0, the specification\n"
 "stands still: §1, then §2. For\n"
 "§3, it answers with its own §4:\n"
 "§5, then §6."
-msgstr "有两种组合保留下来。对于 §0，规约保持不动：先用 §1，再用 §2。对于 §3，规约用它自己的 §4 应答：先用 §5，再用 §6。"
+msgstr "还剩两种组合。对于 §0，规约保持不动：先用 §1，再用 §2。对于 §3，规约用它自己的 §4 匹配：先用 §5，再用 §6。"
 
 #. §0: `d0 -τ→ d1`
 #. §1: `STr.refl`
@@ -7169,7 +7073,7 @@ msgstr "有两种组合保留下来。对于 §0，规约保持不动：先用 �
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:73
 msgid "§0. The specification answers by standing still — §1 — and §2\n"
 "still stands for §3: §4, then §5."
-msgstr "§0。规约用原地不动来应答——§1——而 §2 仍然代表 §3：先 §4，再 §5。"
+msgstr "§0。规约用原地不动来匹配，即 §1，而 §2 仍然对应 §3：先用 §4，再用 §5。"
 
 #. §0: `d1 -out→ d2`
 #. §1: `out`
@@ -7178,7 +7082,7 @@ msgstr "§0。规约用原地不动来应答——§1——而 §2 仍然代表 
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:77
 msgid "§0, answered by the specification's own §1:\n"
 "§2, then §3."
-msgstr "§0，由规约自己的 §1 应答：先 §2，再 §3。"
+msgstr "§0，由规约自己的 §1 匹配：先用 §2，再用 §3。"
 
 #. §0: `intro n' htr`
 #. §1: `cases «{d}» <;> cases «{n}» <;> cases «{μ}» <;> cases n' <;> simp_all [delayed, direct, matchDN]`
@@ -7186,7 +7090,7 @@ msgstr "§0，由规约自己的 §1 应答：先 §2，再 §3。"
 msgid "Now the specification challenges, and the implementation must answer.\n"
 "§0, then split on everything again:\n"
 "§1."
-msgstr "现在轮到规约发起挑战，实现必须应答。先用 §0，再对所有变量重新分情形：§1。"
+msgstr "现在是另一个方向：实现要匹配规约的每一步。先用 §0，再对所有变量分类讨论：§1。"
 
 #. §0: `d0`
 #. §1: `out`
@@ -7201,7 +7105,7 @@ msgid "Two combinations survive. From §0, answering §1 needs the\n"
 "invisible step first: §2, then §3. From\n"
 "§4, the §5 is immediate:\n"
 "§6, then §7."
-msgstr "有两种组合保留下来。从 §0 出发，要应答 §1，需要先走那一步不可见的步骤：先用 §2，再用 §3。从 §4 出发，§5 可以直接做：先用 §6，再用 §7。"
+msgstr "还剩两种组合。从 §0 出发，要匹配 §1，需要先走那一步不可见的步骤：先用 §2，再用 §3。从 §4 出发，§5 可以直接做：先用 §6，再用 §7。"
 
 #. §0: `d0`
 #. §1: `out`
@@ -7211,7 +7115,7 @@ msgstr "有两种组合保留下来。从 §0 出发，要应答 §1，需要先
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:91
 msgid "From §0, answering §1 requires doing the invisible step first. That composite\n"
 "is §2: §3, then §4."
-msgstr "从 §0 出发，要应答 §1 就得先做那步不可见的。那个复合步骤是 §2：先 §3，再 §4。"
+msgstr "从 §0 出发，要匹配 §1，需要先走那一步不可见的转移。这个组合步骤就是 §2：先用 §3，再用 §4。"
 
 #. §0: `d1`
 #. §1: `out`
@@ -7220,9 +7124,9 @@ msgstr "从 §0 出发，要应答 §1 就得先做那步不可见的。那个�
 #: Game/Levels/Refinement/L09_AStepNobodyCanSee.lean:95
 msgid "From §0 the §1 is immediate:\n"
 "§2, then §3."
-msgstr "从 §0 出发 §1 是立刻的：先 §2，再 §3。"
+msgstr "从 §0 出发，可以直接走 §1：先用 §2，再用 §3。"
 
-#. §0: `d0 ≈ n0`
+#. §0: `d0 ≈[delayed, direct] n0`
 #. §1: `IsSWBisimulation.isWeakBisimulation`
 #. §2: `τ`
 #. §3: `Divergence`
@@ -7239,21 +7143,16 @@ msgid "The implementation and the specification are weakly bisimilar: §0, via\n
 "that produces it immediately. If termination matters, weak bisimilarity is not the relation\n"
 "that establishes it, and CSlib's §3 and §4 are where to look instead.\n"
 "\n"
-"One relation left to discuss, which is the one you have been using all along without being\n"
-"asked to choose it."
-msgstr "实现与规约是弱双模拟的：§0，经由 §1。\n"
+"One level left, and this time you are not told which relation to prove."
+msgstr "实现和规约是弱双模拟等价的：由 §1 得到 §0。\n"
 "\n"
-"在把一个实现与一个规约作比较时，你通常想要的就是弱双模拟，因为规约是在不考虑实现的记账的情况下\n"
-"写出来的，也不该被要求去预见那些记账。不过这次弱化的代价是真实的，而且值得知道：\n"
-"弱双模拟看不出内部工作做了*多少*，所以一个发散的系统——永远在 §2 上空转、从不产出输出——\n"
-"与一个立刻产出输出的系统是弱双模拟的。如果终止性要紧，弱双模拟不是确立它的那个关系，\n"
-"而 CSlib 的 §3 与 §4 才是该去看的地方。\n"
+"比较实现和规约时，通常需要的就是弱双模拟等价，因为规约在写的时候不考虑实现内部的记录工作，也不应该需要预见这些工作。不过这种放宽的代价是真实的，值得了解：弱双模拟等价看不出内部工作做了多少，所以一个发散的系统（永远在 §2 上空转、从不产生输出）与一个立即产生输出的系统是弱双模拟等价的。如果终止性很重要，弱双模拟等价不是用来确立它的关系，应该去看 CSlib 的 §3 和 §4。\n"
 "\n"
-"还剩一个关系要讨论，而它正是你一路在用、却从没被要求去挑选的那个。"
+"还剩最后一关，这一次不会告诉你要证明哪个关系。"
 
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:8
 msgid "Choosing the Right Relation"
-msgstr "挑对关系"
+msgstr "选对关系"
 
 #. §0: `l ~tr[stackImpl, counterSpec] n`
 #. §1: `IsBisimulation.traceEq`
@@ -7265,11 +7164,11 @@ msgid "Every level so far told you which relation to prove. This one does not; i
 "need to know about two pairs of systems, and leaves you to notice that the answers come from\n"
 "different places.\n"
 "\n"
-"**First.** A caller of the stack wants to know it cannot tell the stack from the counter —\n"
-"that they are **trace equivalent**, §0. You could try to compute\n"
-"both trace sets and compare them. You should not: you proved a bisimulation in Level 8, and\n"
-"§1 says bisimilar states have the same traces. Picking the strong\n"
-"relation first made the weak one free.\n"
+"**First.** Someone who only watches a log of the stack's operations wants to know they cannot\n"
+"tell the stack from the counter — that they are **trace equivalent**,\n"
+"§0. You could try to compute both trace sets and compare them.\n"
+"You should not: you proved a bisimulation in Level 8, and §1 says\n"
+"bisimilar states have the same traces. Picking the strong relation first made the weak one free.\n"
 "\n"
 "**Second.** Someone proposes replacing §2 with §3, on the grounds that\n"
 "they have the same traces — which they do. Show that they are nevertheless **not bisimilar**.\n"
@@ -7280,20 +7179,13 @@ msgid "Every level so far told you which relation to prove. This one does not; i
 "only watches can detect. Bisimilarity is what an observer who interacts can detect. They are\n"
 "different, bisimilarity is strictly stronger, and which one you need is a question about your\n"
 "setting — not about Lean."
-msgstr "到目前为止每一关都告诉你要证明哪个关系。这一关不告诉你；它告诉你关于两对系统你需要知道什么，\n"
-"然后留给你自己去注意：答案来自不同的地方。\n"
+msgstr "之前每一关都告诉你要证明哪个关系。这一关不会；它只告诉你关于两对系统需要知道什么，让你自己注意到答案来自不同的地方。\n"
 "\n"
-"**第一对。**栈的一个调用方想知道它分辨不出栈和计数器——也就是它们**迹等价**，§0。\n"
-"你可以试着把两个迹集合都算出来再比较。你不该这么做：你在第八关证明了一个双模拟，\n"
-"而 §1 说双模拟的状态有相同的迹。先挑那个强的关系，弱的就白得了。\n"
+"**第一对。**一个只查看栈操作日志的人想知道自己分不清栈和计数器，也就是它们**迹等价**：§0。你可以试着把两个迹集合都算出来再比较，但不应该这样做：你在第 8 关证明了一个双模拟，而 §1 说双模拟等价的状态有相同的迹。先选了强的关系，弱的关系就自然得到了。\n"
 "\n"
-"**第二对。**有人提议用 §3 替换 §2，理由是它们有相同的迹——它们确实有。\n"
-"请表明它们仍然**不是双模拟的**。你不需要新的论证：双模拟特别地也是一个模拟，经由 §4，\n"
-"而第七关表明那个方向上没有模拟。\n"
+"**第二对。**有人提议用 §3 替换 §2，理由是它们的迹相同，这一点确实没错。请证明它们仍然**不是双模拟等价的**。你不需要新的论证：由 §4，双模拟一定也是模拟，而第 7 关已经证明那个方向上没有模拟。\n"
 "\n"
-"合起来，这两对就是整个世界的形状。迹等价是一个只旁观的观察者能察觉的东西。\n"
-"双模拟是一个会交互的观察者能察觉的东西。它们不同，双模拟严格更强，而你需要哪一个，\n"
-"是一个关于你所处场景的问题——不是关于 Lean 的问题。"
+"这两部分合起来就是整个世界的脉络。迹等价是只旁观的观察者能察觉的东西，双模拟等价是能交互的观察者能察觉的东西。两者不同，双模拟等价严格更强，而你需要哪一个，取决于你所处的场景，而不是 Lean。"
 
 #. §0: `relation_choice`
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:33
@@ -7302,17 +7194,17 @@ msgid "§0\n"
 "Bisimilarity gives trace equivalence for free; trace equivalence does not give bisimilarity."
 msgstr "§0\n"
 "\n"
-"双模拟白送你迹等价；迹等价不送你双模拟。"
+"双模拟等价直接给出迹等价；迹等价却给不出双模拟等价。"
 
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:40
 msgid "Establish both halves of the comparison: the stack and the counter are trace equivalent,\n"
 "and the two choice systems are not bisimilar even though they are."
-msgstr "把比较的两半都确立起来：栈与计数器迹等价；而那两个选择系统尽管迹等价，却不是双模拟的。"
+msgstr "证明比较的两部分：栈和计数器迹等价；两个选择系统虽然迹等价，却不是双模拟等价的。"
 
 #. §0: `constructor`
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:46
 msgid "Two independent claims. §0 splits them."
-msgstr "两个互相独立的论断。§0 把它们拆开。"
+msgstr "两个相互独立的论断。用 §0 把它们分开。"
 
 #. §0: `IsBisimulation.traceEq`
 #. §1: `intro l n h`
@@ -7320,12 +7212,12 @@ msgstr "两个互相独立的论断。§0 把它们拆开。"
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:48
 msgid "Introduce the states and the relating equation, then hand the bisimulation to\n"
 "§0: §1, then §2."
-msgstr "把状态和那条关联等式引入进来，再把双模拟交给 §0：先 §1，再 §2。"
+msgstr "引入状态和关联它们的等式，再把双模拟交给 §0：先用 §1，再用 §2。"
 
 #. §0: `rintro ⟨r, hr, hb⟩`
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:52
 msgid "Assume a bisimulation and take it apart: §0."
-msgstr "假设有一个双模拟并把它拆开：§0。"
+msgstr "假设存在一个双模拟，并把它拆开：§0。"
 
 #. §0: `exact late_not_sim_early ⟨r, hr, hb.isSimulation⟩`
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:53
@@ -7337,7 +7229,7 @@ msgstr "然后用 §0：双模拟也是模拟，而第 7 关已经排除了模�
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:56
 msgid "A bisimulation is a simulation, and Level 7 ruled those out:\n"
 "§0."
-msgstr "双模拟是一个模拟，而第七关已经把那些排除掉了：§0。"
+msgstr "双模拟也是模拟，而第 7 关已经排除了模拟：§0。"
 
 #: Game/Levels/Refinement/L10_ChoosingTheRightRelation.lean:60
 msgid "Four relations, and the discipline for choosing between them.\n"
@@ -7359,26 +7251,21 @@ msgid "Four relations, and the discipline for choosing between them.\n"
 "on a response — trace equivalence is not enough, and proving it would be proving something true\n"
 "that does not mean what you wanted.\n"
 "\n"
-"And the caveat from Level 5 one last time, because it is the easiest thing in this world to\n"
-"overclaim. Everything here is about the Lean models on this page. A relation between two\n"
-"models is evidence about two programs only to the extent that the models are faithful, and\n"
-"establishing *that* is a different kind of work than anything this game has asked you to do."
-msgstr "四个关系，以及在它们之间做选择的规矩。\n"
+"And the caveat from the world's introduction one last time, because it is the easiest thing in\n"
+"this world to overclaim. Everything here is about the Lean models written in this world. A\n"
+"relation between two models is evidence about two programs only to the extent that the models\n"
+"are faithful, and establishing *that* is a different kind of work than anything this game has\n"
+"asked you to do."
+msgstr "四种关系，以及在它们之间做选择的原则。\n"
 "\n"
-"* **条件函数等价。**在原来那个有意义的那些输入上，替换者算出相同的答案。要说清是哪些输入。\n"
-"* **迹包含——精化。**实现的每条行为都被规约所允许。单向的，而这份不对称是一个特性。\n"
-"* **模拟。**一个蕴涵迹包含、并且严格强于它的局部条件。一个方向上的模拟对另一个方向什么也没说。\n"
-"* **双模拟。**一个应答两边挑战的关系。它蕴涵迹等价，而只有在额外假设（例如确定性）之下才被迹等价\n"
-"  所蕴涵。把它弱化成忽略内部步骤，就是*这个实现实现了这个规约*的通常含义。\n"
+"* **有条件的函数等价。**在原函数有意义的输入上，替换后的函数给出相同的答案。要说明是哪些输入。\n"
+"* **迹包含，即精化。**实现的每种行为都是规约允许的。它是单向的，而这种不对称正是它的用处。\n"
+"* **模拟。**一个能推出迹包含、并且严格强于迹包含的局部条件。一个方向上的模拟，对另一个方向什么也没说。\n"
+"* **双模拟。**同一个关系应对两边的挑战。由它可以推出迹等价；反过来，只有在额外的假设（例如确定性）下，才能由迹等价推出它。放宽到忽略内部步骤后，它就是“这个实现符合这个规约”的通常含义。\n"
 "\n"
-"要带走的习惯是：在挑选之前，先问你系统的观察者实际上能做什么。如果他们只读日志，\n"
-"那迹等价就是你需要的，任何更强的都是你本不必做的工作。如果他们能交互——\n"
-"握着一个句柄，发出一个请求并坚持要一个响应——那迹等价就不够，而证明它就会是\n"
-"证明了一件为真、却不是你本来想说的事。\n"
+"要养成的习惯是：在选择之前，先问你的系统的观察者实际上能做什么。如果他们只读日志，你需要的就是迹等价，任何更强的结论都是多余的工作。如果他们能交互，比如持有一个句柄、发出请求并坚持要求回应，那么迹等价就不够了，证明它只是证明了一件正确、却并非你本意的事。\n"
 "\n"
-"还有第五关那条告诫，最后再说一遍，因为它是本世界里最容易说过头的东西。这里的一切都是关于本页上的\n"
-"Lean 模型的。两个模型之间的一个关系，只在模型忠实的限度内才是关于两个程序的证据，\n"
-"而确立*那件事*，是一种与本游戏所要求过的任何事情都不同的工作。"
+"最后再重复一次本世界开头的提醒，因为这是本世界最容易说过头的地方。这里的一切都是关于本世界写出的 Lean 模型的。两个模型之间的关系，只有在模型忠实的前提下，才能作为关于两个程序的证据；而确立这一点，是与本游戏要求你做过的任何事都不同的另一种工作。"
 
 #: Game/Levels/Refinement.lean:4
 msgid "Refinement and Behavioral Equivalence"
@@ -7407,22 +7294,13 @@ msgid "*Optional branch.* You can finish the core path without this world, and n
 "nothing else. A proof that this list-based stack refines this counter is not a proof about any\n"
 "C or Rust program, and a model in which a bad operation simply has no transition says nothing\n"
 "about what a real language does when a program performs one."
-msgstr "*可选分支。*没有本世界你也能走完核心路线，而且后面没有任何内容依赖它。它在这里，\n"
-"是因为它所问的问题在实践中不断出现：**我可以拿那个组件替换这个吗？**\n"
+msgstr "这是一个可选分支。不学本世界也能走完核心路线，后面也没有任何内容依赖它。之所以安排它，是因为它提出的问题在实践中经常出现：**能不能用那个组件替换这个组件？**\n"
 "\n"
-"有时诚实的答案是*可以，它们算出同样的东西*——但只在满足某个条件的输入上。有时答案是\n"
-"*替换者更安全，而这与表现相同是不同的论断*。有时两个系统连状态的概念都不相同，\n"
-"唯一可比的只有外部观察者看到的东西。还有时实现做的内部工作观察者根本看不见，\n"
-"而正确的等价概念必须忽略它。\n"
+"有时如实的回答是“可以，它们计算的结果相同”，但只限于满足某个条件的输入。有时回答是“替换后更安全，而这和行为相同是两回事”。有时两个系统连状态的概念都不一样，唯一能比较的就是外部观察者看到的东西。还有时，实现会做一些观察者根本看不见的内部工作，正确的等价概念必须忽略这些工作。\n"
 "\n"
-"所以本世界讲的是挑对关系：条件等价、迹包含、单向模拟、双模拟，以及弱双模拟。\n"
-"它们不可互换，而挑错了正是人们最终证明出一件为真、却不是他们本来想说的事的来由。\n"
-"你会看到一对系统在一个方向上相关、而在另一个方向上可证地不相关，\n"
-"还会看到一对系统提供给观察者的行为完全相同，却仍然不可互换。\n"
+"所以本世界讲的是如何选对关系：有条件的等价、迹包含、单向模拟、双模拟和弱双模拟。它们不能互相替代，选错了，就会证明出一件正确、却并非你本意的事。你会看到一对系统在一个方向上有关系，而在另一个方向上可以证明没有；还会看到一对系统在观察者看来行为完全相同，却仍然不能互换。\n"
 "\n"
-"开始之前的一句提醒。这些都是关于写在这里的 Lean 模型的陈述，不关于别的任何东西。\n"
-"「这个基于列表的栈精化这个计数器」的证明，不是关于任何 C 或 Rust 程序的证明；\n"
-"而一个「坏操作干脆没有转移」的模型，对真实语言在程序执行这种操作时会做什么只字未言。"
+"开始之前先提醒一句。这些都是关于这里写出的 Lean 模型的结论，与其他任何东西无关。证明这个用列表实现的栈精化了这个计数器，并没有证明关于任何 C 或 Rust 程序的事；一个让错误操作干脆没有转移的模型，也说明不了真实语言在程序执行这种操作时会怎样。"
 
 #: Game.lean:10
 msgid "Introduction to Program Verification"
